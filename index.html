@@ -6488,19 +6488,22 @@ const OnlineArena = (() => {
   }
 
   function leaveRoom(silent = false) {
-    if (roomRef && currentRoomCode) {
+    const refToAct = roomRef;
+    const prevData = activeRoomData;
+    const prevRole = myRole;
+    cleanupListeners(); // detach listeners FIRST so our own cancel doesn't trigger rival-closed alert
+    if (refToAct && currentRoomCode) {
       try {
-        if (activeRoomData && activeRoomData.status === 'waiting' && myRole === 'p1') {
-          roomRef.remove();
-        } else if (activeRoomData && activeRoomData.status === 'playing') {
-          roomRef.update({
+        if (prevData && prevData.status === 'waiting' && prevRole === 'p1') {
+          refToAct.remove();
+        } else if (prevData && prevData.status === 'playing') {
+          refToAct.update({
             status: 'abandoned',
-            abandonedBy: myRole
+            abandonedBy: prevRole
           });
         }
       } catch (e) {}
     }
-    cleanupListeners();
     currentRoomCode = null;
     myRole = null;
     activeRoomData = null;

@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Sogatira Matemática 3D - Expedición Doñana | CEIP Muelle del Tinto</title>
+  <!-- Firebase Realtime Database SDK (solo necesario para la Sala Online; modo local 100% offline) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
   <style>
 :root {
   --bg-deep: #061420;
@@ -1510,6 +1513,103 @@ body[data-device="mobile"] .ans-btn {
   min-height: 62px;
   font-size: 19px;
 }
+
+/* =========================================================================
+   ONLINE CLASSROOM LOBBY STYLES
+   ========================================================================= */
+.btn-online-top {
+  background: linear-gradient(180deg, #06b6d4 0%, #0e7490 100%);
+  border-color: #67e8f9;
+  border-bottom-color: #083344;
+  color: #fff;
+  box-shadow: 0 0 12px rgba(6, 182, 212, 0.35);
+}
+
+.online-lobby-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 16px;
+  text-align: left;
+}
+
+@media (max-width: 900px) {
+  .online-lobby-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.online-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.online-form-row label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+}
+
+.online-form-row select {
+  background: #071521;
+  border: 1.5px solid #355978;
+  color: #fff;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.online-rooms-list {
+  flex: 1;
+  min-height: 210px;
+  max-height: 310px;
+  overflow-y: auto;
+  background: rgba(5, 16, 26, 0.72);
+  border: 1.5px solid #26435e;
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.online-room-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(16, 40, 62, 0.92), rgba(9, 25, 40, 0.95));
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  border-radius: 13px;
+  padding: 10px 12px;
+  transition: border-color 0.15s;
+}
+
+.online-room-row:hover {
+  border-color: var(--gold-bright);
+}
+
+.room-code-big {
+  display: inline-block;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 900;
+  letter-spacing: 6px;
+  color: #fef08a;
+  background: #071521;
+  border: 3px dashed #f59e0b;
+  border-radius: 18px;
+  padding: 10px 28px;
+  margin: 6px 0;
+  text-shadow: 0 0 18px rgba(245, 158, 11, 0.55);
+  user-select: all;
+  -webkit-user-select: all;
+}
   </style>
 </head>
 <body>
@@ -1540,6 +1640,7 @@ body[data-device="mobile"] .ans-btn {
         </a>
       </div>
       <div class="top-controls">
+        <button class="btn-top btn-online-top" onclick="OnlineArena.openLobby()" title="Jugar online con compañeros del colegio">🌐 Sala Online</button>
         <button class="btn-top" id="btn-device-top" onclick="DeviceScreenManager.cycleMode()" title="Cambiar modo de pantalla (PDI, Tablet, PC, Móvil)">💻 PC</button>
         <button class="btn-top btn-screen-fs" id="btn-fs-top" onclick="DeviceScreenManager.toggleFullscreen()" title="Abrir o salir de Pantalla Completa">⛶ Pantalla</button>
         <button class="btn-top btn-voice-on" id="btn-auto-voice" onclick="ProfeNarrator.toggleAuto()" title="Activar o desactivar narración automática con voz femenina">🗣️ Voz Profe: ON</button>
@@ -6305,6 +6406,874 @@ const ProfeAgent3D = (() => {
 
 
 /* =========================================================================
+   ONLINE CLASSROOM MULTIPLAYER — FIREBASE REALTIME DATABASE + 3D SYNC
+   Project: sogatira-muelle-tinto (europe-west1)
+   ========================================================================= */
+const OnlineArena = (() => {
+  const FIREBASE_CONFIG = {
+    apiKey: "AIzaSyAkEbAtsDgG1RJcxE58l2zmBGs93iGgr4c",
+    authDomain: "sogatira-muelle-tinto.firebaseapp.com",
+    databaseURL: "https://sogatira-muelle-tinto-default-rtdb.europe-west1.firebasedatabase.app",
+    projectId: "sogatira-muelle-tinto",
+    storageBucket: "sogatira-muelle-tinto.firebasestorage.app",
+    messagingSenderId: "366865605278",
+    appId: "1:366865605278:web:ef21849bab99a6dde4518f"
+  };
+
+  let db = null;
+  let initialized = false;
+  let lobbyRef = null;
+  let roomRef = null;
+  let currentRoomCode = null;
+  let myRole = null; // 'p1' (host/left) or 'p2' (guest/right)
+  let activeRoomData = null;
+  let lastSeenEventId = '';
+  let lobbyGradeFilter = 'all';
+  let onlineTimer = null;
+  let onlineFinished = false;
+  let currentOnlineQ = null;
+  let onlineQStart = 0;
+
+  // Room creation defaults synced from app globals
+  let createGrade = '3prim';
+  let createDiff = 'inter';
+  let createDur = 90;
+  let createFilter = 'all';
+  let createPublic = true;
+
+  function initFirebase() {
+    if (initialized) return !!db;
+    initialized = true;
+    try {
+      if (typeof firebase === 'undefined' || !firebase.database) {
+        db = null;
+        return false;
+      }
+      if (!firebase.apps || firebase.apps.length === 0) {
+        firebase.initializeApp(FIREBASE_CONFIG);
+      }
+      db = firebase.database();
+      return true;
+    } catch (e) {
+      db = null;
+      return false;
+    }
+  }
+
+  function isAvailable() {
+    return initFirebase();
+  }
+
+  function genRoomCode() {
+    const prefixes = ['LIN', 'FLA', 'RIO', 'SOL', 'DON', 'MAR', 'PIN', 'AGU'];
+    const p = prefixes[Math.floor(Math.random() * prefixes.length)];
+    const n = Math.floor(10 + Math.random() * 89);
+    return p + n;
+  }
+
+  function cleanupListeners() {
+    if (lobbyRef) {
+      try { lobbyRef.off(); } catch (e) {}
+      lobbyRef = null;
+    }
+    if (roomRef) {
+      try {
+        roomRef.onDisconnect().cancel();
+        roomRef.off();
+      } catch (e) {}
+      roomRef = null;
+    }
+    clearInterval(onlineTimer);
+    onlineTimer = null;
+  }
+
+  function leaveRoom(silent = false) {
+    if (roomRef && currentRoomCode) {
+      try {
+        if (activeRoomData && activeRoomData.status === 'waiting' && myRole === 'p1') {
+          roomRef.remove();
+        } else if (activeRoomData && activeRoomData.status === 'playing') {
+          roomRef.update({
+            status: 'abandoned',
+            abandonedBy: myRole
+          });
+        }
+      } catch (e) {}
+    }
+    cleanupListeners();
+    currentRoomCode = null;
+    myRole = null;
+    activeRoomData = null;
+    lastSeenEventId = '';
+    onlineFinished = false;
+    Arena3DEngine.stop();
+    ProfeNarrator.stop();
+    if (!silent) openLobby();
+  }
+
+  // ---- OPEN ONLINE CLASSROOM LOBBY ----
+  function openLobby(prefillCode = '') {
+    AdventureAudio.init();
+    cleanupListeners();
+    clearInterval(timer);
+    Arena3DEngine.stop();
+    ProfeNarrator.stop();
+
+    document.getElementById('btn-menu').style.display = 'inline-flex';
+    createGrade = grade || '3prim';
+    createDiff = diff || 'inter';
+    createDur = duration || 90;
+    createFilter = opFilter || 'all';
+
+    const c = document.getElementById('game-container');
+    if (!c) return;
+
+    if (!isAvailable()) {
+      c.innerHTML = `
+        <div class="stats-card">
+          <h2 style="color:#fcd34d;margin-bottom:10px;">🌐 Sala Online del Colegio</h2>
+          <p style="color:#cbd5e1;font-size:15px;margin-bottom:16px;">
+            Parece que ahora mismo no hay conexión a internet o Firebase no pudo cargar.
+            Los modos <b>1 Jugador</b>, <b>Duelo PDI</b> y <b>Aula Cooperativa</b> siguen funcionando 100% offline.
+          </p>
+          <button class="choice-btn selected" onclick="showMenu()">🏠 Volver al Menú</button>
+        </div>
+      `;
+      return;
+    }
+
+    ProfeAgent3D.setMessage('🌐 ¡Bienvenidos a la Sala Online del Cole! Crea tu sala eligiendo nivel o reta a un compañero conectado.');
+
+    c.innerHTML = `
+      ${ProfeAgent3D.renderDockHTML(false)}
+      <div class="menu-card" style="max-width:1360px;">
+        <div class="menu-hero" style="margin-bottom:10px;">
+          <div class="expedition-ribbon">🌐 Multijugador en Tiempo Real • CEIP Muelle del Tinto</div>
+          <h1 class="game-title" style="font-size:clamp(22px,3vw,34px);">Sala Online del Colegio</h1>
+        </div>
+
+        <div class="online-lobby-grid">
+          <!-- LEFT: CREATE ROOM & WAIT FOR RIVAL -->
+          <div class="menu-panel">
+            <div class="section-title"><span class="step-pill">1</span> Crear Sala y Esperar Rival</div>
+            <div class="team-input-wrap" style="margin-bottom:10px;">
+              <span class="team-input-label" style="color:#4ade80;">🟢 Tu Nombre o Equipo</span>
+              <input type="text" id="online-player-name" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: Equipo Lince 3ºA">
+            </div>
+
+            <div class="online-form-row">
+              <label>Curso / Nivel
+                <select id="online-create-grade" onchange="OnlineArena.syncCreateCfg()">
+                  ${Object.entries(GRADE_LABELS).map(([k, v]) => `<option value="${k}" ${k===createGrade?'selected':''}>${v}</option>`).join('')}
+                </select>
+              </label>
+              <label>Dificultad
+                <select id="online-create-diff" onchange="OnlineArena.syncCreateCfg()">
+                  <option value="easy" ${createDiff==='easy'?'selected':''}>🟢 Fácil</option>
+                  <option value="inter" ${createDiff==='inter'?'selected':''}>🟡 Intermedio</option>
+                  <option value="adv" ${createDiff==='adv'?'selected':''}>🔴 Avanzado</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="online-form-row">
+              <label>Tiempo de Duelo
+                <select id="online-create-dur" onchange="OnlineArena.syncCreateCfg()">
+                  <option value="60" ${createDur===60?'selected':''}>⏱️ 1 minuto</option>
+                  <option value="90" ${createDur===90?'selected':''}>⏱️ 1 min 30 s</option>
+                  <option value="120" ${createDur===120?'selected':''}>⏱️ 2 minutos</option>
+                  <option value="180" ${createDur===180?'selected':''}>⏱️ 3 minutos</option>
+                </select>
+              </label>
+              <label>Contenido Matemático
+                <select id="online-create-filter" onchange="OnlineArena.syncCreateCfg()">
+                  ${Object.entries(FILTER_LABELS).map(([k, v]) => `<option value="${k}" ${k===createFilter?'selected':''}>${v}</option>`).join('')}
+                </select>
+              </label>
+            </div>
+
+            <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#bae6fd;margin:8px 0 12px;cursor:pointer;">
+              <input type="checkbox" id="online-create-public" checked style="width:16px;height:16px;">
+              <span>🔓 Mostrar sala en la lista del colegio (desmarca si quieres solo por código privado)</span>
+            </label>
+
+            <button class="btn-start" style="margin-top:4px;font-size:18px;padding:13px;" onclick="OnlineArena.createRoom()">
+              🚀 Crear Sala y Esperar Rival
+            </button>
+          </div>
+
+          <!-- RIGHT: LIVE CLASSROOM LOBBY + JOIN BY CODE -->
+          <div class="menu-panel" style="display:flex;flex-direction:column;">
+            <div class="section-title"><span class="step-pill">2</span> Unirse por Código o Retar en Directo</div>
+            <div style="display:flex;gap:8px;margin-bottom:10px;">
+              <input type="text" id="online-join-code" class="input-box" value="${escapeHtml(prefillCode)}" placeholder="Código (ej: LIN42)" style="text-transform:uppercase;letter-spacing:2px;flex:1;">
+              <button class="choice-btn selected-gold" style="padding:10px 18px;white-space:nowrap;" onclick="OnlineArena.joinByCodeInput()">⚔️ Entrar</button>
+            </div>
+            <div id="online-join-err" style="display:none;color:#fca5a5;font-size:12px;font-weight:800;margin-bottom:8px;"></div>
+
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <span style="font-size:12px;font-weight:900;color:#34d399;">🟢 Salas Esperando Rival:</span>
+              <select id="online-lobby-filter" onchange="OnlineArena.setLobbyFilter(this.value)" style="background:#071521;color:#fcd34d;border:1.5px solid #355978;border-radius:9px;padding:4px 8px;font-size:12px;font-weight:800;">
+                <option value="all">Todos los cursos</option>
+                ${Object.entries(GRADE_LABELS).map(([k, v]) => `<option value="${k}" ${k===lobbyGradeFilter?'selected':''}>${v}</option>`).join('')}
+              </select>
+            </div>
+
+            <div class="online-rooms-list" id="online-rooms-list">
+              <div style="padding:26px;text-align:center;color:#94a3b8;font-size:13px;">⏳ Conectando con la Sala del Colegio...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `;
+
+    ProfeAgent3D.mount('profe-agent-canvas');
+    subscribeLobby();
+  }
+
+  function syncCreateCfg() {
+    createGrade = document.getElementById('online-create-grade')?.value || createGrade;
+    createDiff = document.getElementById('online-create-diff')?.value || createDiff;
+    createDur = Number(document.getElementById('online-create-dur')?.value || 90);
+    createFilter = document.getElementById('online-create-filter')?.value || 'all';
+    createPublic = document.getElementById('online-create-public')?.checked !== false;
+  }
+
+  function setLobbyFilter(val) {
+    lobbyGradeFilter = val;
+    renderLobbyList(lastLobbySnapshot);
+  }
+
+  let lastLobbySnapshot = null;
+
+  function subscribeLobby() {
+    if (!db) return;
+    if (lobbyRef) lobbyRef.off();
+    lobbyRef = db.ref('sogatira_rooms');
+    lobbyRef.on('value', snap => {
+      lastLobbySnapshot = snap.val() || {};
+      renderLobbyList(lastLobbySnapshot);
+    }, err => {
+      const box = document.getElementById('online-rooms-list');
+      if (box) box.innerHTML = `<div style="padding:20px;color:#fca5a5;font-size:13px;">⚠️ No se pudo conectar con la sala: ${escapeHtml(err.message || 'error')}</div>`;
+    });
+  }
+
+  function renderLobbyList(roomsObj) {
+    const box = document.getElementById('online-rooms-list');
+    if (!box) return;
+    const now = Date.now();
+    const list = [];
+
+    Object.entries(roomsObj || {}).forEach(([code, r]) => {
+      if (!r || typeof r !== 'object') return;
+      // Clean stale rooms older than 20 minutes
+      if (r.createdAt && (now - r.createdAt) > 20 * 60 * 1000) {
+        try { db.ref('sogatira_rooms/' + code).remove(); } catch (e) {}
+        return;
+      }
+      if (r.status === 'waiting' && r.isPublic !== false) {
+        if (lobbyGradeFilter === 'all' || r.grade === lobbyGradeFilter) {
+          list.push({ code, ...r });
+        }
+      }
+    });
+
+    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+    if (list.length === 0) {
+      box.innerHTML = `
+        <div style="padding:28px 14px;text-align:center;color:#94a3b8;font-size:13px;line-height:1.5;">
+          🌿 No hay salas abiertas en este momento${lobbyGradeFilter !== 'all' ? ' para ' + GRADE_LABELS[lobbyGradeFilter] : ''}.<br>
+          <b style="color:#fcd34d;">¡Crea tu sala a la izquierda</b> y espera a que un compañero te rete!
+        </div>
+      `;
+      return;
+    }
+
+    box.innerHTML = list.map(r => `
+      <div class="online-room-row">
+        <div style="text-align:left;">
+          <div style="font-size:15px;font-weight:900;color:#fef08a;">🐆 ${escapeHtml(r.p1?.name || 'Compañero')} <span style="font-size:11px;color:#38bdf8;background:rgba(56,189,248,0.16);padding:2px 7px;border-radius:6px;">#${escapeHtml(r.code)}</span></div>
+          <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">
+            📚 <b>${GRADE_LABELS[r.grade] || r.grade}</b> • ${DIFF_LABELS[r.diff] || r.diff} • ⏱️ ${r.duration}s • ${FILTER_LABELS[r.opFilter] || 'Mixto'}
+          </div>
+        </div>
+        <button class="choice-btn selected-gold" style="padding:8px 14px;font-size:13px;white-space:nowrap;" onclick="OnlineArena.joinRoom('${escapeHtml(r.code)}')">
+          ⚔️ ¡Retar!
+        </button>
+      </div>
+    `).join('');
+  }
+
+  // ---- CREATE ROOM (HOST = p1) ----
+  function createRoom() {
+    if (!isAvailable()) return;
+    AdventureAudio.init();
+    AdventureAudio.playTone(580, 0.08, 'triangle');
+    syncCreateCfg();
+
+    const myName = (document.getElementById('online-player-name')?.value || p1Name || 'Equipo Lince').trim() || 'Equipo Lince';
+    p1Name = myName;
+    const code = genRoomCode();
+
+    cleanupListeners();
+    currentRoomCode = code;
+    myRole = 'p1';
+    onlineFinished = false;
+    lastSeenEventId = '';
+
+    const initialData = {
+      code,
+      status: 'waiting',
+      isPublic: createPublic,
+      grade: createGrade,
+      diff: createDiff,
+      duration: createDur,
+      opFilter: createFilter,
+      createdAt: Date.now(),
+      startedAt: 0,
+      ropePosition: 0,
+      p1: { name: myName, hits: 0, miss: 0, streak: 0, bestStreak: 0 },
+      p2: null,
+      lastEvent: null
+    };
+
+    roomRef = db.ref('sogatira_rooms/' + code);
+    roomRef.onDisconnect().remove();
+    roomRef.set(initialData).then(() => {
+      renderWaitingScreen(initialData);
+      subscribeActiveRoom();
+    }).catch(err => {
+      alert('No se pudo crear la sala online: ' + (err.message || err));
+      openLobby();
+    });
+  }
+
+  function renderWaitingScreen(data) {
+    const c = document.getElementById('game-container');
+    if (!c) return;
+    const inviteUrl = `${location.origin}${location.pathname}?sala=${encodeURIComponent(data.code)}`;
+    ProfeAgent3D.setMessage(`⏳ Sala ${data.code} abierta. ¡Comparte el código o espera a que un compañero te rete desde la Sala del Cole!`);
+
+    c.innerHTML = `
+      ${ProfeAgent3D.renderDockHTML(false)}
+      <div class="stats-card" style="max-width:740px;">
+        <div class="expedition-ribbon">⏳ Esperando Rival en Tiempo Real...</div>
+        <h2 style="color:#fcd34d;font-size:26px;margin:10px 0 4px;">¡Tu Sala está Abierta!</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          Un compañero puede pulsar <b>⚔️ ¡Retar!</b> desde la Sala Online o escribir este código:
+        </p>
+
+        <div class="room-code-big">${escapeHtml(data.code)}</div>
+
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
+          <button class="choice-btn selected" style="padding:9px 16px;font-size:13px;" onclick="OnlineArena.copyText('${escapeHtml(data.code)}', '¡Código copiado!')">📋 Copiar Código</button>
+          <button class="choice-btn selected-gold" style="padding:9px 16px;font-size:13px;" onclick="OnlineArena.copyText('${escapeHtml(inviteUrl)}', '¡Enlace de invitación copiado!')">🔗 Copiar Enlace Directo</button>
+        </div>
+        <div id="online-copy-toast" style="height:20px;font-size:12px;font-weight:800;color:#4ade80;"></div>
+
+        <div class="didactic-box" style="text-align:center;">
+          🟢 <b>${escapeHtml(data.p1.name)}</b> • 📚 <b>${GRADE_LABELS[data.grade]}</b> • ${DIFF_LABELS[data.diff]} • ⏱️ ${data.duration}s • ${FILTER_LABELS[data.opFilter]}
+        </div>
+
+        <button class="choice-btn" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;margin-top:8px;padding:11px 24px;" onclick="OnlineArena.leaveRoom()">
+          ❌ Cancelar y Volver a la Sala
+        </button>
+      </div>
+    `;
+    ProfeAgent3D.mount('profe-agent-canvas');
+  }
+
+  function copyText(txt, okMsg) {
+    try {
+      navigator.clipboard.writeText(txt);
+    } catch (e) {}
+    const toast = document.getElementById('online-copy-toast');
+    if (toast) {
+      toast.textContent = '✅ ' + okMsg;
+      setTimeout(() => { if (toast) toast.textContent = ''; }, 2400);
+    }
+  }
+
+  // ---- JOIN ROOM (GUEST = p2) ----
+  function joinByCodeInput() {
+    const raw = (document.getElementById('online-join-code')?.value || '').trim().toUpperCase();
+    if (!raw) {
+      showJoinError('Escribe un código de sala (por ejemplo LIN42).');
+      return;
+    }
+    joinRoom(raw);
+  }
+
+  function showJoinError(msg) {
+    const el = document.getElementById('online-join-err');
+    if (el) {
+      el.textContent = '⚠️ ' + msg;
+      el.style.display = 'block';
+    }
+  }
+
+  function joinRoom(code) {
+    if (!isAvailable()) return;
+    AdventureAudio.init();
+    const myName = (document.getElementById('online-player-name')?.value || p1Name || 'Equipo Flamenco').trim() || 'Equipo Flamenco';
+    p1Name = myName;
+
+    const targetRef = db.ref('sogatira_rooms/' + code);
+    targetRef.transaction(room => {
+      if (!room) return; // abort if room doesn't exist
+      if (room.status !== 'waiting' || room.p2) return; // already taken
+      room.status = 'playing';
+      room.startedAt = Date.now();
+      room.p2 = { name: myName, hits: 0, miss: 0, streak: 0, bestStreak: 0 };
+      room.lastEvent = { id: 'start-' + Date.now(), type: 'start', actor: 'p2', ts: Date.now() };
+      return room;
+    }, (err, committed, snap) => {
+      if (err || !committed || !snap.val()) {
+        showJoinError(`La sala "${code}" no existe o ya ha comenzado con otro rival.`);
+        return;
+      }
+      cleanupListeners();
+      currentRoomCode = code;
+      myRole = 'p2';
+      onlineFinished = false;
+      lastSeenEventId = '';
+      roomRef = targetRef;
+      subscribeActiveRoom();
+    });
+  }
+
+  // ---- SUBSCRIBE TO ACTIVE ONLINE ROOM ----
+  function subscribeActiveRoom() {
+    if (!roomRef) return;
+    roomRef.on('value', snap => {
+      const data = snap.val();
+      if (!data) {
+        if (!onlineFinished) {
+          alert('El anfitrión cerró la sala.');
+          leaveRoom();
+        }
+        return;
+      }
+      const prevStatus = activeRoomData ? activeRoomData.status : null;
+      activeRoomData = data;
+
+      if (data.status === 'playing' && prevStatus !== 'playing') {
+        startOnlineMatchUI(data);
+      } else if (data.status === 'playing') {
+        syncOnlineMatchState(data);
+      } else if (data.status === 'finished' && !onlineFinished) {
+        finishOnlineMatch(data, data.finishReason || 'rope');
+      } else if (data.status === 'abandoned' && !onlineFinished) {
+        finishOnlineMatch(data, 'abandoned');
+      }
+    });
+  }
+
+  function startOnlineMatchUI(data) {
+    // Sync local curriculum settings to room settings!
+    grade = data.grade;
+    diff = data.diff;
+    opFilter = data.opFilter;
+    duration = data.duration;
+    ropePosition = data.ropePosition || 0;
+    onlineFinished = false;
+    resetPowerups();
+
+    if (!userDisabledMusic && !AdventureAudio.isMusicOn()) {
+      AdventureAudio.startMusic();
+    }
+
+    const leftName = data.p1?.name || 'Equipo 1';
+    const rightName = data.p2?.name || 'Equipo 2';
+    const myTag = myRole === 'p1' ? '🟢 TÚ (Izquierda)' : '🔴 TÚ (Derecha)';
+
+    const c = document.getElementById('game-container');
+    c.innerHTML = `
+      <div class="timer-wrap">
+        <div class="timer-bar" id="timer-box">⏱️ <span id="timer-val">${formatTime(data.duration)}</span></div>
+        <span class="hud-pill">🌐 Sala #${escapeHtml(data.code)} • ${GRADE_LABELS[data.grade]} (${DIFF_LABELS[data.diff]})</span>
+        <span class="hud-pill" style="border-color:${myRole==='p1'?'#4ade80':'#fb7185'};color:#fff;">${myTag}</span>
+        <button class="btn-add-time" style="background:#991b1b;border-color:#fca5a5;" onclick="OnlineArena.leaveRoom()">🚪 Salir Sala</button>
+      </div>
+
+      <div class="arena-container" id="arena-box">
+        <div class="teams-header">
+          <span class="team-left">
+            <span>🟢 ${escapeHtml(leftName)}</span>
+            <span class="hud-pill" id="online-score-p1">✅ 0 • ❌ 0</span>
+          </span>
+          <span class="team-right">
+            <span class="hud-pill" id="online-score-p2">✅ 0 • ❌ 0</span>
+            <span>${escapeHtml(rightName)} 🔴</span>
+          </span>
+        </div>
+
+        <div class="arena-3d-stage">
+          <canvas id="arena-3d-canvas"></canvas>
+        </div>
+
+        <div class="arena-footer-bar">
+          <span style="font-size:12px;font-weight:900;color:#4ade80;">🐆 Lince &amp; Flamenco</span>
+          <div class="rope-progress-track">
+            <div class="rope-progress-center"></div>
+            <div class="rope-progress-fill" id="rope-fill" style="left:50%;width:0%;background:#4ade80;"></div>
+          </div>
+          <span style="font-size:12px;font-weight:900;color:#fb7185;">Jabalí &amp; Camaleón 🐗</span>
+        </div>
+        <div id="rope-score-status" style="margin-top:6px;">⚔️ ¡Duelo Online en directo! Primer equipo con +${WIN_PULLS} tirones gana</div>
+      </div>
+
+      ${ProfeAgent3D.renderDockHTML(true)}
+
+      <div class="play-layout" id="play-grid">
+        <div class="player-card ${myRole === 'p1' ? 'p1' : 'p2'}" id="card-online"></div>
+      </div>
+    `;
+
+    const arenaCanvas = document.getElementById('arena-3d-canvas');
+    if (arenaCanvas) {
+      Arena3DEngine.mount(arenaCanvas, false);
+      Arena3DEngine.setRope(ropePosition);
+    }
+    ProfeAgent3D.mount('profe-agent-canvas');
+    AdventureAudio.playTone(660, 0.14, 'triangle');
+
+    // Start synced countdown timer
+    clearInterval(onlineTimer);
+    onlineTimer = setInterval(() => {
+      if (!activeRoomData || onlineFinished) return;
+      const elapsed = Math.floor((Date.now() - (activeRoomData.startedAt || Date.now())) / 1000);
+      const rem = Math.max(0, (activeRoomData.duration || 90) - elapsed);
+      const tVal = document.getElementById('timer-val');
+      const tBox = document.getElementById('timer-box');
+      if (tVal) tVal.textContent = formatTime(rem);
+      if (tBox && rem <= 5 && rem > 0) {
+        tBox.classList.add('urgent');
+        AdventureAudio.playTone(440, 0.05, 'triangle');
+      }
+      if (rem <= 0) {
+        clearInterval(onlineTimer);
+        if (myRole === 'p1' && roomRef) {
+          roomRef.update({ status: 'finished', finishReason: 'time' });
+        } else {
+          finishOnlineMatch(activeRoomData, 'time');
+        }
+      }
+    }, 500);
+
+    loadOnlineQuestion();
+  }
+
+  function syncOnlineMatchState(data) {
+    ropePosition = data.ropePosition || 0;
+    Arena3DEngine.setRope(ropePosition);
+
+    const s1 = document.getElementById('online-score-p1');
+    const s2 = document.getElementById('online-score-p2');
+    if (s1 && data.p1) s1.textContent = `✅ ${data.p1.hits || 0} • ❌ ${data.p1.miss || 0}`;
+    if (s2 && data.p2) s2.textContent = `✅ ${data.p2.hits || 0} • ❌ ${data.p2.miss || 0}`;
+
+    // Update rope bar & text
+    const fill = document.getElementById('rope-fill');
+    if (fill) {
+      const pct = Math.min(50, (Math.abs(ropePosition) / WIN_PULLS) * 50);
+      if (ropePosition >= 0) {
+        fill.style.left = `${50 - pct}%`;
+        fill.style.width = `${pct}%`;
+        fill.style.background = 'linear-gradient(90deg, #22c55e, #4ade80)';
+      } else {
+        fill.style.left = '50%';
+        fill.style.width = `${pct}%`;
+        fill.style.background = 'linear-gradient(90deg, #fb7185, #e11d48)';
+      }
+    }
+    const statusEl = document.getElementById('rope-score-status');
+    if (statusEl) {
+      if (ropePosition > 0) statusEl.innerHTML = `🟢 Ventaja ${escapeHtml(data.p1?.name)}: <b>+${ropePosition}</b> de ${WIN_PULLS}`;
+      else if (ropePosition < 0) statusEl.innerHTML = `🔴 Ventaja ${escapeHtml(data.p2?.name)}: <b>+${Math.abs(ropePosition)}</b> de ${WIN_PULLS}`;
+      else statusEl.innerHTML = `⚖️ ¡Empate en el centro! (${WIN_PULLS} tirones para ganar)`;
+    }
+
+    // Trigger remote rival FX on our screen!
+    const ev = data.lastEvent;
+    if (ev && ev.id && ev.id !== lastSeenEventId) {
+      lastSeenEventId = ev.id;
+      if (ev.actor && ev.actor !== myRole && ev.type !== 'start') {
+        const leftPulled = (ev.delta || 0) > 0;
+        const side = ev.actor === 'p1' ? 'left' : 'right';
+        if (ev.type === 'hit' || ev.type === 'super') {
+          AdventureAudio.playRopePull(leftPulled);
+          Arena3DEngine.triggerPull(leftPulled);
+          FX3DEngine.spawnSuccess(side, ev.type === 'super');
+          ProfeAgent3D.react('encourage', `⚡ ¡${ev.actor === 'p1' ? data.p1.name : data.p2.name} acaba de tirar de la cuerda! ¡Responde rápido!`);
+        } else if (ev.type === 'miss') {
+          AdventureAudio.playBombExplosion();
+          Arena3DEngine.triggerPull(leftPulled);
+          FX3DEngine.spawnBomb(side);
+          ProfeAgent3D.react('celebrate', '💥 ¡Tu rival falló y explotó su bomba! ¡Aprovecha!');
+        } else if (ev.type === 'shield') {
+          FX3DEngine.spawnShield(side);
+        }
+      }
+    }
+
+    // Check victory condition
+    if (Math.abs(ropePosition) >= WIN_PULLS && !onlineFinished) {
+      if (roomRef) roomRef.update({ status: 'finished', finishReason: 'rope' });
+    }
+  }
+
+  function loadOnlineQuestion() {
+    if (onlineFinished || !activeRoomData) return;
+    const q = QuestionBank.generateUnique(activeRoomData.grade, activeRoomData.diff, activeRoomData.opFilter);
+    currentOnlineQ = q;
+    currentQ1 = q; // so ProfeAgent3D hint & read buttons work seamlessly!
+    onlineQStart = Date.now();
+
+    const card = document.getElementById('card-online');
+    if (!card) return;
+    const myName = myRole === 'p1' ? activeRoomData.p1?.name : activeRoomData.p2?.name;
+
+    card.innerHTML = `
+      <div class="q-meta-bar">
+        <span style="color:${myRole === 'p1' ? '#4ade80' : '#fb7185'};font-size:14px;font-weight:900;">
+          ${myRole === 'p1' ? '🟢 ' : '🔴 '}${escapeHtml(myName)} (Tu Reto)
+        </span>
+        <div style="display:flex;align-items:center;gap:6px;">
+          <button class="btn-profe-mini btn-narration-stop" onclick="ProfeNarrator.togglePlayStop(currentQ1)">🔊 Leer</button>
+          <span class="q-cat-badge">${escapeHtml(q.cat || 'Reto')}</span>
+        </div>
+      </div>
+      <div class="q-box">
+        <div class="q-visual">${q.visual}</div>
+        <div class="q-text">${escapeHtml(q.text)}</div>
+      </div>
+      <div class="ans-grid">
+        ${q.opts.map((opt, idx) => `
+          <button class="ans-btn" data-idx="${idx}" onclick="OnlineArena.submitAnswer(${idx}, this)">
+            <span>${escapeHtml(opt)}</span>
+            ${(q.sub && typeof opt === 'number' && opt > 0) ? `<span class="ans-sub">${q.sub.repeat(Math.min(opt, 5))}</span>` : ''}
+          </button>
+        `).join('')}
+      </div>
+      ${renderPowerupBar(myRole)}
+    `;
+
+    ProfeAgent3D.setMessage(q.cat && q.cat.includes('Problema') ? `📖 Escucha el problema: ${q.text}` : `⚔️ ¡A por el tirón online! ${q.text}`);
+    if (ProfeNarrator.isEnabled()) ProfeNarrator.speakQuestion(q, false);
+  }
+
+  function submitAnswer(idx, btn) {
+    if (!currentOnlineQ || onlineFinished || !roomRef || !activeRoomData) return;
+    ProfeNarrator.stop();
+    const card = document.getElementById('card-online');
+    if (card) card.querySelectorAll('.ans-btn').forEach(b => b.disabled = true);
+
+    const selected = currentOnlineQ.opts[idx];
+    const isCorrect = String(selected) === String(currentOnlineQ.correct);
+    const elapsed = (Date.now() - onlineQStart) / 1000;
+    const fxSide = myRole === 'p1' ? 'left' : 'right';
+    const evId = `${myRole}-${Date.now()}-${Math.floor(Math.random() * 999)}`;
+    lastSeenEventId = evId; // avoid double FX on our own screen
+
+    let delta = 0;
+    let evType = 'hit';
+
+    if (isCorrect) {
+      if (btn) btn.classList.add('correct');
+      let step = 1;
+      let isSuper = false;
+      if (powerups[myRole].x2_active) {
+        step = 2;
+        powerups[myRole].x2_active = false;
+        isSuper = true;
+      }
+      if (elapsed <= 4.5 && canHavePowerups()) {
+        step += 1;
+        isSuper = true;
+      }
+      delta = myRole === 'p1' ? step : -step;
+      evType = isSuper ? 'super' : 'hit';
+
+      AdventureAudio.playApplauseHit(isSuper);
+      AdventureAudio.playRopePull(delta > 0);
+      Arena3DEngine.triggerPull(delta > 0);
+      FX3DEngine.spawnSuccess(fxSide, isSuper);
+      ProfeAgent3D.react('celebrate', '👏 ¡Toma tirón online! ¡Sigue así!');
+    } else {
+      if (btn) btn.classList.add('wrong');
+      if (powerups[myRole].shield_active) {
+        powerups[myRole].shield_active = false;
+        delta = 0;
+        evType = 'shield';
+        AdventureAudio.playShieldDeflect();
+        FX3DEngine.spawnShield(fxSide);
+        ProfeAgent3D.react('happy', '🛡️ ¡Escudo Doñana activado! Protegido de la bomba.');
+      } else {
+        delta = myRole === 'p1' ? -1 : 1;
+        evType = 'miss';
+        AdventureAudio.playBombExplosion();
+        AdventureAudio.playRopePull(delta > 0);
+        Arena3DEngine.triggerPull(delta > 0);
+        FX3DEngine.spawnBomb(fxSide);
+        ProfeAgent3D.react('encourage', '💣 ¡Casi! Concéntrate para el siguiente tirón.');
+      }
+    }
+
+    // Atomic transaction on Firebase room!
+    roomRef.transaction(room => {
+      if (!room || room.status !== 'playing') return room;
+      const pObj = room[myRole] || { name: 'Equipo', hits: 0, miss: 0, streak: 0, bestStreak: 0 };
+      if (isCorrect) {
+        pObj.hits = (pObj.hits || 0) + 1;
+        pObj.streak = (pObj.streak || 0) + 1;
+        pObj.bestStreak = Math.max(pObj.bestStreak || 0, pObj.streak);
+      } else {
+        pObj.miss = (pObj.miss || 0) + 1;
+        pObj.streak = 0;
+      }
+      room[myRole] = pObj;
+      room.ropePosition = Math.max(-WIN_PULLS, Math.min(WIN_PULLS, (room.ropePosition || 0) + delta));
+      room.lastEvent = { id: evId, actor: myRole, type: evType, delta, ts: Date.now() };
+      if (Math.abs(room.ropePosition) >= WIN_PULLS) {
+        room.status = 'finished';
+        room.finishReason = 'rope';
+      }
+      return room;
+    });
+
+    setTimeout(() => {
+      if (!onlineFinished) loadOnlineQuestion();
+    }, 760);
+  }
+
+  function finishOnlineMatch(data, reason) {
+    if (onlineFinished) return;
+    onlineFinished = true;
+    clearInterval(onlineTimer);
+    Arena3DEngine.stop();
+    ProfeNarrator.stop();
+
+    const rp = data.ropePosition || 0;
+    const p1 = data.p1 || { name: 'Equipo 1', hits: 0, miss: 0, bestStreak: 0 };
+    const p2 = data.p2 || { name: 'Equipo 2', hits: 0, miss: 0, bestStreak: 0 };
+    const tot1 = (p1.hits || 0) + (p1.miss || 0);
+    const pct1 = tot1 > 0 ? Math.round((p1.hits / tot1) * 100) : 0;
+    const tot2 = (p2.hits || 0) + (p2.miss || 0);
+    const pct2 = tot2 > 0 ? Math.round((p2.hits / tot2) * 100) : 0;
+
+    let outcome = 'draw';
+    let winnerText = '🤝 ¡Empate técnico en el Duelo Online!';
+    if (reason === 'abandoned') {
+      const iWon = data.abandonedBy !== myRole;
+      outcome = myRole === 'p1' ? (iWon ? 'p1' : 'p2') : (iWon ? 'p2' : 'p1');
+      winnerText = iWon ? '🏆 ¡Tu rival abandonó la sala — Victoria para ti!' : '🚪 Saliste de la partida online';
+    } else if (rp > 0) {
+      outcome = 'p1';
+      winnerText = `🏆 ¡Victoria Online para ${p1.name}!`;
+    } else if (rp < 0) {
+      outcome = 'p2';
+      winnerText = `🏆 ¡Victoria Online para ${p2.name}!`;
+    }
+
+    // Save locally to TeamRecords!
+    TeamRecords.recordMatch({
+      id: `online-${data.code}-${data.startedAt}`,
+      mode: '2p',
+      grade: data.grade,
+      diff: data.diff,
+      p1: p1.name,
+      p2: p2.name,
+      hits1: p1.hits || 0,
+      miss1: p1.miss || 0,
+      pct1,
+      streak1: p1.bestStreak || 0,
+      hits2: p2.hits || 0,
+      miss2: p2.miss || 0,
+      pct2,
+      streak2: p2.bestStreak || 0,
+      outcome
+    });
+
+    const myStats = myRole === 'p1' ? { name: p1.name, pct: pct1, tot: tot1 } : { name: p2.name, pct: pct2, tot: tot2 };
+    const iWon = outcome === myRole;
+    if (iWon) {
+      AdventureAudio.playVictoryFanfare();
+      FX3DEngine.spawnVictory();
+    } else {
+      AdventureAudio.playApplauseHit(false);
+      FX3DEngine.spawnSuccess('center', false);
+    }
+
+    const fact = QuestionBank.getNextFact();
+    ProfeAgent3D.react('celebrate', `🌐 ¡Gran duelo online! ${fact}`);
+
+    const c = document.getElementById('game-container');
+    c.innerHTML = `
+      ${ProfeAgent3D.renderDockHTML(false)}
+      <div class="stats-card">
+        <div class="expedition-ribbon">🌐 Duelo Online Finalizado • Registro guardado</div>
+        <h2 style="color:#fcd34d;font-size:clamp(22px,2.8vw,30px);margin:8px 0;">${escapeHtml(winnerText)}</h2>
+        <div style="font-size:14px;color:#94a3b8;margin-bottom:10px;">Sala #${escapeHtml(data.code)} • ${GRADE_LABELS[data.grade]} • ${DIFF_LABELS[data.diff]}</div>
+
+        <table class="stats-table">
+          <tr><th>Equipo</th><th>Aciertos</th><th>Fallos</th><th>Racha Máx.</th><th>% Precisión</th></tr>
+          <tr>
+            <td><b>🟢 ${escapeHtml(p1.name)} ${myRole==='p1'?'(Tú)':''}</b></td>
+            <td style="color:#4ade80;font-weight:900;">✅ ${p1.hits || 0}</td>
+            <td style="color:#fb7185;font-weight:900;">❌ ${p1.miss || 0}</td>
+            <td style="color:#fcd34d;font-weight:900;">🔥 ${p1.bestStreak || 0}</td>
+            <td><b>${pct1}%</b></td>
+          </tr>
+          <tr>
+            <td><b>🔴 ${escapeHtml(p2.name)} ${myRole==='p2'?'(Tú)':''}</b></td>
+            <td style="color:#4ade80;font-weight:900;">✅ ${p2.hits || 0}</td>
+            <td style="color:#fb7185;font-weight:900;">❌ ${p2.miss || 0}</td>
+            <td style="color:#fcd34d;font-weight:900;">🔥 ${p2.bestStreak || 0}</td>
+            <td><b>${pct2}%</b></td>
+          </tr>
+        </table>
+
+        <div class="didactic-box">
+          <b>🌿 Sabías que... (Fauna de Huelva):</b><br>${escapeHtml(fact)}
+        </div>
+
+        ${myStats.tot > 0 && myStats.pct >= 80 ? `
+          <div style="background:rgba(16,185,129,0.16);border:2px solid #10b981;border-radius:16px;padding:12px;margin:10px 0;">
+            <button class="choice-btn selected-gold" style="width:100%;font-size:16px;" onclick="openDiplomaModal('${escapeHtml(myStats.name)}', ${myStats.pct}, '${data.grade}')">
+              📜 ¡Has superado el 80% (${myStats.pct}%)! Imprimir o Descargar Diploma
+            </button>
+          </div>
+        ` : ''}
+
+        <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+          <button class="choice-btn selected-gold" style="flex:1;min-width:180px;font-size:16px;" onclick="OnlineArena.openLobby()">🌐 Volver a la Sala Online</button>
+          <button class="choice-btn" style="flex:1;min-width:160px;font-size:16px;" onclick="showMenu()">🏠 Menú Principal</button>
+        </div>
+      </div>
+    `;
+    ProfeAgent3D.mount('profe-agent-canvas');
+    cleanupListeners();
+  }
+
+  return {
+    isAvailable,
+    openLobby,
+    syncCreateCfg,
+    setLobbyFilter,
+    createRoom,
+    joinRoom,
+    joinByCodeInput,
+    submitAnswer,
+    leaveRoom,
+    copyText
+  };
+})();
+
+
+/* =========================================================================
    MAIN APPLICATION CONTROLLER — SOGATIRA MATEMÁTICA 3D (EXPEDICIÓN DOÑANA)
    ========================================================================= */
 let mode = '1p';
@@ -6449,10 +7418,11 @@ function showMenu() {
           </div>
 
           <div class="section-title"><span class="step-pill">1</span> Modo de Juego</div>
-          <div class="btn-grid">
+          <div class="btn-grid" style="grid-template-columns:repeat(2,1fr);">
             <button class="choice-btn ${mode==='1p'?'selected':''}" onclick="setOpt('mode','1p')">👤 1 Jugador</button>
             <button class="choice-btn ${mode==='2p'?'selected':''}" onclick="setOpt('mode','2p')">👥 Duelo PDI (2J)</button>
             <button class="choice-btn ${mode==='coop'?'selected':''}" onclick="setOpt('mode','coop')">🤝 Aula Cooperativa</button>
+            <button class="choice-btn selected-gold" style="background:linear-gradient(180deg,#06b6d4,#0e7490);border-color:#67e8f9;border-bottom-color:#083344;" onclick="OnlineArena.openLobby()">🌐 Sala Online (Colegio)</button>
           </div>
 
           <div class="section-title"><span class="step-pill">2</span> Equipos Participantes</div>
@@ -6568,6 +7538,7 @@ function returnToMenu() {
   AdventureAudio.playTone(380, 0.08, 'triangle');
   clearInterval(timer);
   isTimerPaused = false;
+  if (typeof OnlineArena !== 'undefined') OnlineArena.leaveRoom(true);
   showMenu();
 }
 
@@ -6806,11 +7777,12 @@ function showArmedBadge(pId, text, bg = '#d97706') {
 function triggerPowerup(pId, type) {
   const p = powerups[pId];
   if (!p || p[type + '_used']) return;
+  const onlineCard = document.getElementById('card-online');
   if (type === 'ffifty') {
     p.ffifty_used = true;
     AdventureAudio.playTone(680, 0.12, 'triangle');
-    const card = document.getElementById(`card-${pId}`);
-    const q = (pId === 'p1' ? (mode === 'coop' ? currentCoopQ : currentQ1) : currentQ2);
+    const card = onlineCard || document.getElementById(`card-${pId}`);
+    const q = onlineCard ? currentQ1 : (pId === 'p1' ? (mode === 'coop' ? currentCoopQ : currentQ1) : currentQ2);
     if (card && q) {
       let removed = 0;
       card.querySelectorAll('.ans-btn').forEach(b => {
@@ -6827,12 +7799,12 @@ function triggerPowerup(pId, type) {
     p.x2_active = true;
     p.x2_used = true;
     AdventureAudio.playTone(760, 0.15, 'triangle');
-    showArmedBadge(pId, '⚡ x2 Doble Tirón Activado');
+    showArmedBadge(onlineCard ? 'online' : pId, '⚡ x2 Doble Tirón Activado');
   } else if (type === 'shield') {
     p.shield_active = true;
     p.shield_used = true;
     AdventureAudio.playShieldDeflect();
-    showArmedBadge(pId, '🛡️ Escudo Doñana Activado', '#0284c7');
+    showArmedBadge(onlineCard ? 'online' : pId, '🛡️ Escudo Doñana Activado', '#0284c7');
   }
   refreshPowerupBar(pId);
 }
@@ -7644,7 +8616,13 @@ function bootApp() {
   booted = true;
   DeviceScreenManager.init();
   ProfeNarrator.init();
-  showMenu();
+  const params = new URLSearchParams(window.location.search || '');
+  const inviteSala = params.get('sala');
+  if (inviteSala && typeof OnlineArena !== 'undefined') {
+    OnlineArena.openLobby(inviteSala.toUpperCase());
+  } else {
+    showMenu();
+  }
   updateVisits();
 }
 

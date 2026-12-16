@@ -2225,28 +2225,42 @@ body.visual-flash-try #app-shell {
     </div>
   </div>
 
-  <!-- MODAL 5: CUADERNO DE EVALUACIÓN COMPETENCIAL LOMLOE (ANDALUCÍA) -->
+  <!-- MODAL 5: CUADERNO DE EVALUACIÓN COMPETENCIAL LOMLOE (MULTICOMUNIDAD — ESPAÑA) -->
   <div class="modal-overlay" id="eval-modal">
-    <div class="modal-box" style="max-width:940px;">
-      <div style="font-size:11px;font-weight:900;color:#34d399;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">
-        Junta de Andalucía • CEIP Muelle del Tinto (Huelva capital) • Orden 30/05/2023
+    <div class="modal-box" style="max-width:960px;">
+      <div id="eval-region-banner" style="font-size:11px;font-weight:900;color:#34d399;letter-spacing:0.8px;text-transform:uppercase;margin-bottom:3px;">
+        Junta de Andalucía • CEIP Muelle del Tinto (Huelva capital) • Decreto 101/2023 y Orden 30/05/2023
       </div>
-      <h3 style="color:#fcd34d;font-size:21px;margin-bottom:6px;">📊 Cuaderno de Evaluación Automática: Cálculo, Saberes y Criterios</h3>
-      <p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">
-        🔒 Privacidad centro público: se guarda solo en este dispositivo. Puedes usar <b>iniciales o nombres</b> del alumnado (ej: <i>A.G., M.R.</i>).
+      <h3 style="color:#fcd34d;font-size:20px;margin-bottom:8px;">📊 Cuaderno de Evaluación Automática LOMLOE: Cálculo, Saberes y Criterios</h3>
+
+      <!-- SELECTOR COMUNIDAD AUTÓNOMA Y CENTRO (PARA CUALQUIER DOCENTE DE ESPAÑA) -->
+      <div class="diploma-form-grid" style="background:rgba(15,36,56,0.85);border:1.5px solid #34d399;border-radius:14px;padding:10px 12px;margin-bottom:10px;">
+        <label>🗺️ Comunidad Autónoma (Currículo LOMLOE)
+          <select id="eval-ccaa-select" onchange="onChangeEvalCCAA(this.value)"></select>
+        </label>
+        <label>🏫 Nombre del Centro Educativo
+          <input type="text" id="eval-center-input" oninput="onEditEvalCenterTeacher()" placeholder="CEIP Muelle del Tinto (Huelva capital)">
+        </label>
+        <label>👩‍🏫 Docente
+          <input type="text" id="eval-teacher-input" oninput="onEditEvalCenterTeacher()" placeholder="Cristina Méndez (@profeperdIA)">
+        </label>
+      </div>
+
+      <p style="font-size:11.5px;color:#94a3b8;margin-bottom:9px;">
+        🔒 Privacidad centro público: se guarda solo en este dispositivo. Usa <b>iniciales o nombres</b> del alumnado (ej: <i>A.G., M.R.</i>).
       </p>
 
       <div class="modal-tabs">
         <button class="tab-btn active" id="etab-student" onclick="switchEvalTab('student')">👤 Por Alumno / Iniciales</button>
         <button class="tab-btn" id="etab-class" onclick="switchEvalTab('class')">📋 Rúbrica Global de Clase</button>
-        <button class="tab-btn" id="etab-curriculum" onclick="switchEvalTab('curriculum')">🧭 Criterios y Saberes Andalucía</button>
+        <button class="tab-btn" id="etab-curriculum" onclick="switchEvalTab('curriculum')">🧭 Criterios y Saberes (CC.AA.)</button>
       </div>
 
-      <div class="records-scroll" id="eval-content-box" style="max-height:54vh;padding:10px;text-align:left;"></div>
+      <div class="records-scroll" id="eval-content-box" style="max-height:48vh;padding:10px;text-align:left;"></div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
         <button class="choice-btn" style="flex:1;min-width:100px;" onclick="closeEvalModal()">Cerrar</button>
-        <button class="choice-btn selected" style="flex:1.4;min-width:170px;" onclick="EvaluationEngine.exportCSV()">📊 Exportar Excel / Séneca (CSV)</button>
+        <button class="choice-btn selected" id="btn-eval-csv" style="flex:1.4;min-width:170px;" onclick="EvaluationEngine.exportCSV()">📊 Exportar Excel / Séneca (CSV)</button>
         <button class="choice-btn selected-gold" style="flex:1.4;min-width:170px;" onclick="printEvalReport()">🖨️ Imprimir Informe Oficial (A4)</button>
         <button class="choice-btn" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;" onclick="confirmClearEval()">🗑️ Limpiar</button>
       </div>
@@ -6523,6 +6537,205 @@ const PrintEngine = (() => {
 const EvaluationEngine = (() => {
   const STORAGE_KEY = 'sogatira_evaluacion_lomloe_andalucia_v1';
   const ROSTER_KEY  = 'sogatira_alumnado_iniciales_v1';
+  const REGION_KEY  = 'sogatira_ccaa_config_v1';
+
+  // All 17 Spanish Autonomous Communities + Ceuta & Melilla (Official LOMLOE Decrees)
+  const CCAA_CATALOG = {
+    andalucia: {
+      id: 'andalucia', name: 'Andalucía', flag: '🟢⚪🟢',
+      org: 'Junta de Andalucía • Consejería de Desarrollo Educativo y F.P.',
+      platform: 'Séneca',
+      infDecree: 'Decreto 100/2023 y Orden 30/05/2023 (Andalucía)',
+      primDecree: 'Decreto 101/2023 y Orden 30/05/2023 (Andalucía)',
+      defaultCenter: 'CEIP Muelle del Tinto (Huelva capital)'
+    },
+    aragon: {
+      id: 'aragon', name: 'Aragón', flag: '🟡🔴',
+      org: 'Gobierno de Aragón • Dept. de Educación, Cultura y Deporte',
+      platform: 'SIGAD',
+      infDecree: 'Orden ECD/853/2022 (Aragón) • RD 95/2022',
+      primDecree: 'Orden ECD/1172/2022 (Aragón) • RD 157/2022',
+      defaultCenter: 'Centro Educativo (Aragón)'
+    },
+    asturias: {
+      id: 'asturias', name: 'Principado de Asturias', flag: '🔵🟡',
+      org: 'Gobierno del Principado de Asturias • Consejería de Educación',
+      platform: 'SAUCE',
+      infDecree: 'Decreto 56/2022 (Asturias) • RD 95/2022',
+      primDecree: 'Decreto 59/2022 (Asturias) • RD 157/2022',
+      defaultCenter: 'Centro Educativo (Asturias)'
+    },
+    baleares: {
+      id: 'baleares', name: 'Illes Balears', flag: '🟣🟡🔴',
+      org: 'Govern de les Illes Balears • Conselleria d\'Educació i Universitats',
+      platform: 'GestIB',
+      infDecree: 'Decreto 30/2022 (Illes Balears) • RD 95/2022',
+      primDecree: 'Decreto 32/2023 (Illes Balears) • RD 157/2022',
+      defaultCenter: 'Centre Educatiu (Illes Balears)'
+    },
+    canarias: {
+      id: 'canarias', name: 'Canarias', flag: '⚪🔵🟡',
+      org: 'Gobierno de Canarias • Consejería de Educación, F.P., A.F. y Deportes',
+      platform: 'Pincel Ekade',
+      infDecree: 'Decreto 196/2022 (Canarias) • RD 95/2022',
+      primDecree: 'Decreto 211/2022 (Canarias) • RD 157/2022',
+      defaultCenter: 'CEIP (Canarias)'
+    },
+    cantabria: {
+      id: 'cantabria', name: 'Cantabria', flag: '⚪🔴',
+      org: 'Gobierno de Cantabria • Consejería de Educación, F.P. y Universidades',
+      platform: 'Yedra',
+      infDecree: 'Decreto 66/2022 (Cantabria) • RD 95/2022',
+      primDecree: 'Decreto 73/2022 (Cantabria) • RD 157/2022',
+      defaultCenter: 'CEIP (Cantabria)'
+    },
+    clm: {
+      id: 'clm', name: 'Castilla-La Mancha', flag: '🔴⚪',
+      org: 'Junta de Comunidades de Castilla-La Mancha • Consejería de Educación',
+      platform: 'EducamosCLM',
+      infDecree: 'Decreto 80/2022 (Castilla-La Mancha) • RD 95/2022',
+      primDecree: 'Decreto 81/2022 (Castilla-La Mancha) • RD 157/2022',
+      defaultCenter: 'CEIP (Castilla-La Mancha)'
+    },
+    cyl: {
+      id: 'cyl', name: 'Castilla y León', flag: '🔴🟡',
+      org: 'Junta de Castilla y León • Consejería de Educación',
+      platform: 'Stilus',
+      infDecree: 'Decreto 37/2022 (Castilla y León) • RD 95/2022',
+      primDecree: 'Decreto 38/2022 (Castilla y León) • RD 157/2022',
+      defaultCenter: 'CEIP (Castilla y León)'
+    },
+    cataluna: {
+      id: 'cataluna', name: 'Cataluña', flag: '🟡🔴',
+      org: 'Generalitat de Catalunya • Departament d\'Educació',
+      platform: 'Esfer@',
+      infDecree: 'Decreto 21/2023 (Cataluña) • RD 95/2022',
+      primDecree: 'Decreto 175/2022 (Cataluña) • RD 157/2022',
+      defaultCenter: 'Escola (Catalunya)',
+      useCatalanScale: true
+    },
+    valencia: {
+      id: 'valencia', name: 'Comunitat Valenciana', flag: '🔵🟡🔴',
+      org: 'Generalitat Valenciana • Conselleria d\'Educació',
+      platform: 'ITACA',
+      infDecree: 'Decreto 100/2022 (C. Valenciana) • RD 95/2022',
+      primDecree: 'Decreto 106/2022 (C. Valenciana) • RD 157/2022',
+      defaultCenter: 'CEIP (Comunitat Valenciana)'
+    },
+    extremadura: {
+      id: 'extremadura', name: 'Extremadura', flag: '🟢⚪⚫',
+      org: 'Junta de Extremadura • Consejería de Educación, Ciencia y F.P.',
+      platform: 'Rayuela',
+      infDecree: 'Decreto 98/2022 (Extremadura) • RD 95/2022',
+      primDecree: 'Decreto 109/2022 (Extremadura) • RD 157/2022',
+      defaultCenter: 'CEIP (Extremadura)'
+    },
+    galicia: {
+      id: 'galicia', name: 'Galicia', flag: '⚪🔵',
+      org: 'Xunta de Galicia • Consellería de Educación, Ciencia, Universidades e F.P.',
+      platform: 'XADE',
+      infDecree: 'Decreto 150/2022 (Galicia) • RD 95/2022',
+      primDecree: 'Decreto 155/2022 (Galicia) • RD 157/2022',
+      defaultCenter: 'CEIP (Galicia)'
+    },
+    rioja: {
+      id: 'rioja', name: 'La Rioja', flag: '🔴⚪🟢',
+      org: 'Gobierno de La Rioja • Consejería de Educación y Empleo',
+      platform: 'Racima',
+      infDecree: 'Decreto 36/2022 (La Rioja) • RD 95/2022',
+      primDecree: 'Decreto 46/2022 (La Rioja) • RD 157/2022',
+      defaultCenter: 'CEIP (La Rioja)'
+    },
+    madrid: {
+      id: 'madrid', name: 'Comunidad de Madrid', flag: '🔴⭐',
+      org: 'Comunidad de Madrid • Consejería de Educación, Ciencia y Universidades',
+      platform: 'Raíces',
+      infDecree: 'Decreto 36/2022 (C. de Madrid) • RD 95/2022',
+      primDecree: 'Decreto 61/2022 (C. de Madrid) • RD 157/2022',
+      defaultCenter: 'CEIP (Comunidad de Madrid)'
+    },
+    murcia: {
+      id: 'murcia', name: 'Región de Murcia', flag: '🔴🏰',
+      org: 'Región de Murcia • Consejería de Educación, F.P. y Empleo',
+      platform: 'Plumier XXI',
+      infDecree: 'Decreto 196/2022 (Región de Murcia) • RD 95/2022',
+      primDecree: 'Decreto 209/2022 (Región de Murcia) • RD 157/2022',
+      defaultCenter: 'CEIP (Región de Murcia)'
+    },
+    navarra: {
+      id: 'navarra', name: 'Comunidad Foral de Navarra', flag: '🔴⛓️',
+      org: 'Gobierno de Navarra • Departamento de Educación',
+      platform: 'EDUCA',
+      infDecree: 'Decreto Foral 61/2022 (Navarra) • RD 95/2022',
+      primDecree: 'Decreto Foral 67/2022 (Navarra) • RD 157/2022',
+      defaultCenter: 'CPEIP (Navarra)'
+    },
+    paisvasco: {
+      id: 'paisvasco', name: 'País Vasco (Euskadi)', flag: '🔴🟢⚪',
+      org: 'Gobierno Vasco / Eusko Jaurlaritza • Departamento de Educación',
+      platform: 'Hezigunea',
+      infDecree: 'Decreto 75/2023 (País Vasco) • RD 95/2022',
+      primDecree: 'Decreto 77/2023 (País Vasco) • RD 157/2022',
+      defaultCenter: 'CEIP / HLHI (Euskadi)'
+    },
+    mefd: {
+      id: 'mefd', name: 'Ceuta y Melilla (Estatal MEFD)', flag: '🇪🇸',
+      org: 'Ministerio de Educación, Formación Profesional y Deportes',
+      platform: 'MEFD',
+      infDecree: 'Real Decreto 95/2022 (Estatal LOMLOE)',
+      primDecree: 'Real Decreto 157/2022 (Estatal LOMLOE)',
+      defaultCenter: 'CEIP (Ceuta / Melilla)'
+    }
+  };
+
+  function getRegionConfig() {
+    try {
+      const raw = localStorage.getItem(REGION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.regionId && CCAA_CATALOG[parsed.regionId]) {
+          return {
+            regionId: parsed.regionId,
+            centerName: parsed.centerName || CCAA_CATALOG[parsed.regionId].defaultCenter,
+            teacherName: parsed.teacherName || 'Cristina Méndez (@profeperdIA)'
+          };
+        }
+      }
+    } catch (e) {}
+    return {
+      regionId: 'andalucia',
+      centerName: CCAA_CATALOG.andalucia.defaultCenter,
+      teacherName: 'Cristina Méndez (@profeperdIA)'
+    };
+  }
+
+  function setRegionConfig(partial) {
+    const cur = getRegionConfig();
+    const nextRegionId = (partial.regionId && CCAA_CATALOG[partial.regionId]) ? partial.regionId : cur.regionId;
+    const regionChanged = nextRegionId !== cur.regionId;
+    // If region changed and user still had the previous default center, auto-update default center label
+    let nextCenter = partial.centerName !== undefined ? partial.centerName : cur.centerName;
+    if (partial.centerName === undefined && regionChanged && cur.centerName === CCAA_CATALOG[cur.regionId].defaultCenter) {
+      nextCenter = CCAA_CATALOG[nextRegionId].defaultCenter;
+    }
+    const next = {
+      regionId: nextRegionId,
+      centerName: nextCenter || CCAA_CATALOG[nextRegionId].defaultCenter,
+      teacherName: partial.teacherName !== undefined ? partial.teacherName : cur.teacherName
+    };
+    try { localStorage.setItem(REGION_KEY, JSON.stringify(next)); } catch (e) {}
+    return next;
+  }
+
+  function getActiveCCAA() {
+    const cfg = getRegionConfig();
+    return { ...CCAA_CATALOG[cfg.regionId], ...cfg };
+  }
+
+  function normForCycle(cyc) {
+    const reg = getActiveCCAA();
+    return cyc === 'inf_neae' ? reg.infDecree : reg.primDecree;
+  }
 
   // Official LOMLOE Andalucía Curriculum Mapping (Orden de 30 de mayo de 2023)
   const CURRICULUM_MAP = {
@@ -6685,7 +6898,7 @@ const EvaluationEngine = (() => {
     const meta = CURRICULUM_MAP[cyc].criterios[critCode];
     return {
       cycle: cyc,
-      normativa: CURRICULUM_MAP[cyc].normativa,
+      normativa: normForCycle(cyc),
       cicloLabel: CURRICULUM_MAP[cyc].ciclo,
       criterion: critCode,
       criterionDesc: meta ? meta.desc : '',
@@ -6695,8 +6908,15 @@ const EvaluationEngine = (() => {
     };
   }
 
-  // Andalucía / Séneca Rubric Scale
+  // Regional LOMLOE Rubric Scale (Adapts automatically to Cataluña AE/AN/AS/NA or general SO/NT/BI/SU/IN)
   function rubricForPct(pct) {
+    const reg = getActiveCCAA();
+    if (reg.useCatalanScale) {
+      if (pct >= 90) return { code: 'AE', label: 'Assoliment Excel·lent', color: '#16a34a', bg: 'rgba(22,163,74,0.2)', note: 'Domini excel·lent' };
+      if (pct >= 70) return { code: 'AN', label: 'Assoliment Notable', color: '#0ea5e9', bg: 'rgba(14,165,233,0.2)', note: 'Domini notable' };
+      if (pct >= 50) return { code: 'AS', label: 'Assoliment Satisfactori', color: '#eab308', bg: 'rgba(234,179,8,0.2)', note: 'Adquirit adequadament' };
+      return { code: 'NA', label: 'No Assoliment', color: '#ef4444', bg: 'rgba(239,68,68,0.2)', note: 'Requereix reforç' };
+    }
     if (pct >= 90) return { code: 'SO', label: 'Sobresaliente', color: '#16a34a', bg: 'rgba(22,163,74,0.2)', note: 'Dominio excelente' };
     if (pct >= 75) return { code: 'NT', label: 'Notable', color: '#0ea5e9', bg: 'rgba(14,165,233,0.2)', note: 'Dominio notable' };
     if (pct >= 60) return { code: 'BI', label: 'Bien', color: '#eab308', bg: 'rgba(234,179,8,0.2)', note: 'Adquirido adecuadamente' };
@@ -6875,13 +7095,14 @@ const EvaluationEngine = (() => {
     currentMatchLog = [];
   }
 
-  // Export CSV ready for Excel / Séneca import/tracking (UTF-8 BOM, semicolon delimited)
+  // Export CSV ready for Excel / Regional Platform (Séneca, Raíces, ITACA, Rayuela, Esfer@, etc.)
   function exportCSV() {
     const students = getAllStudents();
+    const reg = getActiveCCAA();
     const rows = [[
-      'Centro', 'Comunidad', 'Alumnado / Iniciales', 'Curso', 'Total Retos', 'Aciertos',
-      '% Cálculo', 'Nota Séneca (0-10)', 'Calificación LOMLOE', 'Velocidad Media (s)',
-      'Criterios Evaluados (Orden 30/05/2023 Andalucía)', 'Observaciones Automáticas'
+      'Centro', 'Comunidad Autónoma', 'Normativa LOMLOE', 'Alumnado / Iniciales', 'Curso', 'Total Retos', 'Aciertos',
+      '% Cálculo', `Nota ${reg.platform} (0-10)`, 'Calificación LOMLOE', 'Velocidad Media (s)',
+      'Criterios Evaluados', 'Observaciones Automáticas'
     ]];
     students.forEach(st => {
       const pct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : 0;
@@ -6891,9 +7112,11 @@ const EvaluationEngine = (() => {
       const crits = Object.values(st.criterios || {})
         .map(c => `${c.code}: ${Math.round((c.hits / c.total) * 100)}% (${c.hits}/${c.total})`)
         .join(' | ');
+      const norm = normForCycle(cycleForGrade(st.lastGrade));
       rows.push([
-        'CEIP Muelle del Tinto (Huelva capital)',
-        'Andalucía (Junta de Andalucía)',
+        reg.centerName,
+        reg.name,
+        norm,
         st.name,
         GRADE_LABELS[st.lastGrade] || st.lastGrade,
         st.total,
@@ -6911,33 +7134,37 @@ const EvaluationEngine = (() => {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Evaluacion_LOMLOE_Andalucia_CEIP_Muelle_del_Tinto_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `Evaluacion_LOMLOE_${reg.id}_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  // Printable Official A4 Report (CEIP Muelle del Tinto — Huelva capital, Andalucía)
+  // Printable Official A4 Report (Adapts to ANY Spanish Autonomous Community!)
   function buildOfficialReportHTML(selectedStudentKey = '') {
     const all = getAllStudents();
     const list = selectedStudentKey
       ? all.filter(s => normKey(s.name) === selectedStudentKey)
       : all;
+    const reg = getActiveCCAA();
     const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+    const scaleLegend = reg.useCatalanScale
+      ? 'Escala Esfer@ (Cataluña): <b>AE</b> (90-100%) • <b>AN</b> (70-89%) • <b>AS</b> (50-69%) • <b>NA</b> (&lt;50%)'
+      : `Escala ${escapeHtml(reg.platform)} (${escapeHtml(reg.name)}): <b>SO</b> (90-100%) • <b>NT</b> (75-89%) • <b>BI</b> (60-74%) • <b>SU</b> (50-59%) • <b>IN</b> (&lt;50%)`;
 
     return `
       <div class="print-page" style="font-family:'Segoe UI',sans-serif;padding:7mm;background:#ffffff;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #047857;padding-bottom:6px;margin-bottom:10px;">
           <div>
-            <div style="font-size:11px;font-weight:800;color:#047857;text-transform:uppercase;letter-spacing:1px;">Junta de Andalucía • Consejería de Desarrollo Educativo y F.P.</div>
-            <h1 style="font-size:20px;color:#0f172a;margin:2px 0;">📊 INFORME DE EVALUACIÓN COMPETENCIAL — CÁLCULO Y SABERES</h1>
-            <div style="font-size:12px;color:#475569;"><b>CEIP Muelle del Tinto</b> (Centro Público • Huelva capital, Andalucía) • Orden 30/05/2023 (LOMLOE)</div>
+            <div style="font-size:11px;font-weight:800;color:#047857;text-transform:uppercase;letter-spacing:0.8px;">${escapeHtml(reg.org)}</div>
+            <h1 style="font-size:19px;color:#0f172a;margin:2px 0;">📊 INFORME DE EVALUACIÓN COMPETENCIAL — CÁLCULO Y SABERES</h1>
+            <div style="font-size:11.5px;color:#475569;"><b>${escapeHtml(reg.centerName)}</b> • ${escapeHtml(reg.name)} • ${escapeHtml(reg.primDecree)}</div>
           </div>
           <div style="text-align:right;font-size:11px;color:#475569;">
             <div><b>Fecha:</b> ${today}</div>
             <div><b>Recurso:</b> Sogatira Matemática 3D</div>
-            <div><b>Docente:</b> Cristina Méndez (@profeperdIA)</div>
+            <div><b>Docente:</b> ${escapeHtml(reg.teacherName)}</div>
           </div>
         </div>
 
@@ -6949,9 +7176,9 @@ const EvaluationEngine = (() => {
                 <th style="border:1px solid #cbd5e1;padding:6px;">Curso</th>
                 <th style="border:1px solid #cbd5e1;padding:6px;">Retos</th>
                 <th style="border:1px solid #cbd5e1;padding:6px;">% Cálculo</th>
-                <th style="border:1px solid #cbd5e1;padding:6px;">Nota / Nivel</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;">Nota ${escapeHtml(reg.platform)}</th>
                 <th style="border:1px solid #cbd5e1;padding:6px;">Velocidad</th>
-                <th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Criterios de Evaluación (Orden 30/05/2023)</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Criterios de Evaluación y Saberes Básicos LOMLOE</th>
               </tr>
             </thead>
             <tbody>
@@ -6980,11 +7207,11 @@ const EvaluationEngine = (() => {
           </table>
         `}
 
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-size:11px;color:#475569;">
-          <div>Escala Séneca Andalucía: <b>SO</b> (90-100%) • <b>NT</b> (75-89%) • <b>BI</b> (60-74%) • <b>SU</b> (50-59%) • <b>IN</b> (&lt;50%)</div>
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:14px;font-size:10.5px;color:#475569;">
+          <div>${scaleLegend}<br><span style="font-size:9.5px;color:#94a3b8;">Recurso educativo abierto creado por Cristina Méndez (@profeperdIA) • CEIP Muelle del Tinto (Huelva)</span></div>
           <div style="text-align:center;">
             <div style="border-top:1px solid #64748b;width:190px;margin-bottom:4px;"></div>
-            <b>Firma Docente</b> • CEIP Muelle del Tinto (Huelva)
+            <b>Firma Docente</b> • ${escapeHtml(reg.centerName)}
           </div>
         </div>
       </div>
@@ -6992,7 +7219,12 @@ const EvaluationEngine = (() => {
   }
 
   return {
+    CCAA_CATALOG,
     CURRICULUM_MAP,
+    getRegionConfig,
+    setRegionConfig,
+    getActiveCCAA,
+    normForCycle,
     tagQuestion,
     rubricForPct,
     startNewMatchTracking,
@@ -10128,7 +10360,8 @@ function openDiplomaModal(teamName = '', pct = 92, gradeCode = grade) {
   document.getElementById('dip-in-pct').value = `${pctNum}% de precisión`;
   document.getElementById('dip-in-grade').value = GRADE_LABELS[gradeCode] || gradeCode;
   document.getElementById('dip-in-rank').value = rankForPct(pctNum);
-  document.getElementById('dip-in-teacher').value = 'Cristina Méndez';
+  const activeTeacher = (typeof EvaluationEngine !== 'undefined' && EvaluationEngine.getActiveCCAA().teacherName) || 'Cristina Méndez';
+  document.getElementById('dip-in-teacher').value = activeTeacher;
   document.getElementById('dip-in-date').value = today;
 
   syncDiplomaPreview();
@@ -10334,7 +10567,55 @@ function openEvalModal(tab = 'student') {
   AdventureAudio.init();
   activeEvalTab = tab;
   document.getElementById('eval-modal').style.display = 'flex';
+  populateEvalRegionSelector();
   renderEvalModalBody();
+}
+
+function populateEvalRegionSelector() {
+  const reg = EvaluationEngine.getActiveCCAA();
+  const sel = document.getElementById('eval-ccaa-select');
+  if (sel) {
+    sel.innerHTML = Object.values(EvaluationEngine.CCAA_CATALOG).map(c =>
+      `<option value="${c.id}" ${c.id === reg.regionId ? 'selected' : ''}>${c.name} (${c.platform})</option>`
+    ).join('');
+  }
+  const cInp = document.getElementById('eval-center-input');
+  const tInp = document.getElementById('eval-teacher-input');
+  if (cInp) cInp.value = reg.centerName;
+  if (tInp) tInp.value = reg.teacherName;
+  syncEvalRegionBanner();
+}
+
+function syncEvalRegionBanner() {
+  const reg = EvaluationEngine.getActiveCCAA();
+  const ban = document.getElementById('eval-region-banner');
+  if (ban) {
+    ban.textContent = `${reg.org} • ${reg.centerName} • ${reg.primDecree}`;
+  }
+  const csvBtn = document.getElementById('btn-eval-csv');
+  if (csvBtn) {
+    csvBtn.textContent = `📊 Exportar Excel / ${reg.platform} (CSV)`;
+  }
+  const tabC = document.getElementById('etab-curriculum');
+  if (tabC) {
+    tabC.textContent = `🧭 Criterios y Saberes (${reg.name})`;
+  }
+}
+
+function onChangeEvalCCAA(regionId) {
+  AdventureAudio.playTone(540, 0.06, 'triangle');
+  const next = EvaluationEngine.setRegionConfig({ regionId });
+  const cInp = document.getElementById('eval-center-input');
+  if (cInp) cInp.value = next.centerName;
+  syncEvalRegionBanner();
+  renderEvalModalBody();
+}
+
+function onEditEvalCenterTeacher() {
+  const centerName = document.getElementById('eval-center-input')?.value || '';
+  const teacherName = document.getElementById('eval-teacher-input')?.value || '';
+  EvaluationEngine.setRegionConfig({ centerName, teacherName });
+  syncEvalRegionBanner();
 }
 
 function closeEvalModal() {
@@ -10375,6 +10656,8 @@ function renderEvalModalBody() {
 
   const students = EvaluationEngine.getAllStudents();
   const roster = EvaluationEngine.loadRoster();
+  const reg = EvaluationEngine.getActiveCCAA();
+  syncEvalRegionBanner();
 
   if (activeEvalTab === 'student') {
     if (students.length > 0 && !students.some(s => EvaluationEngine.normKey(s.name) === selectedEvalStudentKey)) {
@@ -10402,7 +10685,7 @@ function renderEvalModalBody() {
     if (!activeSt) {
       box.innerHTML = rosterBar + `
         <div style="padding:26px;text-align:center;color:#94a3b8;font-size:14px;">
-          📊 Todavía no hay respuestas evaluadas. ¡Escribe el nombre o las <b>iniciales</b> del alumno en el menú y juega una partida para generar automáticamente su evaluación LOMLOE (Andalucía)!
+          📊 Todavía no hay respuestas evaluadas. ¡Escribe el nombre o las <b>iniciales</b> del alumno en el menú y juega una partida para generar automáticamente su evaluación LOMLOE (${escapeHtml(reg.name)})!
         </div>
       `;
       return;
@@ -10429,7 +10712,7 @@ function renderEvalModalBody() {
       <div class="eval-kpi-grid">
         <div class="eval-kpi-card">
           <div class="eval-kpi-val" style="color:${rub.color};">${nota} / 10</div>
-          <div class="eval-kpi-lbl">Nota Séneca (${rub.code} • ${rub.label})</div>
+          <div class="eval-kpi-lbl">Nota ${escapeHtml(reg.platform)} (${rub.code} • ${rub.label})</div>
         </div>
         <div class="eval-kpi-card">
           <div class="eval-kpi-val">${pct}%</div>
@@ -10445,7 +10728,7 @@ function renderEvalModalBody() {
         </div>
       </div>
 
-      <div style="font-size:12px;font-weight:900;color:#34d399;text-transform:uppercase;margin:8px 0 6px;">📌 Criterios de Evaluación y Saberes Básicos (Orden 30/05/2023 Andalucía)</div>
+      <div style="font-size:12px;font-weight:900;color:#34d399;text-transform:uppercase;margin:8px 0 6px;">📌 Criterios de Evaluación y Saberes Básicos — ${escapeHtml(reg.name)} (${escapeHtml(reg.primDecree)})</div>
       ${crits.map(c => {
         const cp = c.total > 0 ? Math.round((c.hits / c.total) * 100) : 0;
         const crub = EvaluationEngine.rubricForPct(cp);
@@ -10499,7 +10782,7 @@ function renderEvalModalBody() {
             <th>Retos</th>
             <th>% Cálculo</th>
             <th>Velocidad</th>
-            <th>Nota Séneca</th>
+            <th>Nota ${escapeHtml(reg.platform)}</th>
             <th>Criterios Evaluados</th>
           </tr>
         </thead>
@@ -10526,11 +10809,11 @@ function renderEvalModalBody() {
       </table>
     `;
   } else {
-    // Official Andalusia LOMLOE Reference Table
-    box.innerHTML = Object.values(EvaluationEngine.CURRICULUM_MAP).map(cyc => `
+    // Official Regional LOMLOE Reference Table (adapts to chosen Autonomous Community!)
+    box.innerHTML = Object.entries(EvaluationEngine.CURRICULUM_MAP).map(([cycKey, cyc]) => `
       <div style="background:#0a1e2f;border:1.5px solid #2b4e6d;border-radius:14px;padding:10px 12px;margin-bottom:10px;">
-        <div style="font-size:13px;font-weight:900;color:#fcd34d;margin-bottom:2px;">🏛️ ${escapeHtml(cyc.ciclo)}</div>
-        <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:8px;">${escapeHtml(cyc.normativa)}</div>
+        <div style="font-size:13px;font-weight:900;color:#fcd34d;margin-bottom:2px;">🏛️ ${escapeHtml(cyc.ciclo)} — ${escapeHtml(reg.name)}</div>
+        <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:8px;">${escapeHtml(EvaluationEngine.normForCycle(cycKey))} • Plataforma: ${escapeHtml(reg.platform)}</div>
         ${Object.values(cyc.criterios).map(c => `
           <div style="border-top:1px solid #1e3a52;padding:6px 0;font-size:12px;">
             <b style="color:#38bdf8;">${escapeHtml(c.code)}</b> — <span style="color:#f1f5f9;">${escapeHtml(c.desc)}</span><br>

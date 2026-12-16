@@ -1,0 +1,53 @@
+{
+  "id": "./",
+  "name": "Sogatira Matemática — Expedición Doñana",
+  "short_name": "Sogatira Mate",
+  "description": "Juego educativo gamificado de cálculo mental, resolución de problemas, atención DUA-NEAE y cuaderno LOMLOE. CEIP Muelle del Tinto (Huelva) • @profeperdIA.",
+  "lang": "es-ES",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "theme_color": "#061420",
+  "background_color": "#061420",
+  "categories": ["education", "games", "kids"],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Jugar ahora",
+      "short_name": "Jugar",
+      "description": "Abrir Sogatira Matemática para empezar una partida",
+      "url": "./index.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Sala Online del Colegio",
+      "short_name": "Online",
+      "description": "Entrar en la Sala Online para retar a un compañero",
+      "url": "./index.html?sala=LOBBY",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

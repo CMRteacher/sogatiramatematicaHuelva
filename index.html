@@ -4,6 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>Sogatira Matemática - Expedición Doñana | CEIP Muelle del Tinto</title>
+  <meta name="description" content="Juego educativo gamificado de cálculo mental, resolución de problemas, atención DUA-NEAE y cuaderno LOMLOE. CEIP Muelle del Tinto (Huelva) • @profeperdIA.">
+  <!-- PWA & Fullscreen App Metadata (iPad, iPhone, Android, Chromebook & Desktop) -->
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#061420">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sogatira Mate">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon-180.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icons/icon-512.png">
   <!-- Firebase Realtime Database SDK (solo necesario para la Sala Online; modo local 100% offline) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -2729,6 +2741,67 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
   transform: translateY(-2px) scale(1.02);
   filter: brightness(1.08);
 }
+
+
+/* =========================================================================
+   PWA FLUID FULLSCREEN, iOS/iPadOS SAFE AREAS & INSTALL GUIDE STYLES
+   ========================================================================= */
+html, body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+#app-shell {
+  padding-top: max(10px, env(safe-area-inset-top));
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+  padding-left: max(12px, env(safe-area-inset-left));
+  padding-right: max(12px, env(safe-area-inset-right));
+}
+
+body.is-pwa-standalone #fab-fullscreen {
+  bottom: max(12px, env(safe-area-inset-bottom));
+  right: max(14px, env(safe-area-inset-right));
+}
+
+body.is-pwa-standalone #fab-profe-icon {
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: max(14px, env(safe-area-inset-left));
+}
+
+.pwa-steps-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+  background: rgba(7, 20, 32, 0.78);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.pwa-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: #e2e8f0;
+  line-height: 1.4;
+}
+
+.pwa-step > span {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #1c1002;
+  font-weight: 900;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
   </style>
 </head>
 <body>
@@ -2774,6 +2847,7 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
             <button onclick="closeAulaDropdown();openPrintCardsModal()"><i data-ico3d="cards" data-ico-size="18"></i> <span>Tarjetas Giro-Voto y Colores</span></button>
             <button onclick="closeAulaDropdown();openDiplomaModal()"><i data-ico3d="diploma" data-ico-size="18"></i> <span>Diplomas Oficiales</span></button>
             <button id="btn-teacher" onclick="closeAulaDropdown();openTeacherModal()"><i data-ico3d="gear" data-ico-size="18"></i> <span>Panel Docente y Filtros</span></button>
+            <button id="btn-pwa-install" onclick="closeAulaDropdown();PWAInstaller.promptInstall()"><i data-ico3d="download" data-ico-size="18"></i> <span>Instalar App (iPad / Móvil)</span></button>
             <div class="aula-drop-sep"></div>
             <div class="aula-drop-label">Pantalla y Dispositivo</div>
             <div class="aula-dev-mini">
@@ -3037,6 +3111,27 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
 
       <div style="display:flex;justify-content:flex-end;margin-top:12px;">
         <button class="choice-btn" style="min-width:130px;" onclick="closeProfeInfoModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 7: INSTALAR COMO APP EN IPAD, IPHONE, ANDROID O PC -->
+  <div class="modal-overlay" id="pwa-install-modal">
+    <div class="modal-box" style="max-width:560px;">
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px;">
+        <img src="./icons/icon-192.png" alt="Icono Sogatira Matemática" style="width:62px;height:62px;border-radius:16px;border:2px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,0.5);">
+        <div style="text-align:left;">
+          <div style="font-size:11px;font-weight:900;color:#38bdf8;text-transform:uppercase;letter-spacing:0.8px;">App Instalable • Pantalla Completa</div>
+          <h3 style="color:#fef08a;font-size:20px;margin:0;">Instalar Sogatira Matemática</h3>
+        </div>
+      </div>
+      <p style="font-size:13px;color:#cbd5e1;margin-bottom:12px;line-height:1.45;">
+        Instala el juego como una app en tu <b>iPad, iPhone, Android o PDI</b> para abrirlo a pantalla completa sin barras del navegador y jugar incluso <b>sin conexión a internet</b>.
+      </p>
+      <div id="pwa-install-steps" class="pwa-steps-box"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;">
+        <button class="choice-btn selected-gold" id="pwa-native-install-btn" style="display:none;flex:1;" onclick="PWAInstaller.triggerNativePrompt()"><i data-ico3d="download" data-ico-size="18"></i> Instalar Ahora</button>
+        <button class="choice-btn" style="min-width:120px;" onclick="PWAInstaller.closeModal()">Entendido</button>
       </div>
     </div>
   </div>
@@ -9951,6 +10046,114 @@ function hydrate3DIcons(root = document) {
 
 
 /* =========================================================================
+   5. PWA INSTALLER & SERVICE WORKER CONTROLLER (iPad, iPhone, Android, PC)
+   ========================================================================= */
+const PWAInstaller = (() => {
+  let deferredPrompt = null;
+
+  function isStandalone() {
+    try {
+      return (
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        (window.matchMedia && window.matchMedia('(display-mode: fullscreen)').matches) ||
+        window.navigator.standalone === true
+      );
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function isIOS() {
+    const ua = (navigator.userAgent || '').toLowerCase();
+    const touchMac = /macintosh/.test(ua) && (navigator.maxTouchPoints > 1);
+    return /iphone|ipad|ipod/.test(ua) || touchMac;
+  }
+
+  function registerSW() {
+    if (typeof navigator === 'undefined' || !('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') return;
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    });
+  }
+
+  function updateInstallButtons() {
+    const btn = document.getElementById('btn-pwa-install');
+    if (btn) {
+      btn.style.display = isStandalone() ? 'none' : 'flex';
+    }
+    const nativeBtn = document.getElementById('pwa-native-install-btn');
+    if (nativeBtn) {
+      nativeBtn.style.display = deferredPrompt ? 'inline-flex' : 'none';
+    }
+  }
+
+  function init() {
+    if (isStandalone()) {
+      document.body.classList.add('is-pwa-standalone');
+    }
+    registerSW();
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      updateInstallButtons();
+    });
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      document.body.classList.add('is-pwa-standalone');
+      updateInstallButtons();
+      closeModal();
+    });
+    updateInstallButtons();
+  }
+
+  async function triggerNativePrompt() {
+    if (!deferredPrompt) return;
+    try {
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+    } catch (e) {}
+    deferredPrompt = null;
+    updateInstallButtons();
+    closeModal();
+  }
+
+  function promptInstall() {
+    if (deferredPrompt) {
+      triggerNativePrompt();
+      return;
+    }
+    const modal = document.getElementById('pwa-install-modal');
+    const box = document.getElementById('pwa-install-steps');
+    if (!modal || !box) return;
+
+    if (isIOS()) {
+      box.innerHTML = `
+        <div class="pwa-step"><span>1</span><div>Abre esta página en <b>Safari</b> (iPad o iPhone) y pulsa el botón <b>Compartir</b> (cuadrado con flecha hacia arriba ⬆️).</div></div>
+        <div class="pwa-step"><span>2</span><div>Desliza hacia abajo y pulsa <b>«Añadir a pantalla de inicio»</b> (➕).</div></div>
+        <div class="pwa-step"><span>3</span><div>Pulsa <b>«Añadir»</b> arriba a la derecha. ¡Listo! Ya tendrás el icono en tu pantalla y se abrirá a pantalla completa sin barras.</div></div>
+      `;
+    } else {
+      box.innerHTML = `
+        <div class="pwa-step"><span>1</span><div>En <b>Android (Chrome)</b>, pulsa el menú de los tres puntos <b>⋮</b> arriba a la derecha y elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</div></div>
+        <div class="pwa-step"><span>2</span><div>En <b>iPad / iPhone (Safari)</b>, pulsa <b>Compartir ⬆️</b> y luego <b>«Añadir a pantalla de inicio»</b>.</div></div>
+        <div class="pwa-step"><span>3</span><div>En <b>Ordenador o PDI (Chrome/Edge)</b>, pulsa el icono de <b>Instalar</b> en la barra de direcciones para abrirlo como app independiente.</div></div>
+      `;
+    }
+    updateInstallButtons();
+    modal.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const modal = document.getElementById('pwa-install-modal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  return { init, promptInstall, triggerNativePrompt, closeModal, isStandalone };
+})();
+
+
+/* =========================================================================
    ONLINE CLASSROOM MULTIPLAYER — FIREBASE REALTIME DATABASE + 3D SYNC
    Project: sogatira-muelle-tinto (europe-west1)
    ========================================================================= */
@@ -12634,12 +12837,13 @@ function bootApp() {
   if (booted) return;
   booted = true;
   if (typeof hydrate3DIcons === 'function') hydrate3DIcons(document);
+  if (typeof PWAInstaller !== 'undefined') PWAInstaller.init();
   DeviceScreenManager.init();
   ProfeNarrator.init();
   const params = new URLSearchParams(window.location.search || '');
   const inviteSala = params.get('sala');
   if (inviteSala && typeof OnlineArena !== 'undefined') {
-    OnlineArena.openLobby(inviteSala.toUpperCase());
+    OnlineArena.openLobby(inviteSala.toUpperCase() === 'LOBBY' ? '' : inviteSala.toUpperCase());
   } else {
     showMenu();
   }

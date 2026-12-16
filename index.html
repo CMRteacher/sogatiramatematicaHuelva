@@ -1956,6 +1956,86 @@ body.visual-flash-ok #app-shell {
 body.visual-flash-try #app-shell {
   box-shadow: inset 0 0 0 10px #f59e0b;
 }
+
+/* =========================================================================
+   CUADERNO DE EVALUACIÓN LOMLOE ANDALUCÍA STYLES
+   ========================================================================= */
+.btn-eval-top {
+  background: linear-gradient(180deg, #15803d 0%, #14532d 100%);
+  border-color: #86efac;
+  border-bottom-color: #052e16;
+  color: #fff;
+}
+
+.eval-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.eval-kpi-card {
+  background: #0c2235;
+  border: 1.5px solid #2b4e6d;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+}
+
+.eval-kpi-val {
+  font-size: 22px;
+  font-weight: 900;
+  color: #fef08a;
+}
+
+.eval-kpi-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.eval-crit-row {
+  background: #0a1e2f;
+  border: 1.5px solid #23435e;
+  border-radius: 12px;
+  padding: 9px 12px;
+  margin-bottom: 8px;
+}
+
+.eval-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: #06131f;
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 5px;
+}
+
+.eval-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s;
+}
+
+.eval-badge-seneca {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 900;
+  border: 1.5px solid currentColor;
+}
+
+.eval-auto-summary {
+  background: linear-gradient(135deg, rgba(21, 128, 61, 0.18), rgba(14, 116, 144, 0.16));
+  border: 1.5px solid #34d399;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin: 12px 0;
+  text-align: left;
+}
   </style>
 </head>
 <body>
@@ -1977,7 +2057,7 @@ body.visual-flash-try #app-shell {
           </svg>
           <div>
             CEIP Muelle del Tinto
-            <small>Web Oficial • Huelva ↗</small>
+            <small>Centro Público • Huelva capital ↗</small>
           </div>
         </a>
         <a class="badge-author brand-link" href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" title="Abrir perfil oficial de @profeperdIA en Instagram">
@@ -1993,6 +2073,7 @@ body.visual-flash-try #app-shell {
         <button class="btn-top" id="btn-sound" onclick="toggleAudio()">🔊 Sonido</button>
         <button class="btn-top" id="btn-music" onclick="toggleMusic()">🎺 Aventura</button>
         <button class="btn-top btn-records" onclick="openRecordsModal()">🏆 Registros</button>
+        <button class="btn-top btn-eval-top" onclick="openEvalModal()">📊 Evaluación</button>
         <button class="btn-top" id="btn-teacher" onclick="openTeacherModal()">⚙️ Docente</button>
         <button class="btn-top btn-cards" onclick="openPrintCardsModal()">📄 Tarjetas</button>
         <button class="btn-top btn-diploma-top" onclick="openDiplomaModal()">📜 Diplomas</button>
@@ -2094,7 +2175,7 @@ body.visual-flash-try #app-shell {
 
       <div class="diploma-preview-card">
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f59e0b;padding-bottom:8px;margin-bottom:10px;font-size:12px;font-weight:900;">
-          <span style="color:#0369a1;text-align:left;">CEIP MUELLE DEL TINTO<br><small style="color:#64748b;font-weight:700;">San Juan del Puerto • Huelva</small></span>
+          <span style="color:#0369a1;text-align:left;">CEIP MUELLE DEL TINTO<br><small style="color:#64748b;font-weight:700;">Huelva capital • Andalucía</small></span>
           <span style="font-size:34px;">🏆</span>
           <span style="color:#b45309;text-align:right;">SOGATIRA MATEMÁTICA 3D<br><small style="color:#64748b;font-weight:700;">Fauna Autóctona de Huelva</small></span>
         </div>
@@ -2140,6 +2221,34 @@ body.visual-flash-try #app-shell {
         <button class="choice-btn selected" style="flex:1.2;min-width:150px;" onclick="TeamRecords.exportCSV()">📊 Exportar Excel (CSV)</button>
         <button class="choice-btn selected-gold" style="flex:1.2;min-width:150px;" onclick="printRecordsReport()">🖨️ Imprimir Informe</button>
         <button class="choice-btn" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;" onclick="confirmClearRecords()">🗑️ Borrar Todo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: CUADERNO DE EVALUACIÓN COMPETENCIAL LOMLOE (ANDALUCÍA) -->
+  <div class="modal-overlay" id="eval-modal">
+    <div class="modal-box" style="max-width:940px;">
+      <div style="font-size:11px;font-weight:900;color:#34d399;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">
+        Junta de Andalucía • CEIP Muelle del Tinto (Huelva capital) • Orden 30/05/2023
+      </div>
+      <h3 style="color:#fcd34d;font-size:21px;margin-bottom:6px;">📊 Cuaderno de Evaluación Automática: Cálculo, Saberes y Criterios</h3>
+      <p style="font-size:12px;color:#94a3b8;margin-bottom:10px;">
+        🔒 Privacidad centro público: se guarda solo en este dispositivo. Puedes usar <b>iniciales o nombres</b> del alumnado (ej: <i>A.G., M.R.</i>).
+      </p>
+
+      <div class="modal-tabs">
+        <button class="tab-btn active" id="etab-student" onclick="switchEvalTab('student')">👤 Por Alumno / Iniciales</button>
+        <button class="tab-btn" id="etab-class" onclick="switchEvalTab('class')">📋 Rúbrica Global de Clase</button>
+        <button class="tab-btn" id="etab-curriculum" onclick="switchEvalTab('curriculum')">🧭 Criterios y Saberes Andalucía</button>
+      </div>
+
+      <div class="records-scroll" id="eval-content-box" style="max-height:54vh;padding:10px;text-align:left;"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <button class="choice-btn" style="flex:1;min-width:100px;" onclick="closeEvalModal()">Cerrar</button>
+        <button class="choice-btn selected" style="flex:1.4;min-width:170px;" onclick="EvaluationEngine.exportCSV()">📊 Exportar Excel / Séneca (CSV)</button>
+        <button class="choice-btn selected-gold" style="flex:1.4;min-width:170px;" onclick="printEvalReport()">🖨️ Imprimir Informe Oficial (A4)</button>
+        <button class="choice-btn" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;" onclick="confirmClearEval()">🗑️ Limpiar</button>
       </div>
     </div>
   </div>
@@ -6165,7 +6274,7 @@ const PrintEngine = (() => {
           <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f59e0b;padding-bottom:4mm;">
             <div style="font-family:'Segoe UI',sans-serif;font-size:14px;font-weight:900;color:#0369a1;text-align:left;">
               CEIP MUELLE DEL TINTO<br>
-              <span style="font-size:11px;font-weight:700;color:#475569;">San Juan del Puerto • Huelva</span>
+              <span style="font-size:11px;font-weight:700;color:#475569;">Huelva capital • Andalucía</span>
             </div>
             <div style="font-size:44px;line-height:1;">🏆</div>
             <div style="font-family:'Segoe UI',sans-serif;font-size:14px;font-weight:900;color:#b45309;text-align:right;">
@@ -6242,7 +6351,7 @@ const PrintEngine = (() => {
     g.fillText('CEIP MUELLE DEL TINTO', 100, 130);
     g.fillStyle = '#475569';
     g.font = '20px "Segoe UI", sans-serif';
-    g.fillText('San Juan del Puerto • Huelva', 100, 160);
+    g.fillText('Huelva capital • Andalucía', 100, 160);
 
     g.fillStyle = '#b45309';
     g.font = 'bold 28px "Segoe UI", sans-serif';
@@ -6402,6 +6511,502 @@ const PrintEngine = (() => {
     buildDiplomaHTML,
     buildRecordsReportHTML,
     downloadDiplomaPNG
+  };
+})();
+
+
+/* =========================================================================
+   CUADERNO DE EVALUACIÓN AUTOMÁTICA LOMLOE — ANDALUCÍA (SÉNECA)
+   Centro Público CEIP Muelle del Tinto • Huelva capital, Andalucía
+   Normativa: Decreto 100/2023 (Infantil), Decreto 101/2023 y Orden 30/05/2023 (Primaria)
+   ========================================================================= */
+const EvaluationEngine = (() => {
+  const STORAGE_KEY = 'sogatira_evaluacion_lomloe_andalucia_v1';
+  const ROSTER_KEY  = 'sogatira_alumnado_iniciales_v1';
+
+  // Official LOMLOE Andalucía Curriculum Mapping (Orden de 30 de mayo de 2023)
+  const CURRICULUM_MAP = {
+    inf_neae: {
+      normativa: 'Decreto 100/2023 y Orden 30/05/2023 (Ed. Infantil / NEAE — Andalucía)',
+      ciclo: 'Ed. Infantil / Atención DUA-NEAE',
+      criterios: {
+        'DEE.2.1.1': {
+          code: 'DEE.2.1.1',
+          desc: 'Establecer relaciones entre objetos y colecciones (conteo 1 a 1, clasificación, comparación y ordenación).',
+          saber: 'DEE.A.2 — Colecciones, cuantificadores básicos y conteo funcional'
+        },
+        'DEE.2.1.2': {
+          code: 'DEE.2.1.2',
+          desc: 'Utilizar cuantificadores básicos, nociones de suma/resta visual, monedas, reloj y formas en situaciones cotidianas.',
+          saber: 'DEE.A.3 — Cuantificación cotidiana, medida y signos visuales (LSE / Pictogramas)'
+        },
+        'DEE.2.2.1': {
+          code: 'DEE.2.2.1',
+          desc: 'Aplicar estrategias sencillas de observación, seriación y resolución de retos cotidianos.',
+          saber: 'DEE.B.2 — Secuencias lógicas y pensamiento computacional inicial'
+        },
+        'DEE.2.3.1': {
+          code: 'DEE.2.3.1',
+          desc: 'Reconocer elementos de la fauna y entorno natural de Huelva y Andalucía en situaciones problematizadas.',
+          saber: 'DEE.C.1 — Seres vivos, fauna autóctona de Doñana y entorno próximo'
+        }
+      }
+    },
+    ciclo1: {
+      normativa: 'Decreto 101/2023 y Orden 30/05/2023 (1.º Ciclo Primaria — Andalucía)',
+      ciclo: '1.º Ciclo Primaria (1.º y 2.º)',
+      criterios: {
+        'MAT.1.1.1': {
+          code: 'MAT.1.1.1',
+          desc: 'Comprender preguntas planteadas reconociendo información en problemas cotidianos del entorno de Huelva.',
+          saber: 'MA.01.A.2 — Comprensión e interpretación de situaciones problematizadas'
+        },
+        'MAT.1.2.1': {
+          code: 'MAT.1.2.1',
+          desc: 'Emplear estrategias de cálculo mental y operaciones básicas (sumas, restas, dobles, mitades, tablas 2, 5, 10).',
+          saber: 'MA.01.A.3.1 — Estrategias de cálculo mental y operaciones con números naturales'
+        },
+        'MAT.1.4.1': {
+          code: 'MAT.1.4.1',
+          desc: 'Describir y continuar rutinas, patrones y series numéricas ABN.',
+          saber: 'MA.01.D.1.1 — Patrones, regularidades y relaciones numéricas ABN'
+        },
+        'MAT.1.5.1': {
+          code: 'MAT.1.5.1',
+          desc: 'Reconocer conexiones matemáticas con la vida cotidiana: tiempo (reloj), euros, valor posicional y formas.',
+          saber: 'MA.01.B.1 / MA.01.C.1 — Sentido de la medida, sistema monetario y formas'
+        }
+      }
+    },
+    ciclo2: {
+      normativa: 'Decreto 101/2023 y Orden 30/05/2023 (2.º Ciclo Primaria — Andalucía)',
+      ciclo: '2.º Ciclo Primaria (3.º y 4.º)',
+      criterios: {
+        'MAT.2.1.1': {
+          code: 'MAT.2.1.1',
+          desc: 'Interpretar de forma verbal o gráfica problemas cotidianos vinculados a la fauna y entorno de Huelva.',
+          saber: 'MA.02.A.2 — Análisis y resolución de problemas contextualizados'
+        },
+        'MAT.2.2.1': {
+          code: 'MAT.2.2.1',
+          desc: 'Comparar y emplear estrategias ágiles de cálculo mental, tablas de multiplicar y divisiones exactas.',
+          saber: 'MA.02.A.3.1 — Cálculo mental, multiplicación, división exacta y operaciones'
+        },
+        'MAT.2.4.1': {
+          code: 'MAT.2.4.1',
+          desc: 'Identificar, describir y continuar patrones, regularidades y series numéricas.',
+          saber: 'MA.02.D.1.1 — Patrones numéricos y pensamiento algebraico'
+        },
+        'MAT.2.5.1': {
+          code: 'MAT.2.5.1',
+          desc: 'Aplicar magnitudes (m/cm, kg/g, tiempo), fracciones básicas (1/2, 1/3, 1/4) y geometría a situaciones reales.',
+          saber: 'MA.02.B.1 / MA.02.C.1 — Sentido de la medida, fracciones y sentido espacial'
+        }
+      }
+    },
+    ciclo3: {
+      normativa: 'Decreto 101/2023 y Orden 30/05/2023 (3.º Ciclo Primaria — Andalucía)',
+      ciclo: '3.º Ciclo Primaria (5.º y 6.º)',
+      criterios: {
+        'MAT.3.1.1': {
+          code: 'MAT.3.1.1',
+          desc: 'Comprender problemas complejos de la vida cotidiana seleccionando datos y relaciones matemáticas.',
+          saber: 'MA.03.A.2 — Resolución de problemas contextualizados (Doñana y Andalucía)'
+        },
+        'MAT.3.2.1': {
+          code: 'MAT.3.2.1',
+          desc: 'Aplicar estrategias de cálculo mental, jerarquía de operaciones combinadas, porcentajes, potencias y raíces.',
+          saber: 'MA.03.A.3.1 — Operaciones combinadas, cálculo mental, porcentajes y potencias'
+        },
+        'MAT.3.4.1': {
+          code: 'MAT.3.4.1',
+          desc: 'Reconocer, describir y continuar patrones aritméticos y geométricos.',
+          saber: 'MA.03.D.1.1 — Patrones, regularidades y relaciones funcionales'
+        },
+        'MAT.3.5.1': {
+          code: 'MAT.3.5.1',
+          desc: 'Integrar decimales, fracciones, divisibilidad (m.c.m./M.C.D.), unidades y cálculo de áreas en contextos reales.',
+          saber: 'MA.03.B.1 / MA.03.C.1 — Medida, divisibilidad, fracciones y áreas'
+        }
+      }
+    }
+  };
+
+  let currentMatchLog = []; // attempts during the active match for immediate end-of-game summary
+
+  function cycleForGrade(gradeCode) {
+    if (gradeCode === 'neae' || gradeCode === 'inf') return 'inf_neae';
+    if (gradeCode === '1prim' || gradeCode === '2prim') return 'ciclo1';
+    if (gradeCode === '3prim' || gradeCode === '4prim') return 'ciclo2';
+    return 'ciclo3';
+  }
+
+  // Classify ANY question automatically into official Andalucía Criterion + Basic Knowledge + Calculation Block
+  function tagQuestion(q, gradeCode, neaeProf = 'general') {
+    const cyc = cycleForGrade(gradeCode);
+    const cat = String(q?.cat || '').toLowerCase();
+    const key = String(q?.key || '').toLowerCase();
+
+    let block = 'Cálculo Mental';
+    if (cat.includes('problema') || key.startsWith('prob-')) block = 'Resolución de Problemas';
+    else if (cat.includes('serie') || cat.includes('lógica') || cat.includes('patrón') || cat.includes('oculto') || cat.includes('abn') || cat.includes('cuenta atrás') || key.startsWith('ser-')) block = 'Series, Patrones y ABN';
+    else if (cat.includes('medida') || cat.includes('saberes') || cat.includes('reloj') || cat.includes('euro') || cat.includes('forma') || cat.includes('vida diaria') || key.startsWith('med-')) block = 'Medidas, Tiempo, Dinero y Geometría';
+    else if (cat.includes('porcent')) block = 'Porcentajes';
+    else if (cat.includes('combinad')) block = 'Operaciones Combinadas';
+    else if (cat.includes('multipl') || cat.includes('tabla') || cat.includes('doble') || cat.includes('grupo')) block = 'Multiplicación y Tablas';
+    else if (cat.includes('divis') || cat.includes('mitad') || cat.includes('reparto')) block = 'División y Reparto';
+    else if (cat.includes('resta') || cat.includes('quitar')) block = 'Resta y Cálculo Mental';
+    else if (cat.includes('suma') || cat.includes('juntar') || cat.includes('amigo') || cat.includes('completar')) block = 'Suma y Amigos del 10';
+    else if (cat.includes('conteo') || cat.includes('dedo') || cat.includes('signo') || cat.includes('lse')) block = 'Conteo y Signos Visuales';
+
+    let critCode = '';
+    if (cyc === 'inf_neae') {
+      if (block === 'Resolución de Problemas') critCode = 'DEE.2.3.1';
+      else if (block === 'Series, Patrones y ABN') critCode = 'DEE.2.2.1';
+      else if (block === 'Conteo y Signos Visuales') critCode = 'DEE.2.1.1';
+      else critCode = 'DEE.2.1.2';
+    } else if (cyc === 'ciclo1') {
+      if (block === 'Resolución de Problemas') critCode = 'MAT.1.1.1';
+      else if (block === 'Series, Patrones y ABN') critCode = 'MAT.1.4.1';
+      else if (block === 'Medidas, Tiempo, Dinero y Geometría') critCode = 'MAT.1.5.1';
+      else critCode = 'MAT.1.2.1';
+    } else if (cyc === 'ciclo2') {
+      if (block === 'Resolución de Problemas') critCode = 'MAT.2.1.1';
+      else if (block === 'Series, Patrones y ABN') critCode = 'MAT.2.4.1';
+      else if (block === 'Medidas, Tiempo, Dinero y Geometría') critCode = 'MAT.2.5.1';
+      else critCode = 'MAT.2.2.1';
+    } else {
+      if (block === 'Resolución de Problemas') critCode = 'MAT.3.1.1';
+      else if (block === 'Series, Patrones y ABN') critCode = 'MAT.3.4.1';
+      else if (block === 'Medidas, Tiempo, Dinero y Geometría') critCode = 'MAT.3.5.1';
+      else critCode = 'MAT.3.2.1';
+    }
+
+    const meta = CURRICULUM_MAP[cyc].criterios[critCode];
+    return {
+      cycle: cyc,
+      normativa: CURRICULUM_MAP[cyc].normativa,
+      cicloLabel: CURRICULUM_MAP[cyc].ciclo,
+      criterion: critCode,
+      criterionDesc: meta ? meta.desc : '',
+      saber: meta ? meta.saber : '',
+      block,
+      neaeProf: gradeCode === 'neae' ? neaeProf : 'none'
+    };
+  }
+
+  // Andalucía / Séneca Rubric Scale
+  function rubricForPct(pct) {
+    if (pct >= 90) return { code: 'SO', label: 'Sobresaliente', color: '#16a34a', bg: 'rgba(22,163,74,0.2)', note: 'Dominio excelente' };
+    if (pct >= 75) return { code: 'NT', label: 'Notable', color: '#0ea5e9', bg: 'rgba(14,165,233,0.2)', note: 'Dominio notable' };
+    if (pct >= 60) return { code: 'BI', label: 'Bien', color: '#eab308', bg: 'rgba(234,179,8,0.2)', note: 'Adquirido adecuadamente' };
+    if (pct >= 50) return { code: 'SU', label: 'Suficiente', color: '#f97316', bg: 'rgba(249,115,22,0.2)', note: 'En consolidación' };
+    return { code: 'IN', label: 'Insuficiente', color: '#ef4444', bg: 'rgba(239,68,68,0.2)', note: 'Requiere refuerzo' };
+  }
+
+  function loadStore() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object') return parsed;
+      }
+    } catch (e) {}
+    return { students: {} };
+  }
+
+  function saveStore(data) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    } catch (e) {}
+  }
+
+  function loadRoster() {
+    try {
+      const raw = localStorage.getItem(ROSTER_KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function saveRoster(list) {
+    try {
+      localStorage.setItem(ROSTER_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  function addRosterStudent(nameOrInitials) {
+    const clean = String(nameOrInitials || '').trim();
+    if (!clean) return;
+    const list = loadRoster();
+    if (!list.some(x => x.toLowerCase() === clean.toLowerCase())) {
+      list.push(clean);
+      saveRoster(list);
+    }
+  }
+
+  function removeRosterStudent(nameOrInitials) {
+    const list = loadRoster().filter(x => x !== nameOrInitials);
+    saveRoster(list);
+  }
+
+  function normKey(name) {
+    return String(name || 'Alumno').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
+  function startNewMatchTracking() {
+    currentMatchLog = [];
+  }
+
+  // Log every single answered challenge automatically!
+  function logAttempt(studentName, gradeCode, neaeProf, q, isCorrect, elapsedSec) {
+    const cleanName = String(studentName || 'Alumno').trim() || 'Alumno';
+    const tag = tagQuestion(q, gradeCode, neaeProf);
+    const sec = Math.max(0.4, Math.min(60, Number(elapsedSec) || 4));
+
+    // Add to active match log
+    currentMatchLog.push({
+      student: cleanName,
+      grade: gradeCode,
+      isCorrect: !!isCorrect,
+      sec,
+      ...tag
+    });
+
+    // Persist in localStorage per student/initials!
+    const store = loadStore();
+    const k = normKey(cleanName);
+    if (!store.students[k]) {
+      store.students[k] = {
+        name: cleanName,
+        lastGrade: gradeCode,
+        lastNeae: tag.neaeProf,
+        lastDate: new Date().toISOString(),
+        total: 0,
+        hits: 0,
+        totalTimeSec: 0,
+        criterios: {},
+        blocks: {}
+      };
+    }
+
+    const st = store.students[k];
+    st.name = cleanName;
+    st.lastGrade = gradeCode;
+    st.lastNeae = tag.neaeProf;
+    st.lastDate = new Date().toISOString();
+    st.total++;
+    if (isCorrect) st.hits++;
+    st.totalTimeSec = Math.round((st.totalTimeSec + sec) * 10) / 10;
+
+    if (!st.criterios[tag.criterion]) {
+      st.criterios[tag.criterion] = {
+        code: tag.criterion,
+        desc: tag.criterionDesc,
+        saber: tag.saber,
+        hits: 0,
+        total: 0
+      };
+    }
+    st.criterios[tag.criterion].total++;
+    if (isCorrect) st.criterios[tag.criterion].hits++;
+
+    if (!st.blocks[tag.block]) {
+      st.blocks[tag.block] = { hits: 0, total: 0 };
+    }
+    st.blocks[tag.block].total++;
+    if (isCorrect) st.blocks[tag.block].hits++;
+
+    saveStore(store);
+    addRosterStudent(cleanName);
+  }
+
+  function getMatchSummary() {
+    if (currentMatchLog.length === 0) return null;
+    const byCrit = {};
+    const byBlock = {};
+    currentMatchLog.forEach(item => {
+      if (!byCrit[item.criterion]) {
+        byCrit[item.criterion] = { code: item.criterion, desc: item.criterionDesc, saber: item.saber, hits: 0, total: 0 };
+      }
+      byCrit[item.criterion].total++;
+      if (item.isCorrect) byCrit[item.criterion].hits++;
+
+      if (!byBlock[item.block]) byBlock[item.block] = { hits: 0, total: 0 };
+      byBlock[item.block].total++;
+      if (item.isCorrect) byBlock[item.block].hits++;
+    });
+    return {
+      normativa: currentMatchLog[0].normativa,
+      ciclo: currentMatchLog[0].cicloLabel,
+      criterios: Object.values(byCrit),
+      blocks: byBlock,
+      total: currentMatchLog.length
+    };
+  }
+
+  function getAllStudents() {
+    const store = loadStore();
+    return Object.values(store.students).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  }
+
+  function computePedagogicalNote(st) {
+    const blocks = Object.entries(st.blocks || {});
+    if (blocks.length === 0) return 'Sin suficientes evidencias todavía.';
+    const strengths = [];
+    const reinforce = [];
+    blocks.forEach(([bName, v]) => {
+      const pct = v.total > 0 ? Math.round((v.hits / v.total) * 100) : 0;
+      if (pct >= 80 && v.total >= 2) strengths.push(`${bName} (${pct}%)`);
+      else if (pct < 60 && v.total >= 2) reinforce.push(`${bName} (${pct}%)`);
+    });
+    const parts = [];
+    if (strengths.length) parts.push(`✅ Fortalezas: ${strengths.join(', ')}.`);
+    if (reinforce.length) parts.push(`🎯 Conviene reforzar: ${reinforce.join(', ')}.`);
+    if (parts.length === 0) parts.push('📈 Progreso equilibrado; continuar practicando cálculo mental y problemas de Huelva.');
+    return parts.join(' ');
+  }
+
+  function clearAll() {
+    saveStore({ students: {} });
+    currentMatchLog = [];
+  }
+
+  // Export CSV ready for Excel / Séneca import/tracking (UTF-8 BOM, semicolon delimited)
+  function exportCSV() {
+    const students = getAllStudents();
+    const rows = [[
+      'Centro', 'Comunidad', 'Alumnado / Iniciales', 'Curso', 'Total Retos', 'Aciertos',
+      '% Cálculo', 'Nota Séneca (0-10)', 'Calificación LOMLOE', 'Velocidad Media (s)',
+      'Criterios Evaluados (Orden 30/05/2023 Andalucía)', 'Observaciones Automáticas'
+    ]];
+    students.forEach(st => {
+      const pct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : 0;
+      const nota = st.total > 0 ? ((st.hits / st.total) * 10).toFixed(1).replace('.', ',') : '0,0';
+      const rub = rubricForPct(pct);
+      const avgSec = st.total > 0 ? (st.totalTimeSec / st.total).toFixed(1).replace('.', ',') : '0,0';
+      const crits = Object.values(st.criterios || {})
+        .map(c => `${c.code}: ${Math.round((c.hits / c.total) * 100)}% (${c.hits}/${c.total})`)
+        .join(' | ');
+      rows.push([
+        'CEIP Muelle del Tinto (Huelva capital)',
+        'Andalucía (Junta de Andalucía)',
+        st.name,
+        GRADE_LABELS[st.lastGrade] || st.lastGrade,
+        st.total,
+        st.hits,
+        pct + '%',
+        nota,
+        `${rub.code} (${rub.label})`,
+        avgSec + ' s',
+        crits,
+        computePedagogicalNote(st)
+      ]);
+    });
+    const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Evaluacion_LOMLOE_Andalucia_CEIP_Muelle_del_Tinto_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  // Printable Official A4 Report (CEIP Muelle del Tinto — Huelva capital, Andalucía)
+  function buildOfficialReportHTML(selectedStudentKey = '') {
+    const all = getAllStudents();
+    const list = selectedStudentKey
+      ? all.filter(s => normKey(s.name) === selectedStudentKey)
+      : all;
+    const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+
+    return `
+      <div class="print-page" style="font-family:'Segoe UI',sans-serif;padding:7mm;background:#ffffff;color:#0f172a;">
+        <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #047857;padding-bottom:6px;margin-bottom:10px;">
+          <div>
+            <div style="font-size:11px;font-weight:800;color:#047857;text-transform:uppercase;letter-spacing:1px;">Junta de Andalucía • Consejería de Desarrollo Educativo y F.P.</div>
+            <h1 style="font-size:20px;color:#0f172a;margin:2px 0;">📊 INFORME DE EVALUACIÓN COMPETENCIAL — CÁLCULO Y SABERES</h1>
+            <div style="font-size:12px;color:#475569;"><b>CEIP Muelle del Tinto</b> (Centro Público • Huelva capital, Andalucía) • Orden 30/05/2023 (LOMLOE)</div>
+          </div>
+          <div style="text-align:right;font-size:11px;color:#475569;">
+            <div><b>Fecha:</b> ${today}</div>
+            <div><b>Recurso:</b> Sogatira Matemática 3D</div>
+            <div><b>Docente:</b> Cristina Méndez (@profeperdIA)</div>
+          </div>
+        </div>
+
+        ${list.length === 0 ? `<p style="font-size:14px;color:#475569;">No hay registros de evaluación todavía.</p>` : `
+          <table style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;">
+            <thead>
+              <tr style="background:#064e3b;color:#ffffff;">
+                <th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Alumno / Iniciales</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;">Curso</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;">Retos</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;">% Cálculo</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;">Nota / Nivel</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;">Velocidad</th>
+                <th style="border:1px solid #cbd5e1;padding:6px;text-align:left;">Criterios de Evaluación (Orden 30/05/2023)</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${list.map((st, idx) => {
+                const pct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : 0;
+                const nota = st.total > 0 ? ((st.hits / st.total) * 10).toFixed(1) : '0.0';
+                const rub = rubricForPct(pct);
+                const avgSec = st.total > 0 ? (st.totalTimeSec / st.total).toFixed(1) : '0.0';
+                const critsHtml = Object.values(st.criterios || {}).map(c => {
+                  const cp = Math.round((c.hits / c.total) * 100);
+                  return `<div><b>${escapeHtml(c.code)}</b>: ${cp}% (${c.hits}/${c.total}) — <span style="color:#475569;">${escapeHtml(c.saber)}</span></div>`;
+                }).join('');
+                return `
+                  <tr style="background:${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};">
+                    <td style="border:1px solid #cbd5e1;padding:6px;font-weight:900;">${escapeHtml(st.name)}</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;">${GRADE_LABELS[st.lastGrade] || st.lastGrade}</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;">${st.hits}/${st.total}</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:900;">${pct}%</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;font-weight:900;color:${rub.color};">${nota} (${rub.code})</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px;text-align:center;">${avgSec}s</td>
+                    <td style="border:1px solid #cbd5e1;padding:6px;font-size:10.5px;">${critsHtml}</td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        `}
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-size:11px;color:#475569;">
+          <div>Escala Séneca Andalucía: <b>SO</b> (90-100%) • <b>NT</b> (75-89%) • <b>BI</b> (60-74%) • <b>SU</b> (50-59%) • <b>IN</b> (&lt;50%)</div>
+          <div style="text-align:center;">
+            <div style="border-top:1px solid #64748b;width:190px;margin-bottom:4px;"></div>
+            <b>Firma Docente</b> • CEIP Muelle del Tinto (Huelva)
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  return {
+    CURRICULUM_MAP,
+    tagQuestion,
+    rubricForPct,
+    startNewMatchTracking,
+    logAttempt,
+    getMatchSummary,
+    getAllStudents,
+    loadRoster,
+    addRosterStudent,
+    removeRosterStudent,
+    computePedagogicalNote,
+    clearAll,
+    exportCSV,
+    buildOfficialReportHTML,
+    normKey
   };
 })();
 
@@ -7802,6 +8407,7 @@ const OnlineArena = (() => {
 
   function startOnlineMatchUI(data) {
     document.body.classList.add('in-game');
+    if (typeof EvaluationEngine !== 'undefined') EvaluationEngine.startNewMatchTracking();
     // Sync local curriculum settings to room settings!
     grade = data.grade;
     diff = data.diff;
@@ -8004,6 +8610,10 @@ const OnlineArena = (() => {
     const selected = currentOnlineQ.opts[idx];
     const isCorrect = String(selected) === String(currentOnlineQ.correct);
     const elapsed = (Date.now() - onlineQStart) / 1000;
+    if (typeof EvaluationEngine !== 'undefined') {
+      const myName = myRole === 'p1' ? activeRoomData.p1?.name : activeRoomData.p2?.name;
+      EvaluationEngine.logAttempt(myName, activeRoomData.grade, 'general', currentOnlineQ, isCorrect, elapsed);
+    }
     const fxSide = myRole === 'p1' ? 'left' : 'right';
     const evId = `${myRole}-${Date.now()}-${Math.floor(Math.random() * 999)}`;
     lastSeenEventId = evId; // avoid double FX on our own screen
@@ -8170,6 +8780,8 @@ const OnlineArena = (() => {
         <div class="didactic-box">
           <b>🌿 Sabías que... (Fauna de Huelva):</b><br>${escapeHtml(fact)}
         </div>
+
+        ${typeof renderAutoEvalSummaryCard === 'function' ? renderAutoEvalSummaryCard() : ''}
 
         ${myStats.tot > 0 && myStats.pct >= 80 ? `
           <div style="background:rgba(16,185,129,0.16);border:2px solid #10b981;border-radius:16px;padding:12px;margin:10px 0;">
@@ -8430,32 +9042,39 @@ function showMenu() {
             <button class="choice-btn selected-gold" style="background:linear-gradient(180deg,#06b6d4,#0e7490);border-color:#67e8f9;border-bottom-color:#083344;" onclick="OnlineArena.openLobby()">🌐 Sala Online (Colegio)</button>
           </div>
 
-          <div class="section-title"><span class="step-pill">2</span> Equipos Participantes</div>
+          <div class="section-title"><span class="step-pill">2</span> Alumnado (Nombres / Iniciales) o Equipos</div>
           <div class="name-inputs">
             <div class="team-input-wrap">
-              <span class="team-input-label" style="color:#4ade80;">🟢 Equipo Izquierdo (Lince &amp; Flamenco)</span>
-              <input type="text" id="name1" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Nombre Equipo 1">
+              <span class="team-input-label" style="color:#4ade80;">🟢 Alumno / Iniciales / Equipo 1</span>
+              <input type="text" id="name1" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: A.G., Lucía o Equipo Lince">
             </div>
             <div class="team-input-wrap">
-              <span class="team-input-label" style="color:#fb7185;">🔴 Equipo Derecho (Jabalí &amp; Camaleón)</span>
-              <input type="text" id="name2" class="input-box" value="${escapeHtml(p2Name)}" placeholder="Nombre Equipo 2" ${mode==='1p'?'disabled style="opacity:0.45;"':''}>
+              <span class="team-input-label" style="color:#fb7185;">🔴 Alumno / Iniciales / Equipo 2</span>
+              <input type="text" id="name2" class="input-box" value="${escapeHtml(p2Name)}" placeholder="Ej: M.R., Hugo o Equipo 2" ${mode==='1p'?'disabled style="opacity:0.45;"':''}>
             </div>
           </div>
 
-          ${savedTeams.length > 0 ? `
-            <div class="saved-team-chips">
-              <span style="font-size:11px;color:#94a3b8;font-weight:800;">⭐ Equipos guardados:</span>
-              ${savedTeams.map(t => `
-                <button class="team-chip" title="Clic: Equipo 1 | Shift+Clic: Equipo 2" onclick="pickSavedTeam(event, '${escapeHtml(t.name)}')">
-                  ${escapeHtml(t.name)} (${t.wins}🏆)
-                </button>
-              `).join('')}
-            </div>
-          ` : `
-            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">
-              💾 Los resultados de cada equipo se guardarán automáticamente en <b>🏆 Registros</b>.
-            </div>
-          `}
+          ${(() => {
+            const roster = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.loadRoster() : [];
+            const merged = [...new Set([...roster, ...savedTeams.map(t => t.name)])].slice(0, 10);
+            if (merged.length > 0) {
+              return `
+                <div class="saved-team-chips">
+                  <span style="font-size:11px;color:#94a3b8;font-weight:800;">👤 Alumnado / Equipos (clic para elegir):</span>
+                  ${merged.map(nm => `
+                    <button class="team-chip" title="Clic: Jugador 1 | Shift+Clic: Jugador 2" onclick="pickSavedTeam(event, '${escapeHtml(nm)}')">
+                      ${escapeHtml(nm)}
+                    </button>
+                  `).join('')}
+                </div>
+              `;
+            }
+            return `
+              <div style="font-size:11px;color:#94a3b8;margin-top:2px;">
+                📊 Escribe nombres o <b>iniciales</b> (ej: <i>A.G., M.L.</i>) para evaluar automáticamente cálculo, saberes y criterios LOMLOE en <b>📊 Evaluación</b>.
+              </div>
+            `;
+          })()}
         </div>
 
         <!-- RIGHT COLUMN: GRADE, DIFFICULTY, TIME & BANK STATUS -->
@@ -8595,6 +9214,7 @@ function startGame() {
   document.getElementById('btn-menu').style.display = 'inline-flex';
 
   matchId = `match-${Date.now()}-${Math.floor(Math.random() * 9999)}`;
+  if (typeof EvaluationEngine !== 'undefined') EvaluationEngine.startNewMatchTracking();
   ropePosition = 0;
   resetPowerups();
   timeLeft = duration;
@@ -9046,6 +9666,9 @@ function checkCoopByIdx(idx, btn) {
   const selected = currentCoopQ.opts[idx];
   const isCorrect = String(selected) === String(currentCoopQ.correct);
   const elapsed = (Date.now() - (qStartTime.p1 || Date.now())) / 1000;
+  if (typeof EvaluationEngine !== 'undefined') {
+    EvaluationEngine.logAttempt(p1Name, grade, neaeProfile, currentCoopQ, isCorrect, elapsed);
+  }
 
   if (isCorrect) {
     if (btn) btn.classList.add('correct');
@@ -9114,6 +9737,9 @@ function checkAnswerByIdx(pId, idx, btn) {
   const isCorrect = String(selected) === String(q.correct);
   const elapsed = (Date.now() - (qStartTime[pId] || Date.now())) / 1000;
   const fxSide = mode === '2p' ? (pId === 'p1' ? 'left' : 'right') : 'center';
+  if (typeof EvaluationEngine !== 'undefined') {
+    EvaluationEngine.logAttempt(pId === 'p1' ? p1Name : p2Name, grade, neaeProfile, q, isCorrect, elapsed);
+  }
 
   if (isCorrect) {
     if (btn) btn.classList.add('correct');
@@ -9311,6 +9937,8 @@ function finishGame(reason) {
         <b>🌿 Sabías que... (Fauna y Entorno de Huelva):</b><br>${escapeHtml(fact)}
       </div>
 
+      ${renderAutoEvalSummaryCard()}
+
       ${reason === 'time' && Math.abs(ropePosition) < WIN_PULLS ? `
         <div style="background:rgba(2,132,199,0.16);border:2px dashed #38bdf8;border-radius:16px;padding:12px;margin:12px 0;">
           <div style="font-size:14px;color:#7dd3fc;font-weight:900;margin-bottom:8px;">⏱️ ¿Queréis seguir en prórroga para llegar a los 10 tirones?</div>
@@ -9338,9 +9966,10 @@ function finishGame(reason) {
       `}
 
       <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
-        <button class="choice-btn selected" style="flex:1;min-width:160px;font-size:16px;" onclick="startGame()">🔁 Revancha Rápida</button>
-        <button class="choice-btn selected-gold" style="flex:1;min-width:160px;font-size:16px;" onclick="openRecordsModal()">🏆 Ver Ranking de Equipos</button>
-        <button class="choice-btn" style="flex:1;min-width:160px;font-size:16px;" onclick="showMenu()">🏠 Menú Principal</button>
+        <button class="choice-btn selected" style="flex:1;min-width:150px;font-size:15px;" onclick="startGame()">🔁 Revancha</button>
+        <button class="choice-btn" style="flex:1.2;min-width:170px;font-size:15px;background:linear-gradient(180deg,#15803d,#14532d);border-color:#86efac;color:#fff;" onclick="openEvalModal()">📊 Cuaderno LOMLOE</button>
+        <button class="choice-btn selected-gold" style="flex:1;min-width:150px;font-size:15px;" onclick="openRecordsModal()">🏆 Ranking</button>
+        <button class="choice-btn" style="flex:1;min-width:140px;font-size:15px;" onclick="showMenu()">🏠 Menú</button>
       </div>
     </div>
   `;
@@ -9662,6 +10291,267 @@ function confirmClearRecords() {
     TeamRecords.clearAll();
     renderRecordsModalBody();
     if (document.getElementById('menu-3d-preview')) showMenu();
+  }
+}
+
+/* =========================================================================
+   MODAL 5: CUADERNO DE EVALUACIÓN AUTOMÁTICA LOMLOE (ANDALUCÍA)
+   ========================================================================= */
+let activeEvalTab = 'student';
+let selectedEvalStudentKey = '';
+
+function renderAutoEvalSummaryCard() {
+  if (typeof EvaluationEngine === 'undefined') return '';
+  const sum = EvaluationEngine.getMatchSummary();
+  if (!sum || !sum.criterios || sum.criterios.length === 0) return '';
+  return `
+    <div class="eval-auto-summary">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+        <b style="color:#6ee7b7;font-size:13.5px;">📊 Evaluación Automática LOMLOE — ${escapeHtml(sum.normativa)}</b>
+        <button class="team-chip" style="border-color:#86efac;color:#dcfce7;background:rgba(21,128,61,0.35);" onclick="openEvalModal()">Ver Cuaderno Completo ↗</button>
+      </div>
+      <div style="display:grid;gap:6px;">
+        ${sum.criterios.map(c => {
+          const pct = c.total > 0 ? Math.round((c.hits / c.total) * 100) : 0;
+          const rub = EvaluationEngine.rubricForPct(pct);
+          return `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(7,20,32,0.7);border-radius:10px;padding:6px 10px;font-size:12px;flex-wrap:wrap;">
+              <div>
+                <b style="color:#fcd34d;">${escapeHtml(c.code)}</b> • <span style="color:#e2e8f0;">${escapeHtml(c.saber)}</span>
+              </div>
+              <span class="eval-badge-seneca" style="color:${rub.color};background:${rub.bg};">
+                ${c.hits}/${c.total} (${pct}%) • ${rub.code}
+              </span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function openEvalModal(tab = 'student') {
+  AdventureAudio.init();
+  activeEvalTab = tab;
+  document.getElementById('eval-modal').style.display = 'flex';
+  renderEvalModalBody();
+}
+
+function closeEvalModal() {
+  document.getElementById('eval-modal').style.display = 'none';
+}
+
+function switchEvalTab(tab) {
+  activeEvalTab = tab;
+  renderEvalModalBody();
+}
+
+function selectEvalStudent(key) {
+  selectedEvalStudentKey = key;
+  renderEvalModalBody();
+}
+
+function addRosterFromModal() {
+  const inp = document.getElementById('eval-new-student-input');
+  if (!inp) return;
+  const raw = inp.value.trim();
+  if (!raw) return;
+  // Support comma-separated list of initials or names (e.g. "A.G., M.L., C.R., J.P.")
+  raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean).forEach(nm => {
+    EvaluationEngine.addRosterStudent(nm);
+  });
+  inp.value = '';
+  AdventureAudio.playTone(620, 0.08, 'triangle');
+  renderEvalModalBody();
+  if (document.getElementById('menu-3d-preview')) showMenu();
+}
+
+function renderEvalModalBody() {
+  ['student', 'class', 'curriculum'].forEach(t => {
+    document.getElementById('etab-' + t)?.classList.toggle('active', activeEvalTab === t);
+  });
+  const box = document.getElementById('eval-content-box');
+  if (!box) return;
+
+  const students = EvaluationEngine.getAllStudents();
+  const roster = EvaluationEngine.loadRoster();
+
+  if (activeEvalTab === 'student') {
+    if (students.length > 0 && !students.some(s => EvaluationEngine.normKey(s.name) === selectedEvalStudentKey)) {
+      selectedEvalStudentKey = EvaluationEngine.normKey(students[0].name);
+    }
+    const activeSt = students.find(s => EvaluationEngine.normKey(s.name) === selectedEvalStudentKey) || null;
+
+    let rosterBar = `
+      <div style="background:#0b2033;border:1.5px dashed #38bdf8;border-radius:12px;padding:9px 12px;margin-bottom:10px;">
+        <div style="font-size:11.5px;font-weight:900;color:#7dd3fc;margin-bottom:6px;">👥 Añadir alumnado por nombres o iniciales (separados por comas, ej: A.G., M.L., P.R.):</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="text" id="eval-new-student-input" class="input-box" style="flex:1;min-width:200px;padding:7px 10px;font-size:13px;text-align:left;" placeholder="Ej: A.G., M.L., C.R., D.S.">
+          <button class="choice-btn selected" style="padding:7px 14px;font-size:12.5px;" onclick="addRosterFromModal()">➕ Guardar Lista</button>
+        </div>
+        ${roster.length > 0 ? `
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;">
+            ${roster.map(nm => `
+              <span class="team-chip" style="cursor:pointer;" onclick="p1Name='${escapeHtml(nm)}';closeEvalModal();showMenu();" title="Clic para seleccionar como Jugador 1">${escapeHtml(nm)}</span>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    if (!activeSt) {
+      box.innerHTML = rosterBar + `
+        <div style="padding:26px;text-align:center;color:#94a3b8;font-size:14px;">
+          📊 Todavía no hay respuestas evaluadas. ¡Escribe el nombre o las <b>iniciales</b> del alumno en el menú y juega una partida para generar automáticamente su evaluación LOMLOE (Andalucía)!
+        </div>
+      `;
+      return;
+    }
+
+    const pct = activeSt.total > 0 ? Math.round((activeSt.hits / activeSt.total) * 100) : 0;
+    const nota = activeSt.total > 0 ? ((activeSt.hits / activeSt.total) * 10).toFixed(1) : '0.0';
+    const avgSec = activeSt.total > 0 ? (activeSt.totalTimeSec / activeSt.total).toFixed(1) : '0.0';
+    const rub = EvaluationEngine.rubricForPct(pct);
+    const crits = Object.values(activeSt.criterios || {});
+    const blocks = Object.entries(activeSt.blocks || {});
+
+    box.innerHTML = rosterBar + `
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+        <span style="font-size:12px;font-weight:900;color:#fcd34d;">👤 Seleccionar Alumno / Iniciales:</span>
+        <select onchange="selectEvalStudent(this.value)" style="background:#071521;color:#fff;border:1.5px solid #f59e0b;border-radius:10px;padding:6px 12px;font-size:13px;font-weight:800;">
+          ${students.map(s => {
+            const k = EvaluationEngine.normKey(s.name);
+            return `<option value="${escapeHtml(k)}" ${k === selectedEvalStudentKey ? 'selected' : ''}>${escapeHtml(s.name)} (${GRADE_LABELS[s.lastGrade] || s.lastGrade} • ${s.total} retos)</option>`;
+          }).join('')}
+        </select>
+      </div>
+
+      <div class="eval-kpi-grid">
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val" style="color:${rub.color};">${nota} / 10</div>
+          <div class="eval-kpi-lbl">Nota Séneca (${rub.code} • ${rub.label})</div>
+        </div>
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val">${pct}%</div>
+          <div class="eval-kpi-lbl">Precisión Cálculo (${activeSt.hits}/${activeSt.total})</div>
+        </div>
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val" style="color:#38bdf8;">${avgSec} s</div>
+          <div class="eval-kpi-lbl">Agilidad Media / Reto</div>
+        </div>
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val" style="font-size:16px;color:#6ee7b7;">${GRADE_LABELS[activeSt.lastGrade] || activeSt.lastGrade}</div>
+          <div class="eval-kpi-lbl">Nivel Evaluado</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px;font-weight:900;color:#34d399;text-transform:uppercase;margin:8px 0 6px;">📌 Criterios de Evaluación y Saberes Básicos (Orden 30/05/2023 Andalucía)</div>
+      ${crits.map(c => {
+        const cp = c.total > 0 ? Math.round((c.hits / c.total) * 100) : 0;
+        const crub = EvaluationEngine.rubricForPct(cp);
+        return `
+          <div class="eval-crit-row">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div>
+                <b style="color:#fcd34d;font-size:13px;">${escapeHtml(c.code)}</b>
+                <span style="font-size:11.5px;color:#7dd3fc;"> — ${escapeHtml(c.saber)}</span>
+              </div>
+              <span class="eval-badge-seneca" style="color:${crub.color};background:${crub.bg};">${cp}% (${c.hits}/${c.total}) • ${crub.code}</span>
+            </div>
+            <div style="font-size:11.5px;color:#cbd5e1;margin-top:3px;">${escapeHtml(c.desc)}</div>
+            <div class="eval-bar-bg"><div class="eval-bar-fill" style="width:${cp}%;background:${crub.color};"></div></div>
+          </div>
+        `;
+      }).join('')}
+
+      <div style="font-size:12px;font-weight:900;color:#38bdf8;text-transform:uppercase;margin:10px 0 6px;">🧮 Desglose por Bloque de Cálculo y Saberes</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;margin-bottom:8px;">
+        ${blocks.map(([bName, v]) => {
+          const bp = v.total > 0 ? Math.round((v.hits / v.total) * 100) : 0;
+          const br = EvaluationEngine.rubricForPct(bp);
+          return `
+            <div style="background:#0a1e2f;border:1px solid #26435e;border-radius:10px;padding:7px 10px;font-size:12px;">
+              <div style="display:flex;justify-content:space-between;">
+                <b>${escapeHtml(bName)}</b>
+                <b style="color:${br.color};">${bp}%</b>
+              </div>
+              <div style="font-size:10.5px;color:#94a3b8;">${v.hits} aciertos de ${v.total} retos</div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+
+      <div class="didactic-box" style="margin:6px 0 0;font-size:12.5px;">
+        <b>📝 Observación Pedagógica Automática:</b> ${escapeHtml(EvaluationEngine.computePedagogicalNote(activeSt))}
+      </div>
+    `;
+  } else if (activeEvalTab === 'class') {
+    if (students.length === 0) {
+      box.innerHTML = `<div style="padding:28px;text-align:center;color:#94a3b8;font-size:14px;">📋 Aún no hay alumnado evaluado en el cuaderno.</div>`;
+      return;
+    }
+    box.innerHTML = `
+      <table class="stats-table" style="margin:0;font-size:13px;">
+        <thead>
+          <tr>
+            <th style="text-align:left;">Alumno / Iniciales</th>
+            <th>Curso</th>
+            <th>Retos</th>
+            <th>% Cálculo</th>
+            <th>Velocidad</th>
+            <th>Nota Séneca</th>
+            <th>Criterios Evaluados</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${students.map(st => {
+            const pct = st.total > 0 ? Math.round((st.hits / st.total) * 100) : 0;
+            const nota = st.total > 0 ? ((st.hits / st.total) * 10).toFixed(1) : '0.0';
+            const avgSec = st.total > 0 ? (st.totalTimeSec / st.total).toFixed(1) : '0.0';
+            const rub = EvaluationEngine.rubricForPct(pct);
+            const cList = Object.values(st.criterios || {}).map(c => `${c.code} (${Math.round((c.hits/c.total)*100)}%)`).join(', ');
+            return `
+              <tr style="cursor:pointer;" onclick="selectedEvalStudentKey='${escapeHtml(EvaluationEngine.normKey(st.name))}';switchEvalTab('student');">
+                <td style="text-align:left;font-weight:900;color:#fef08a;">${escapeHtml(st.name)}</td>
+                <td>${GRADE_LABELS[st.lastGrade] || st.lastGrade}</td>
+                <td>${st.hits}/${st.total}</td>
+                <td style="font-weight:900;">${pct}%</td>
+                <td>${avgSec}s</td>
+                <td><span class="eval-badge-seneca" style="color:${rub.color};background:${rub.bg};">${nota} (${rub.code})</span></td>
+                <td style="text-align:left;font-size:11px;color:#cbd5e1;">${escapeHtml(cList)}</td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+  } else {
+    // Official Andalusia LOMLOE Reference Table
+    box.innerHTML = Object.values(EvaluationEngine.CURRICULUM_MAP).map(cyc => `
+      <div style="background:#0a1e2f;border:1.5px solid #2b4e6d;border-radius:14px;padding:10px 12px;margin-bottom:10px;">
+        <div style="font-size:13px;font-weight:900;color:#fcd34d;margin-bottom:2px;">🏛️ ${escapeHtml(cyc.ciclo)}</div>
+        <div style="font-size:11px;color:#34d399;font-weight:800;margin-bottom:8px;">${escapeHtml(cyc.normativa)}</div>
+        ${Object.values(cyc.criterios).map(c => `
+          <div style="border-top:1px solid #1e3a52;padding:6px 0;font-size:12px;">
+            <b style="color:#38bdf8;">${escapeHtml(c.code)}</b> — <span style="color:#f1f5f9;">${escapeHtml(c.desc)}</span><br>
+            <span style="font-size:11px;color:#94a3b8;">📚 Saber básico: ${escapeHtml(c.saber)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `).join('');
+  }
+}
+
+function printEvalReport() {
+  const key = activeEvalTab === 'student' ? selectedEvalStudentKey : '';
+  PrintEngine.printHtml(EvaluationEngine.buildOfficialReportHTML(key), 'landscape');
+}
+
+function confirmClearEval() {
+  if (confirm('¿Seguro que quieres borrar los datos del Cuaderno de Evaluación LOMLOE de este navegador?')) {
+    EvaluationEngine.clearAll();
+    selectedEvalStudentKey = '';
+    renderEvalModalBody();
   }
 }
 

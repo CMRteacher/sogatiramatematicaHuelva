@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>Sogatira Matemática 3D - Expedición Doñana | CEIP Muelle del Tinto</title>
+  <title>Sogatira Matemática - Expedición Doñana | CEIP Muelle del Tinto</title>
   <!-- Firebase Realtime Database SDK (solo necesario para la Sala Online; modo local 100% offline) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
@@ -2036,6 +2036,277 @@ body.visual-flash-try #app-shell {
   margin: 12px 0;
   text-align: left;
 }
+
+
+/* =========================================================================
+   ANIMATED 3D SVG ICONS & CLEAN STRUCTURED LAYOUT
+   ========================================================================= */
+.ico3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  flex-shrink: 0;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.52));
+  will-change: transform;
+}
+
+.ico3d svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ico3d-float {
+  animation: icoFloat3D 3.2s ease-in-out infinite;
+}
+
+.ico3d-tilt {
+  animation: icoTilt3D 4.2s ease-in-out infinite;
+}
+
+.ico3d-spin {
+  animation: icoSpin3D 7s linear infinite;
+}
+
+.ico3d-pulse {
+  animation: icoPulse3D 2.4s ease-in-out infinite;
+}
+
+.ico3d-bounce {
+  animation: icoBounce3D 2.6s ease-in-out infinite;
+}
+
+@keyframes icoFloat3D {
+  0%, 100% { transform: perspective(180px) translateY(0px) rotateY(-10deg) rotateX(6deg); }
+  50% { transform: perspective(180px) translateY(-3px) rotateY(12deg) rotateX(-5deg); }
+}
+
+@keyframes icoTilt3D {
+  0%, 100% { transform: perspective(180px) rotateY(-18deg) rotateZ(-4deg); }
+  50% { transform: perspective(180px) rotateY(18deg) rotateZ(4deg); }
+}
+
+@keyframes icoSpin3D {
+  0% { transform: perspective(180px) rotateZ(0deg) rotateX(12deg); }
+  50% { transform: perspective(180px) rotateZ(180deg) rotateX(-12deg); }
+  100% { transform: perspective(180px) rotateZ(360deg) rotateX(12deg); }
+}
+
+@keyframes icoPulse3D {
+  0%, 100% { transform: perspective(180px) scale(1) rotateY(-8deg); }
+  50% { transform: perspective(180px) scale(1.13) rotateY(10deg); }
+}
+
+@keyframes icoBounce3D {
+  0%, 100% { transform: perspective(180px) translateY(0px) rotateZ(-5deg); }
+  50% { transform: perspective(180px) translateY(-3.5px) rotateZ(6deg); }
+}
+
+/* Low-interference calm mode for TEA / Discapacidad & reduced motion */
+body[data-neae="tea"] .ico3d,
+body[data-neae="discap"] .ico3d {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ico3d, #fab-profe-icon, .profe-logo-3d {
+    animation: none !important;
+  }
+}
+
+/* Structured header groups */
+.top-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.top-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(6, 18, 30, 0.58);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: 14px;
+  padding: 4px;
+  flex-wrap: wrap;
+}
+
+.choice-btn, .tab-btn, .device-pill-btn, #fab-fullscreen, .btn-start {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.btn-start {
+  width: 100%;
+  margin-top: 16px;
+}
+
+.badge-author {
+  cursor: pointer;
+  font-family: inherit;
+  transition: transform 0.16s, box-shadow 0.16s, border-color 0.16s;
+}
+
+.badge-author:hover {
+  transform: translateY(-2px) scale(1.03);
+  border-color: #f472b6;
+  box-shadow: 0 0 18px rgba(244, 114, 182, 0.48);
+}
+
+.profe-logo-3d {
+  animation: profeLogoTilt 4s ease-in-out infinite;
+  box-shadow: 0 3px 10px rgba(244, 114, 182, 0.45);
+}
+
+@keyframes profeLogoTilt {
+  0%, 100% { transform: perspective(160px) rotateY(-10deg) translateY(0); }
+  50% { transform: perspective(160px) rotateY(10deg) translateY(-2px); }
+}
+
+/* Floating clean circular 3D @profeperdIA button (NO cloud, NO box!) */
+#fab-profe-icon {
+  position: fixed;
+  bottom: 14px;
+  left: 14px;
+  z-index: 940;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  padding: 3px;
+  border: 2.5px solid #f472b6;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #38bdf8);
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 20px rgba(236, 72, 153, 0.5);
+  animation: fabProfeFloat 3.6s ease-in-out infinite;
+  transition: transform 0.18s, box-shadow 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+#fab-profe-icon:hover {
+  transform: scale(1.1) translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.68), 0 0 28px rgba(56, 189, 248, 0.72);
+}
+
+#fab-profe-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.fab-profe-spark {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #0b1e30;
+  border: 2px solid #fde047;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.55);
+}
+
+@keyframes fabProfeFloat {
+  0%, 100% { transform: perspective(220px) translateY(0px) rotateY(-8deg); }
+  50% { transform: perspective(220px) translateY(-6px) rotateY(8deg); }
+}
+
+/* Hide floating icon in clean gameplay fullscreen & print */
+body.is-fullscreen-fit.in-game #fab-profe-icon {
+  display: none !important;
+}
+
+@media print {
+  #fab-profe-icon {
+    display: none !important;
+  }
+}
+
+/* Modal @profeperdIA: Info & Math Curiosities */
+.profe-modal-hero {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.18), rgba(14, 116, 144, 0.16));
+  border: 1.5px solid rgba(244, 114, 182, 0.45);
+  border-radius: 18px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.profe-modal-avatar-ring {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, #f472b6, #a855f7, #38bdf8);
+  box-shadow: 0 6px 20px rgba(236, 72, 153, 0.45);
+  flex-shrink: 0;
+  animation: profeLogoTilt 4s ease-in-out infinite;
+}
+
+.profe-modal-avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.curiosity-stage {
+  background: linear-gradient(160deg, rgba(12, 34, 54, 0.96), rgba(7, 20, 32, 0.98));
+  border: 2px solid rgba(252, 211, 77, 0.5);
+  border-radius: 18px;
+  padding: 18px 20px;
+  text-align: center;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 10px 28px rgba(0, 0, 0, 0.45);
+}
+
+.curiosity-scope-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #38bdf8;
+  background: rgba(7, 21, 33, 0.78);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  margin-bottom: 10px;
+}
+
+.curiosity-title {
+  color: #fef08a;
+  font-size: 19px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+.curiosity-text {
+  color: #e2e8f0;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 620px;
+  margin: 0 auto;
+}
   </style>
 </head>
 <body>
@@ -2060,31 +2331,38 @@ body.visual-flash-try #app-shell {
             <small>Centro Público • Huelva capital ↗</small>
           </div>
         </a>
-        <a class="badge-author brand-link" href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" title="Abrir perfil oficial de @profeperdIA en Instagram">
-          <img class="profe-logo-img" src="data:image/jpeg;base64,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" alt="Logo La Profe PerdIA">
-          <span>@profeperdIA ↗</span>
-        </a>
+        <button type="button" class="badge-author brand-link" onclick="openProfeInfoModal()" title="Pulsa en @profeperdIA para ver información y datos curiosos matemáticos de Huelva, Andalucía, España y el Mundo">
+          <img class="profe-logo-img profe-logo-3d" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBARXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAYKADAAQAAAABAAAAXwAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/+IB2ElDQ19QUk9GSUxFAAEBAAAByAAAAAAEMAAAbW50clJHQiBYWVogB+AAAQABAAAAAAAAYWNzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJZGVzYwAAAPAAAAAkclhZWgAAARQAAAAUZ1hZWgAAASgAAAAUYlhZWgAAATwAAAAUd3RwdAAAAVAAAAAUclRSQwAAAWQAAAAoZ1RSQwAAAWQAAAAoYlRSQwAAAWQAAAAoY3BydAAAAYwAAAA8bWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCWFlaIAAAAAAAAG+iAAA49QAAA5BYWVogAAAAAAAAYpkAALeFAAAY2lhZWiAAAAAAAAAkoAAAD4QAALbPWFlaIAAAAAAAAPbWAAEAAAAA0y1wYXJhAAAAAAAEAAAAAmZmAADypwAADVkAABPQAAAKWwAAAAAAAAAAbWx1YwAAAAAAAAABAAAADGVuVVMAAAAgAAAAHABHAG8AbwBnAGwAZQAgAEkAbgBjAC4AIAAyADAAMQA2/8AAEQgAXwBgAwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAgICAgICAwICAwQDAwMEBgQEBAQGBwYGBgYGBwkHBwcHBwcJCQkJCQkJCQoKCgoKCgwMDAwMDg4ODg4ODg4ODv/bAEMBAgICAwMDBgMDBg4KCAoODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODg4ODv/dAAQABv/aAAwDAQACEQMRAD8A/fiiivAP2jP2ivA/7N3gOXxh4sc3F5OTBpWlQkefe3GOI0B6KOrueFXk1cISnJRitWB6Z49+Ifgr4YeHLrxb491i10XSrRS0lxdOEHA+6oPLMeyjJNfkx4//AOCmfifx/rk/gr9mfw9DGESSSXxF4iIihjgjHzzrBkbUXqGkZe3ynpX5dfHH43fE/wDaM8XN4o+IV09wsTMdP0m23fZLGM/wxJ/E2PvSN8xPoOK8cjtLu1HmlJ4LeYiOR1yAy5BIPQHpnB7ivrcvyOlG0sRq+3Q4cXVqKDVLRn3J8bYv2gfF2peI/D3iT4x3niLxF4e046rqGiWBns7Y2wjSaQwmJY0k2xuGIYnI6Zr5MT4YaLq/hCfVLWy1O512DTUvJBHayyJnznMkkzsOhTCqwOMjPrX6Ua74hjs/ijoOpfDfwveasfGGkeHtY8S65InmFdKjWBJYI41ysQZoCJizEsflHHXh9S/aa1L4X+KPiBp3iLTtRtru81SS80G0WCP7NLp5glhsraRX+5boWSZQgO4gjqa+gp0acY2hFLT/ACPh6uLxdVr3m7a7/p2PkKf9mPU7nwz4KtfCGmajqXjXxJp58QSLCgS1t7FmdYVMnBEuEDk9MOo61yHgr9o/9on4QXix+EvG+taeIGI+yXUzXUHykgjy7jeMAgj5cV996V8XvG/ij4i6LpWjTS32k638PLWz1coGgWwktrdri5eNkQiF98BBKrznA6DHyB4u0zwf8QfhaPiRHY3dtrk2rReGdNsLZlW0gCrvjxnLvlCS7Mcs7E1ssv8ArCcbLRX1PbyGnjcZVnCD0inLf8D79+BH/BXS5je30T9oDw+DGWCHXNFUkKOm6a1Yk+5MZb6Cv2f8A/EXwT8UfDdr4u8Aaxa63pV2oaO4tXDjn+FgOVYd1OCK/lW/aO+CugfDXQfDep+Gop8Lv0rVmkzhr6FEd2XPRTuIHb5TXF/s/wD7QfxO/Zv8WWvib4a3rstyQdT0iZi9reqHI2SRj7r7fuuvzDryOK8DOeGfY1HCGkvwPpsdCtl+J+q4vfTVeauf2JUV89fs2ftI+A/2mfh/D408HSmC6hIg1XSpiPtFlc4+aOQDqp6o44Yc19C18XOEoScJKzRommro/9D90/GPi7QfAXhXVfGfii6Wy0nRbSS8u536LHGuTj1J6AdSSBX8v3xs+MHiT9oL4s3fxC8dRTW1pN/omj6Y7YXT7Pd+7XBwN7/embjLHHRQK/bT9qrXZPHPjzwv8CbHMtjbRr4s8RxryJIoZTHp1rIOhWW4DTMp6iEZ4NfFPjL9nHRPEXivUdT15hp0XmBooomVMqepwAe/pXTlWPUcd9VUHtdy6Ly9WtfSx9blfC9TFYB41Ss72S7939+n3nyp4faTwt8OprHwUlv/AG5f3/nXc4hjlvEtpImECRiXOItwyzLywavDvE7QajrP2K+Se8v3UeXa24Qq87jg5iwNzkKCADt9M19cav8AArwDoeuzSf25cRWheN40jZVIMS5HznLHaS2BivmT4heErLwH47u7PSrmeG3jMLWU77tyNMAY90gxtP3jkdMV93GrClSufGZxwxi8K5YyrK/TR/12Pcv2ddd8R/EDwT4z+Dmp6hDpOlp4SupEurlyCvk3UV0ZGJ+ZkhjikCqgwoLcZJr0G3+LnwM1LwZN4egSORPDi2WiJfX0BkurvTbJTKZrZdjFZZZjJhCyhFZSxwuK+MtG+KF14D1208TaNHGXsdMn0swTbpI5o7mKSK4J6HD+axx2OK800PxFcrI9lpty9kbo4cZADnsCe2fetKuYYanK05/8OfLy4fxGIblRjo9tte/4n6MyftR6NFqvjO8Xw9rE9jqGqag1gtpGttD/AGVd2xs0RgcY+zh5JI48bS8hY4Irwq1+IHhzSdMsNMtfCK2Dabrp1yKC8u4ooUkjh8uJWUgsf3YQk92yeleCXHiC2vdQ+zyxyGAB8R3VxNKpOFG0BcZO8FgAOckVZtoreKTzEG+4t7crlbMYZFd4su1y33iAw6dvauyhj50vfw8lqu1x5ZicVldaUqHuyas7q/VP5bFXxH8VfGfjfwNq/hTxBc/2rIdWTURLMxd4kGUxCeyAtgj0Ir0/4WfBqwsfBk/iDxJEh1XXD5GmCVxGLaJQSZizcBnIwuewJ7ivDLF7O08d2l1Luks57yOGSMeUzsJVUsuIztwd3bpx3r71+LPhCGwk8NRWKziwS6tmkkdjDHGkIGRKT99tvAAxk8V6FFRxUfa1p6rvuz4zjHirHLG0cFVm26idpdrdP672PkT9m74yfED9mn4xQeNPD0FxdRJJ9l1zSV3YvLMnLqR08xB88TY4PsTX9ZHg3xf4f8feFNJ8a+FbtL7SdatI720njOQ0cihh9COhHYgiv5X/ABtrlz451XxbeaFJBaaQkoZGt4Spma2QggSryF5y2Tg/LX6a/wDBKH4u6kNI8R/s/eJpSzaUz654fZs7XtJZAl3FET1WOYrIAO0p9K+S4oy2nGKrU91v6f8AAPtOG83qYhOlXST0sr+V32+4/9H6t8L6rF4m+LPj/wCJjy731fxPcaXbg54s9Hxp0eG/u+ZHI4Hq5Ncv8QPDlnp90bpbg4W43lrxnkAJBACqvPXHHTiuM/Z+17T5PhF4Z1m4voRNc2T6jcKXG7fc3L3Ds3PHL816h461S2uLK4u7STf8ySB4mUEqcchm4A5614fDuLr1MzxMUtFJ/dql+EUftkoUaeWYeFNrRJP1aTf4vfY8psNIso45rzzldSgUI0CxAu38S5+Y8jivlf8AaI0Aya3oeswLuLxNDgDO6SJiVJHfiTA+lfRB1HRDexy3+x51AEJMzzSBy2EHHy+p9q88+K89zc+EU8RW1u9vJoeoLOjXC4DLtIJwf4ScD3r9L5n7B8583nFGOIwM6EVr/wAH/I/PrWfh5q/jb4paX4C8JtvmvrpLC1mByjDGZZifbDsfQCvujxL/AME8rLQPB/2zwlrs+o63ZxebJFeYWOdlGWCH+DvjP4188/s+Xv8AZfxw8L+MdFiE+mzrfCCGdx/o11NbMFWXuEDNgN3HvX6YfBr4i3fxPg8X6V4gluLuG1KQM8sIt0ZJxIhEKD5gpVdw3HJVlPevy/iTF5ng5xjCfuxSbf8ANdtX/A14Zw+WY2m58msm0l/LZLTyav8Al8/wy12fU9H1q4iv1Mc0UxWQL0ypxlSOOOxHWvSvAHhW18VXVveTXMcLSeZJDPcNlVaPackHIIDE5z3Ir63+O/7Merx+BfFnj26vVu9R0XfeWBgAWBrCLbmN0wApCgkY6GvgXwD4nmtt1lbBGjnBPlnOFzhiQOo6Z4r77hXOKOIjaLulpptc+A414fqYeoqlWGu+6u43629PuOqlsLXw3470+40u2i1G5kvZGFpKMxZL7Y8kd8kkqOmBX1B8R9c+N2oWyweNPDaXumKnzfZWIjaNuOCvPQ9a8m+GvhafXvilpyOz3MNuwnZmx6AkjHH3zkV+lWu6Xb2d9BbQC8mX7Mqu0SgiMnBKtG3YdAfSvsFyRlzSWrvZ2/Xp5H4hnNeEMTSk6cXOK6/Eummt/W3l5H5dWckWiW8LXUL2EUzSlLeIYwclRndk5wPvcV6r+zD45/4V/wDtQfDDxlDdv9jvtX/sa6EjlsRahmzYHPbfJG34V9X6x4S8OXqXtymnWOp6jOEhjiliMR2k5OQeOncV8K/HG30nwXrekaloGnjSb7ThHqM8KsSElhnDpt9OEBH1qp0KdSlKKW6aPVyPNKUsRGKp2l3/AK1t5n//0vnL4NaErW2r/DrU9Wlt7rRoL6Nba3BEizWMzW5jkb+7kfd7mvfPDHxN8Map4Zs9Ddrme4ihW2ubeRcnMR2gN0HIArY8V+GfD3wa/a6+MsPiIRwQ6vANX0eKRhEZY9VdJpmjZsAhZVmQ46GvmH4z6z4VPieDXfBDDzLq3P8AalraOXhikB2xyGReAzHBPuPevrIpzm1RTu1e9tNemlmcuVcbrB5tLLuR6rV62+/zX+R9M3vxDuNNVxo+iQhE+Ys7xqF7545rxH4p/FPVtX8OX2m6lPapp0luHm8gZOcZCbj1IPp1r51n1rVItOht7ZLqXzCvm4LPukTrgjoCvUVF42s9a8XaaNO060lTzBG0yW0TPshUAM+wcnHGadKhipQlTmk29NFb9WerW4rqYjEJKXJT66r8XZaP/PU868AfEG08JeILy81NZI7LUoIdtzAN0lsynerqv8QByCPUA9q/YL4PfHvwJ8VPD88HgK+sh4lhVEvLLUB9nMqIBGZExgYbjb6ZxX5JeHfhOuua9baJpt29/bQ2ss92qr/pKRxIWYLGOrO2FjXruYCvrT9lj4e2Xw/1691XxJpsc+pyxRWipK4SNY5tzSKW+7vRosMQcKwxnOa+Zzfh2GOq/U27VY6rXT5+qR6+H41/sHCyzKpBui2oysve306paOW/VddEe6/tY+O/EPhH4Q614SuEE+u+Pymj6dp9lmRLWyjANy5YdS+4rk9cj0r87/BH7P3im7u7S71eSPRoVlALzH95tOD9wc9c1+mfxNtYNdWzuLC4to7ez810a2dSpXapA85ue/b3xXiMes6PEtnpmlAX2qSXiRxk5ZpCZQu1jnpj0r6nhvhelhML/tU0ndt208tvRfqfm3EHiJWz3H1fqKVOCirX952+fW78/mfQPww+Efgvw6sV9p2X1CGSKCW4uTsUhlLMBjoOBVy+1Czv9ZvLhTbu6lhzK8UqJu2qNx+VvQH1q7p1j440vwtNq3iS1Fs13qS+TCwAZUVWQsfZgTj0zmuLuLXXba1V7qKaVWTJR41nUkZZcsnIAx+eK96tVjXqSlRl7mi+dtX+P4H5tDBVaMeWu+aTbd3va9rXte14t9Fr5HbQXcUVybaUXLAviGWULIBtHXeOQCPWvzL+Oj/8Jl8Yrnwxpk5upNWv7TS4gF/5aXLxxlAfZnKiv0E8S3miaT4FuvEtt50WsiBlRU3KjvKdqgIe/OcYzkV8o/sneCbD4qfth+CdL01DdWWgX/8AbV9MMsDHpiGXznP/AE0ujHg+4FY4iqsPScvI9zhHBLEYmda3w6a6drv8rfM//9P6U/4Kn/ApvFfgfRPjhosZF74Oc2WsOgJP9lXLj96wHJFvNhj6K7mvy+gtdFg0G+i0/Trhkk8NaZPdSJGqqDHMge6G4gskrNgY55BPFf1K6tpWna7pd3ousW8d3Y38D21zBKAySRSKVdGB6ggkGv52v2g/gJ4t+BXxGn8ES6hHD4S1bTlsPDl/cRO4uLKOUSixlZOBPbFFA6F4wCP4q+pyLF83+ztu/TbX7zy8eqdNqvUXuq93q2tNNFvra/ZHjmr3moaH4y1SzfTvsKlop2ttynaZEDrtZRjbsYZFV9Pv/sVqbm9vIbWC+BLSltrbABsjU5AxjIIJySCMHFar+E9c8SalcavqOo3Gq3VxGkbrbWkqu4jURqqllCg7EVQTxjk5rC8UeH9f0WKO78TeC0HlEPCbwzEkAFQXJI3EDBB45zxX0tPCYyNCCS5aj+J2v01t/n2R8VmFbB1as/YRbUrLaz5V621b/wCDuegfsk3tv4s/aT1KS4tUjt7nRpkjJG3mJUCuB1yVA6dABVLSPEFv4r+KnjXwzpszWYjeVIruaUlpHtLkINvIRFEZbaiAAL6nJrxTRPHdr4e1Yaxo+jWlhqCBlE8DzK4DLsYZD9xwams/F+iWkU8cPh+wAuDulyZSWbdu3Z35znqfevEw2QulmTxsHpyxil10vc9fOuJ4Yjh5ZHRoyi73u+Vrpbr0a/q57x4jm0vQ9NuNE8R6/CJvtKGN0cbtrAA5C5xkHjIH1rxPTfjh4a8C+MdO1TSNNa+lsLyOaeS54BVJMsdvXJ7ZOMnpVDVvF2g6pcyXl54c015JMFj+97f8DpLbUNF8Q3CW48JadOTKznb5mSXxu/j5+6MV71XC+1fJTVrnyeVSVJQliYSm1/hSv9936Xt5H1L43/aD1/433tofh7Jc6Xo+iRvK5PzPJP5bM7SgHkBflRenX1qrqHx81BtOtYv3Mt7bJi4juIXhaYnABVk4HfjFcj4btr7wVoWvvD4fh0u11HTZobdoldXaRmRQOSwLeWW6DrivERqk1hqVlqSqcafMHZWHEgOQd5KrkjGelZ0sP9RpRw0I2a73u/N+bPYxWJWa4ytWxdK23KlZW00S3suisz1T4iftFJ4l8L3GlQWD2F9bFosFgw8z7gIx/c5YH1Ar9Hf+CUfwHl8I/D/Wfjjr1uU1Dxmws9JLrhl0u2bPmDuBcTZb3VENfnt+zZ+zff8A7UnxAh8NxXEsnhDQ7jztf1ZFK/uCEZbSFz/y0mYNxzsQsxxkZ/pn0nStO0LS7PRNHt47SxsIEtraCIbUjijUKiKB0AAAFeBxHj4ytRjv1/yPpOHcspYSi1RVovp/w5//1P34rzj4q/CnwV8ZvBl74F8eWK3unXYyrD5ZYJR9yaCQcpIh5VhXo9FVGTi1KL1Bo/mf/aR+BPxt/Zc1CA6l5+s+C4pWSz8S2YlG2NnyBqCxHKSIDjcfkIHBHSvkHVPiTrPiG8isb/W3ewljUxzZll2ZOCmHJY9f6Cv7D9T0vTdasJ9K1e1hvbO6QxTQToHjdGGCrKwIIIr8r/jr/wAEpvhP42upfEvwevn8DawZDOLQL5+nO+d2PIY5jBI/gIA9DX1mF4mqSgqdeVvNfr1PLxGWQqS5l/w3p/wT8GLk21urtHqDzvCzLMogceXgEqXzjbuIxz0rVRtBMJm/tw7EKAt5DYyx6deuAT74r6W+I37In7WPwHudU1OfTNG1PT7q5F1NNYXMG35GDD93cGNwuQMqM18Zv8VvGWkXb2d60HmwSSb43ijIDOQT93I4IGMdBx0NenSxHtFeEr/d/keNXyqrzPlWny/yOv00WeqmVV1BwIzHkrA7/wCsO3+HPQ4A6ZqVdSttCii1K01WSaQldsKxOnmEH94qSNx8vTOOtcPYfFTxtc3CWGnTRGaZ08tVijX51YMuCQAMMMjPSvq34W/sM/tOfGyx0+PT9M0rSNNi8xlvL68h3HzmLF9lu0jnB6A4p1MS6TUpTt+H6F0Mqnd869Nvx0R5rP8AFbWLvRprS91RJI1tI5FV0kXexKiRF5IPlnq+QDt45wK+nf2f/wBnr4wftcanbXVtar4e8HQwRWl74geDy0eFAVK2cZVfNnYZBlwVGckk8V+iPwO/4JV/Czwbd2/ib4y6lL491mNhILV18jTo2648gEmTB/vkg+gr9TNM0zTtGsINL0i2is7O1QRwwQKEjRFGAqquAABXlY/iOck40pOT7v8ArX5noUMmpc6q1Iq67f16fccD8J/hN4D+B/gax8A+ANPj03SdPTJPV5ZDy800h5d2PLMa6jQPGHhbxUbhfDeq2upG0bZOLaQOUPbIH6HpWnq+mxaxpN7pE7tHHe28lu7IcMBIpUkH1GeK8R+EXwWuvhxrF5rWo6nFfTS2SabAtvCIF8mNgweUAndIcAbvTPrXycpOT5pbntH/2Q==" alt="Logo La Profe PerdIA">
+          <span>@profeperdIA</span>
+          <i data-ico3d="bulb" data-ico-size="16"></i>
+        </button>
       </div>
       <div class="top-controls">
-        <button class="btn-top btn-online-top" onclick="OnlineArena.openLobby()" title="Jugar online con compañeros del colegio">🌐 Sala Online</button>
-        <button class="btn-top" id="btn-device-top" onclick="DeviceScreenManager.cycleMode()" title="Cambiar modo de pantalla (PDI, Tablet, PC, Móvil)">💻 PC</button>
-        <button class="btn-top btn-screen-fs" id="btn-fs-top" onclick="DeviceScreenManager.toggleFullscreen()" title="Abrir o salir de Pantalla Completa">⛶ Pantalla</button>
-        <button class="btn-top btn-voice-on" id="btn-auto-voice" onclick="ProfeNarrator.toggleAuto()" title="Activar o desactivar narración automática con voz femenina">🗣️ Voz Profe: ON</button>
-        <button class="btn-top" id="btn-sound" onclick="toggleAudio()">🔊 Sonido</button>
-        <button class="btn-top" id="btn-music" onclick="toggleMusic()">🎺 Aventura</button>
-        <button class="btn-top btn-records" onclick="openRecordsModal()">🏆 Registros</button>
-        <button class="btn-top btn-eval-top" onclick="openEvalModal()">📊 Evaluación</button>
-        <button class="btn-top" id="btn-teacher" onclick="openTeacherModal()">⚙️ Docente</button>
-        <button class="btn-top btn-cards" onclick="openPrintCardsModal()">📄 Tarjetas</button>
-        <button class="btn-top btn-diploma-top" onclick="openDiplomaModal()">📜 Diplomas</button>
-        <button class="btn-top btn-home" id="btn-menu" style="display:none;" onclick="returnToMenu()">🏠 Menú</button>
+        <div class="top-group">
+          <button class="btn-top btn-online-top" onclick="OnlineArena.openLobby()" title="Jugar online con compañeros del colegio"><i data-ico3d="globe" data-ico-size="18"></i> <span>Sala Online</span></button>
+          <button class="btn-top btn-home" id="btn-menu" style="display:none;" onclick="returnToMenu()"><i data-ico3d="home" data-ico-size="18"></i> <span>Menú</span></button>
+        </div>
+        <div class="top-group">
+          <button class="btn-top" id="btn-device-top" onclick="DeviceScreenManager.cycleMode()" title="Cambiar modo de pantalla (PDI, Tablet, PC, Móvil)"><i data-ico3d="pc" data-ico-size="18"></i> <span>PC</span></button>
+          <button class="btn-top btn-screen-fs" id="btn-fs-top" onclick="DeviceScreenManager.toggleFullscreen()" title="Abrir o salir de Pantalla Completa"><i data-ico3d="fullscreen" data-ico-size="18"></i> <span>Pantalla</span></button>
+          <button class="btn-top btn-voice-on" id="btn-auto-voice" onclick="ProfeNarrator.toggleAuto()" title="Activar o desactivar narración automática con voz femenina"><i data-ico3d="voice" data-ico-size="18"></i> <span>Voz: ON</span></button>
+          <button class="btn-top" id="btn-sound" onclick="toggleAudio()"><i data-ico3d="sound" data-ico-size="18"></i> <span>Sonido</span></button>
+          <button class="btn-top" id="btn-music" onclick="toggleMusic()"><i data-ico3d="music" data-ico-size="18"></i> <span>Música</span></button>
+        </div>
+        <div class="top-group">
+          <button class="btn-top btn-eval-top" onclick="openEvalModal()"><i data-ico3d="chart" data-ico-size="18"></i> <span>Evaluación</span></button>
+          <button class="btn-top btn-records" onclick="openRecordsModal()"><i data-ico3d="trophy" data-ico-size="18"></i> <span>Registros</span></button>
+          <button class="btn-top btn-cards" onclick="openPrintCardsModal()"><i data-ico3d="cards" data-ico-size="18"></i> <span>Tarjetas</span></button>
+          <button class="btn-top btn-diploma-top" onclick="openDiplomaModal()"><i data-ico3d="diploma" data-ico-size="18"></i> <span>Diplomas</span></button>
+          <button class="btn-top" id="btn-teacher" onclick="openTeacherModal()"><i data-ico3d="gear" data-ico-size="18"></i> <span>Docente</span></button>
+        </div>
       </div>
     </header>
 
     <main class="game-area" id="game-container"></main>
 
     <footer>
-      SDA Matemáticas 3D y Fauna Autóctona de Huelva •
+      SDA Matemáticas y Fauna Autóctona de Huelva •
       <a class="footer-link" href="https://www.ceipmuelledeltinto.es/" target="_blank" rel="noopener noreferrer">CEIP Muelle del Tinto</a> •
       <a class="footer-link" href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer">Cristina Méndez (@profeperdIA)</a>
     </footer>
@@ -2160,7 +2438,7 @@ body.visual-flash-try #app-shell {
           <input type="text" id="dip-in-pct" oninput="syncDiplomaPreview()" placeholder="92% de precisión">
         </label>
         <label>Curso / Nivel
-          <input type="text" id="dip-in-grade" oninput="syncDiplomaPreview()" placeholder="3º Primaria">
+          <input type="text" id="dip-in-grade" oninput="syncDiplomaPreview()" placeholder="1º Primaria">
         </label>
         <label>Rango de Honor
           <input type="text" id="dip-in-rank" oninput="syncDiplomaPreview()" placeholder="Guardián Protector de Doñana">
@@ -2177,7 +2455,7 @@ body.visual-flash-try #app-shell {
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #f59e0b;padding-bottom:8px;margin-bottom:10px;font-size:12px;font-weight:900;">
           <span style="color:#0369a1;text-align:left;">CEIP MUELLE DEL TINTO<br><small style="color:#64748b;font-weight:700;">Huelva capital • Andalucía</small></span>
           <span style="font-size:34px;">🏆</span>
-          <span style="color:#b45309;text-align:right;">SOGATIRA MATEMÁTICA 3D<br><small style="color:#64748b;font-weight:700;">Fauna Autóctona de Huelva</small></span>
+          <span style="color:#b45309;text-align:right;">SOGATIRA MATEMÁTICA<br><small style="color:#64748b;font-weight:700;">Fauna Autóctona de Huelva</small></span>
         </div>
         <h2 style="color:#92400e;font-size:26px;letter-spacing:2px;text-transform:uppercase;margin:6px 0;">DIPLOMA DE HONOR</h2>
         <p style="font-size:14px;color:#475569;font-style:italic;">Se otorga con orgullo y felicitación a:</p>
@@ -2267,12 +2545,70 @@ body.visual-flash-try #app-shell {
     </div>
   </div>
 
+  <!-- MODAL 6: @profeperdIA — INFORMACIÓN Y DATOS CURIOSOS MATEMÁTICOS -->
+  <div class="modal-overlay" id="profe-info-modal">
+    <div class="modal-box" style="max-width:740px;">
+      <div class="profe-modal-hero">
+        <div class="profe-modal-avatar-ring">
+          <img src="data:image/jpeg;base64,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" alt="La Profe PerdIA">
+        </div>
+        <div style="text-align:left;flex:1;min-width:220px;">
+          <div style="font-size:11px;font-weight:900;color:#f9a8d4;letter-spacing:1px;text-transform:uppercase;">Proyecto Educativo Gamificado</div>
+          <h3 style="color:#fef08a;font-size:21px;margin:2px 0 4px;">La Profe PerdIA • Curiosidades Matemáticas</h3>
+          <p style="font-size:12.5px;color:#cbd5e1;line-height:1.4;">
+            Creado por <b>Cristina Méndez (@profeperdIA)</b> en el <b>CEIP Muelle del Tinto</b> (Huelva capital) para aprender cálculo mental, resolución de problemas y matemáticas con sentido.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <a class="team-chip" style="text-decoration:none;border-color:#f472b6;color:#fbcfe8;background:rgba(244,114,182,0.18);" href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer">Instagram @profeperdIA ↗</a>
+            <a class="team-chip" style="text-decoration:none;border-color:#38bdf8;color:#bae6fd;background:rgba(56,189,248,0.16);" href="https://www.ceipmuelledeltinto.es/" target="_blank" rel="noopener noreferrer">Web CEIP Muelle del Tinto ↗</a>
+          </div>
+        </div>
+      </div>
+
+      <div id="profe-live-hint-box" style="display:none;background:rgba(245,158,11,0.14);border:1.5px solid #f59e0b;border-radius:14px;padding:10px 14px;margin-bottom:12px;text-align:left;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+          <b style="color:#fde68a;font-size:13px;">Pista Matemática del Reto Actual</b>
+          <button class="btn-profe-mini btn-profe-hint" onclick="ProfeCuriosityHub.triggerHint()"><i data-ico3d="bulb" data-ico-size="15"></i> Dame una Pista</button>
+        </div>
+        <div id="profe-live-hint-text" style="font-size:12.5px;color:#fef3c7;"></div>
+      </div>
+
+      <div class="modal-tabs" style="margin-bottom:10px;">
+        <button class="tab-btn active" id="curtab-huelva" onclick="ProfeCuriosityHub.setScope('huelva')"><i data-ico3d="huelva" data-ico-size="18"></i> Huelva</button>
+        <button class="tab-btn" id="curtab-andalucia" onclick="ProfeCuriosityHub.setScope('andalucia')"><i data-ico3d="andalucia" data-ico-size="18"></i> Andalucía</button>
+        <button class="tab-btn" id="curtab-espana" onclick="ProfeCuriosityHub.setScope('espana')"><i data-ico3d="spain" data-ico-size="18"></i> España</button>
+        <button class="tab-btn" id="curtab-internacional" onclick="ProfeCuriosityHub.setScope('internacional')"><i data-ico3d="world" data-ico-size="18"></i> Internacional</button>
+      </div>
+
+      <div class="curiosity-stage">
+        <div id="profe-cur-scope-badge" class="curiosity-scope-badge"></div>
+        <h4 id="profe-cur-title" class="curiosity-title"></h4>
+        <p id="profe-cur-text" class="curiosity-text"></p>
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px;">
+          <button class="choice-btn selected-gold" style="padding:8px 16px;font-size:13px;" onclick="ProfeCuriosityHub.next(true)"><i data-ico3d="spark" data-ico-size="16"></i> Otro Dato Curioso</button>
+          <button class="choice-btn selected" style="padding:8px 14px;font-size:13px;" onclick="ProfeCuriosityHub.speakCurrent()"><i data-ico3d="sound" data-ico-size="16"></i> Escuchar</button>
+          <button class="choice-btn" style="padding:8px 14px;font-size:13px;background:#7f1d1d;border-color:#fca5a5;" onclick="ProfeNarrator.stop()"><i data-ico3d="stop" data-ico-size="16"></i> Parar Voz</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;margin-top:12px;">
+        <button class="choice-btn" style="min-width:130px;" onclick="closeProfeInfoModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ISOLATED PRINT STAGE (ONLY VISIBLE IN @media print) -->
   <div id="print-stage"></div>
 
+  <!-- FLOATING CLEAN 3D @profeperdIA ICON (NO CLOUD/BOX! CLICK FOR INFO & MATH CURIOSITIES) -->
+  <button id="fab-profe-icon" onclick="openProfeInfoModal()" title="Pulsa en @profeperdIA para información y datos curiosos matemáticos">
+    <img src="data:image/jpeg;base64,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" alt="@profeperdIA">
+    <span class="fab-profe-spark" data-ico3d="bulb" data-ico-size="18"></span>
+  </button>
+
   <!-- FLOATING UNIVERSAL FULLSCREEN BUTTON (ALWAYS ACCESSIBLE ON PDI, TABLET, PC & MOBILE) -->
   <button id="fab-fullscreen" onclick="DeviceScreenManager.toggleFullscreen()" title="Abrir o salir de Pantalla Completa en cualquier pantalla (PDI, Tablet, PC, Móvil)">
-    ⛶ Pantalla Completa
+    <i data-ico3d="fullscreen" data-ico-size="18"></i> <span>Pantalla Completa</span>
   </button>
 
   <div id="visit-counter">
@@ -2280,6 +2616,384 @@ body.visual-flash-try #app-shell {
   </div>
 
   <script>
+/* =========================================================================
+   ANIMATED 3D SVG ICON LIBRARY — CRISP VOLUMETRIC ICONS WITH 3D MOTION
+   Zero broken/flat OS emojis: renders identically on PDI, iPad, PC & Mobile
+   ========================================================================= */
+const Icons3D = (() => {
+  let uid = 0;
+
+  function svg(inner, anim = 'float', size = 20, extraClass = '') {
+    return `<span class="ico3d ico3d-${anim} ${extraClass}" style="width:${size}px;height:${size}px;" aria-hidden="true"><svg viewBox="0 0 64 64" width="${size}" height="${size}" xmlns="http://www.w3.org/2000/svg">${inner}</svg></span>`;
+  }
+
+  const DEFS = {
+    globe: () => `
+      <defs>
+        <radialGradient id="g-gl" cx="35%" cy="30%" r="68%">
+          <stop offset="0%" stop-color="#67e8f9"/><stop offset="55%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0c4a6e"/>
+        </radialGradient>
+      </defs>
+      <ellipse cx="32" cy="58" rx="18" ry="4" fill="rgba(0,0,0,0.4)"/>
+      <circle cx="32" cy="30" r="24" fill="url(#g-gl)" stroke="#bae6fd" stroke-width="2"/>
+      <path d="M18 22 C24 14, 34 15, 36 22 C38 28, 28 32, 26 39 C20 36, 15 29, 18 22Z" fill="#34d399" opacity="0.92"/>
+      <path d="M40 24 C47 22, 52 30, 48 39 C44 45, 37 43, 39 35 C40 31, 37 26, 40 24Z" fill="#10b981" opacity="0.92"/>
+      <ellipse cx="32" cy="30" rx="24" ry="9" fill="none" stroke="rgba(255,255,255,0.38)" stroke-width="2" transform="rotate(-18 32 30)"/>
+      <ellipse cx="24" cy="18" rx="7" ry="4" fill="rgba(255,255,255,0.48)" transform="rotate(-25 24 18)"/>
+    `,
+    pdi: () => `
+      <defs>
+        <linearGradient id="g-pdi" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="57" rx="22" ry="4" fill="rgba(0,0,0,0.4)"/>
+      <rect x="6" y="10" width="52" height="36" rx="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+      <rect x="10" y="14" width="44" height="28" rx="3" fill="url(#g-pdi)"/>
+      <path d="M16 34 L25 24 L33 30 L45 19" fill="none" stroke="#fef08a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="26" y="46" width="12" height="7" rx="2" fill="#cbd5e1"/>
+      <rect x="18" y="51" width="28" height="4" rx="2" fill="#94a3b8"/>
+    `,
+    tablet: () => `
+      <defs>
+        <linearGradient id="g-tab" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#a78bfa"/><stop offset="100%" stop-color="#4f46e5"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="58" rx="18" ry="3.5" fill="rgba(0,0,0,0.4)"/>
+      <rect x="12" y="8" width="40" height="46" rx="7" fill="#1e293b" stroke="#cbd5e1" stroke-width="2.5"/>
+      <rect x="16" y="13" width="32" height="34" rx="3" fill="url(#g-tab)"/>
+      <circle cx="32" cy="50.5" r="2" fill="#e2e8f0"/>
+      <path d="M22 28 L30 22 L38 30 L44 21" fill="none" stroke="#fde047" stroke-width="3" stroke-linecap="round"/>
+    `,
+    pc: () => `
+      <defs>
+        <linearGradient id="g-pc" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#34d399"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="56" rx="24" ry="4" fill="rgba(0,0,0,0.4)"/>
+      <rect x="11" y="12" width="42" height="30" rx="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/>
+      <rect x="15" y="16" width="34" height="22" rx="2" fill="url(#g-pc)"/>
+      <polygon points="4,44 60,44 55,52 9,52" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+      <ellipse cx="24" cy="22" rx="6" ry="3" fill="rgba(255,255,255,0.35)"/>
+    `,
+    mobile: () => `
+      <defs>
+        <linearGradient id="g-mob" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="59" rx="13" ry="3" fill="rgba(0,0,0,0.4)"/>
+      <rect x="18" y="6" width="28" height="49" rx="7" fill="#0f172a" stroke="#cbd5e1" stroke-width="2.5"/>
+      <rect x="22" y="12" width="20" height="35" rx="3" fill="url(#g-mob)"/>
+      <rect x="28" y="8.5" width="8" height="2" rx="1" fill="#64748b"/>
+      <circle cx="32" cy="51" r="2" fill="#e2e8f0"/>
+    `,
+    fullscreen: () => `
+      <defs>
+        <linearGradient id="g-fs" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5eead4"/><stop offset="100%" stop-color="#0d9488"/></linearGradient>
+      </defs>
+      <rect x="8" y="8" width="48" height="48" rx="12" fill="url(#g-fs)" stroke="#ccfbf1" stroke-width="2.5"/>
+      <path d="M18 26 V18 H26 M38 18 H46 V26 M46 38 V46 H38 M26 46 H18 V38" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    `,
+    voice: () => `
+      <defs>
+        <linearGradient id="g-vo" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f472b6"/><stop offset="100%" stop-color="#9333ea"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="58" rx="14" ry="3.5" fill="rgba(0,0,0,0.38)"/>
+      <rect x="22" y="8" width="20" height="28" rx="10" fill="url(#g-vo)" stroke="#fbcfe8" stroke-width="2"/>
+      <path d="M15 28 C15 40, 49 40, 49 28" fill="none" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+      <line x1="32" y1="40" x2="32" y2="52" stroke="#e2e8f0" stroke-width="4" stroke-linecap="round"/>
+      <line x1="22" y1="52" x2="42" y2="52" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="28" cy="17" rx="3" ry="6" fill="rgba(255,255,255,0.4)"/>
+    `,
+    sound: () => `
+      <defs>
+        <linearGradient id="g-sn" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#1d4ed8"/></linearGradient>
+      </defs>
+      <path d="M10 24 H22 L38 11 V53 L22 40 H10 Z" fill="url(#g-sn)" stroke="#bfdbfe" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M44 22 C50 26, 50 38, 44 42" fill="none" stroke="#fcd34d" stroke-width="4" stroke-linecap="round"/>
+      <path d="M51 15 C60 22, 60 42, 51 49" fill="none" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+    `,
+    mute: () => `
+      <path d="M10 24 H22 L38 11 V53 L22 40 H10 Z" fill="#64748b" stroke="#cbd5e1" stroke-width="2" stroke-linejoin="round"/>
+      <line x1="44" y1="22" x2="58" y2="42" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+      <line x1="58" y1="22" x2="44" y2="42" stroke="#f87171" stroke-width="5" stroke-linecap="round"/>
+    `,
+    music: () => `
+      <defs>
+        <linearGradient id="g-mu" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#d97706"/></linearGradient>
+      </defs>
+      <ellipse cx="22" cy="48" rx="9" ry="7" fill="url(#g-mu)" stroke="#fef08a" stroke-width="2"/>
+      <ellipse cx="47" cy="43" rx="9" ry="7" fill="url(#g-mu)" stroke="#fef08a" stroke-width="2"/>
+      <path d="M30 46 V16 L55 10 V41" fill="none" stroke="url(#g-mu)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M30 23 L55 17" stroke="#fef08a" stroke-width="3"/>
+    `,
+    trophy: () => `
+      <defs>
+        <linearGradient id="g-tr" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#92400e"/></linearGradient>
+      </defs>
+      <ellipse cx="32" cy="58" rx="17" ry="4" fill="rgba(0,0,0,0.4)"/>
+      <path d="M16 14 H10 C8 25, 13 33, 21 32" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M48 14 H54 C56 25, 51 33, 43 32" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-linecap="round"/>
+      <path d="M17 10 H47 V26 C47 37, 39 43, 32 43 C25 43, 17 37, 17 26 Z" fill="url(#g-tr)" stroke="#fef08a" stroke-width="2"/>
+      <rect x="28" y="42" width="8" height="9" fill="#d97706"/>
+      <rect x="19" y="50" width="26" height="6" rx="3" fill="#b45309" stroke="#fcd34d" stroke-width="1.5"/>
+      <polygon points="32,16 34.5,22 41,22 35.8,25.8 37.8,32 32,28.2 26.2,32 28.2,25.8 23,22 29.5,22" fill="#ffffff" opacity="0.9"/>
+    `,
+    chart: () => `
+      <defs>
+        <linearGradient id="g-c1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+        <linearGradient id="g-c2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+        <linearGradient id="g-c3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fde047"/><stop offset="100%" stop-color="#b45309"/></linearGradient>
+      </defs>
+      <rect x="8" y="50" width="48" height="6" rx="3" fill="#475569"/>
+      <rect x="11" y="30" width="12" height="20" rx="3" fill="url(#g-c1)" stroke="#bbf7d0" stroke-width="1.5"/>
+      <rect x="26" y="20" width="12" height="30" rx="3" fill="url(#g-c2)" stroke="#bae6fd" stroke-width="1.5"/>
+      <rect x="41" y="10" width="12" height="40" rx="3" fill="url(#g-c3)" stroke="#fef08a" stroke-width="1.5"/>
+    `,
+    gear: () => `
+      <defs>
+        <linearGradient id="g-ge" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e2e8f0"/><stop offset="55%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/></linearGradient>
+      </defs>
+      <path d="M27 6 H37 L39 13 C42 14, 44 15, 46 17 L53 14 L58 23 L52 28 C52.5 31, 52.5 33, 52 36 L58 41 L53 50 L46 47 C44 49, 42 50, 39 51 L37 58 H27 L25 51 C22 50, 20 49, 18 47 L11 50 L6 41 L12 36 C11.5 33, 11.5 31, 12 28 L6 23 L11 14 L18 17 C20 15, 22 14, 25 13 Z" fill="url(#g-ge)" stroke="#f8fafc" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="32" cy="32" r="10" fill="#0f172a" stroke="#38bdf8" stroke-width="3"/>
+    `,
+    cards: () => `
+      <rect x="8" y="15" width="30" height="38" rx="6" fill="#0284c7" stroke="#bae6fd" stroke-width="2" transform="rotate(-10 23 34)"/>
+      <rect x="26" y="11" width="30" height="38" rx="6" fill="#f59e0b" stroke="#fef08a" stroke-width="2" transform="rotate(9 41 30)"/>
+      <polygon points="41,21 44,28 51,28 45.5,32 47.5,39 41,35 34.5,39 36.5,32 31,28 38,28" fill="#fff"/>
+    `,
+    diploma: () => `
+      <defs>
+        <linearGradient id="g-di" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fefce8"/><stop offset="100%" stop-color="#fde68a"/></linearGradient>
+      </defs>
+      <rect x="10" y="12" width="44" height="34" rx="5" fill="url(#g-di)" stroke="#d97706" stroke-width="2.5"/>
+      <line x1="18" y1="22" x2="46" y2="22" stroke="#92400e" stroke-width="3" stroke-linecap="round"/>
+      <line x1="18" y1="30" x2="36" y2="30" stroke="#b45309" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="44" cy="40" r="9" fill="#ef4444" stroke="#fde047" stroke-width="2.5"/>
+      <path d="M40 47 L38 58 L44 54 L50 58 L48 47" fill="#dc2626"/>
+    `,
+    home: () => `
+      <defs>
+        <linearGradient id="g-hm" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#f87171"/><stop offset="100%" stop-color="#b91c1c"/></linearGradient>
+      </defs>
+      <polygon points="32,8 56,28 8,28" fill="url(#g-hm)" stroke="#fecaca" stroke-width="2" stroke-linejoin="round"/>
+      <rect x="15" y="27" width="34" height="27" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+      <rect x="26" y="37" width="12" height="17" rx="3" fill="#0369a1"/>
+    `,
+    solo: () => `
+      <defs>
+        <radialGradient id="g-so" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></radialGradient>
+      </defs>
+      <circle cx="32" cy="20" r="12" fill="url(#g-so)" stroke="#d1fae5" stroke-width="2"/>
+      <path d="M12 54 C12 39, 52 39, 52 54 Z" fill="url(#g-so)" stroke="#a7f3d0" stroke-width="2"/>
+    `,
+    duel: () => `
+      <defs>
+        <linearGradient id="g-d1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+        <linearGradient id="g-d2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fb7185"/><stop offset="100%" stop-color="#be123c"/></linearGradient>
+      </defs>
+      <circle cx="21" cy="21" r="10" fill="url(#g-d1)" stroke="#dcfce7" stroke-width="2"/>
+      <path d="M7 52 C7 38, 35 38, 35 52 Z" fill="url(#g-d1)"/>
+      <circle cx="44" cy="21" r="10" fill="url(#g-d2)" stroke="#ffe4e6" stroke-width="2"/>
+      <path d="M29 52 C29 38, 57 38, 57 52 Z" fill="url(#g-d2)"/>
+      <polygon points="32,26 36,34 31,34 34,43 27,33 32,33" fill="#fde047"/>
+    `,
+    coop: () => `
+      <circle cx="32" cy="18" r="9" fill="#fde047" stroke="#fff" stroke-width="2"/>
+      <circle cx="15" cy="25" r="8" fill="#38bdf8" stroke="#e0f2fe" stroke-width="2"/>
+      <circle cx="49" cy="25" r="8" fill="#34d399" stroke="#d1fae5" stroke-width="2"/>
+      <path d="M18 52 C18 37, 46 37, 46 52 Z" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+      <path d="M5 52 C5 41, 22 41, 22 52 Z" fill="#0284c7"/>
+      <path d="M42 52 C42 41, 59 41, 59 52 Z" fill="#059669"/>
+    `,
+    neae: () => `
+      <defs>
+        <linearGradient id="g-ne" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#a855f7"/><stop offset="100%" stop-color="#ec4899"/></linearGradient>
+      </defs>
+      <path d="M14 14 H27 C27 8, 37 8, 37 14 H50 V27 C56 27, 56 37, 50 37 V50 H37 C37 44, 27 44, 27 50 H14 V37 C20 37, 20 27, 14 27 Z" fill="url(#g-ne)" stroke="#f5d0fe" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="32" cy="30" r="6" fill="rgba(255,255,255,0.45)"/>
+    `,
+    inf: () => `
+      <defs>
+        <linearGradient id="g-in" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#86efac"/><stop offset="100%" stop-color="#15803d"/></linearGradient>
+      </defs>
+      <path d="M32 54 V26" stroke="#16a34a" stroke-width="6" stroke-linecap="round"/>
+      <path d="M32 30 C14 30, 10 14, 24 12 C33 11, 34 22, 32 30 Z" fill="url(#g-in)" stroke="#dcfce7" stroke-width="2"/>
+      <path d="M32 28 C50 28, 54 12, 40 10 C31 9, 30 20, 32 28 Z" fill="#22c55e" stroke="#dcfce7" stroke-width="2"/>
+      <ellipse cx="32" cy="55" rx="16" ry="4" fill="#92400e"/>
+    `,
+    p1: () => `
+      <defs>
+        <radialGradient id="g-p1" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fef08a"/><stop offset="100%" stop-color="#f59e0b"/></radialGradient>
+      </defs>
+      <polygon points="32,6 39,22 57,24 44,36 47,54 32,45 17,54 20,36 7,24 25,22" fill="url(#g-p1)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="32" y="38" text-anchor="middle" font-size="18" font-weight="900" fill="#78350f">1º</text>
+    `,
+    p2: () => `
+      <defs>
+        <radialGradient id="g-p2" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fdba74"/><stop offset="100%" stop-color="#ea580c"/></radialGradient>
+      </defs>
+      <rect x="10" y="10" width="44" height="44" rx="14" fill="url(#g-p2)" stroke="#ffedd5" stroke-width="2.5"/>
+      <text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">2º</text>
+    `,
+    p3: () => `
+      <defs>
+        <radialGradient id="g-p3" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#6ee7b7"/><stop offset="100%" stop-color="#059669"/></radialGradient>
+      </defs>
+      <rect x="10" y="10" width="44" height="44" rx="14" fill="url(#g-p3)" stroke="#d1fae5" stroke-width="2.5"/>
+      <text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">3º</text>
+    `,
+    p4: () => `
+      <defs>
+        <radialGradient id="g-p4" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0284c7"/></radialGradient>
+      </defs>
+      <rect x="10" y="10" width="44" height="44" rx="14" fill="url(#g-p4)" stroke="#e0f2fe" stroke-width="2.5"/>
+      <text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">4º</text>
+    `,
+    p5: () => `
+      <defs>
+        <radialGradient id="g-p5" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#c4b5fd"/><stop offset="100%" stop-color="#7c3aed"/></radialGradient>
+      </defs>
+      <rect x="10" y="10" width="44" height="44" rx="14" fill="url(#g-p5)" stroke="#ede9fe" stroke-width="2.5"/>
+      <text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#fff">5º</text>
+    `,
+    p6: () => `
+      <defs>
+        <radialGradient id="g-p6" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#fda4af"/><stop offset="100%" stop-color="#e11d48"/></radialGradient>
+      </defs>
+      <polygon points="32,6 56,22 48,54 16,54 8,22" fill="url(#g-p6)" stroke="#ffe4e6" stroke-width="2.5" stroke-linejoin="round"/>
+      <text x="32" y="41" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">6º</text>
+    `,
+    easy: () => `
+      <polygon points="32,8 54,24 44,54 20,54 10,24" fill="#10b981" stroke="#a7f3d0" stroke-width="2.5"/>
+      <polygon points="32,8 44,24 32,54 20,24" fill="#34d399" opacity="0.7"/>
+    `,
+    inter: () => `
+      <polygon points="32,8 54,24 44,54 20,54 10,24" fill="#f59e0b" stroke="#fef08a" stroke-width="2.5"/>
+      <polygon points="32,8 44,24 32,54 20,24" fill="#fcd34d" opacity="0.75"/>
+    `,
+    adv: () => `
+      <polygon points="32,8 54,24 44,54 20,54 10,24" fill="#e11d48" stroke="#fecdd3" stroke-width="2.5"/>
+      <polygon points="32,8 44,24 32,54 20,24" fill="#fb7185" opacity="0.75"/>
+    `,
+    clock: () => `
+      <defs>
+        <radialGradient id="g-ck" cx="35%" cy="30%" r="65%"><stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cbd5e1"/></radialGradient>
+      </defs>
+      <circle cx="32" cy="34" r="22" fill="url(#g-ck)" stroke="#f59e0b" stroke-width="4"/>
+      <rect x="26" y="5" width="12" height="6" rx="2" fill="#f59e0b"/>
+      <line x1="32" y1="34" x2="32" y2="20" stroke="#0f172a" stroke-width="4" stroke-linecap="round"/>
+      <line x1="32" y1="34" x2="43" y2="38" stroke="#dc2626" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="32" cy="34" r="3" fill="#0f172a"/>
+    `,
+    compass: () => `
+      <defs>
+        <radialGradient id="g-cp" cx="35%" cy="30%" r="68%"><stop offset="0%" stop-color="#fef08a"/><stop offset="70%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></radialGradient>
+      </defs>
+      <circle cx="32" cy="32" r="25" fill="url(#g-cp)" stroke="#fef9c3" stroke-width="2.5"/>
+      <circle cx="32" cy="32" r="19" fill="#0c2436" stroke="#fcd34d" stroke-width="2"/>
+      <polygon points="32,14 38,32 32,29 26,32" fill="#ef4444"/>
+      <polygon points="32,50 38,32 32,35 26,32" fill="#e2e8f0"/>
+      <circle cx="32" cy="32" r="3.5" fill="#fde047"/>
+    `,
+    bulb: () => `
+      <defs>
+        <radialGradient id="g-bu" cx="40%" cy="35%" r="60%"><stop offset="0%" stop-color="#fef9c3"/><stop offset="60%" stop-color="#facc15"/><stop offset="100%" stop-color="#d97706"/></radialGradient>
+      </defs>
+      <path d="M32 8 C19 8, 12 18, 16 30 C18 36, 22 40, 23 45 H41 C42 40, 46 36, 48 30 C52 18, 45 8, 32 8 Z" fill="url(#g-bu)" stroke="#fef08a" stroke-width="2"/>
+      <rect x="24" y="46" width="16" height="5" rx="2" fill="#94a3b8"/>
+      <rect x="26" y="52" width="12" height="5" rx="2.5" fill="#64748b"/>
+      <ellipse cx="26" cy="20" rx="4" ry="7" fill="rgba(255,255,255,0.55)" transform="rotate(-18 26 20)"/>
+    `,
+    spark: () => `
+      <defs>
+        <linearGradient id="g-sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f9a8d4"/><stop offset="50%" stop-color="#c084fc"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+      </defs>
+      <path d="M32 4 L39 25 L60 32 L39 39 L32 60 L25 39 L4 32 L25 25 Z" fill="url(#g-sp)" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    `,
+    print: () => `
+      <rect x="16" y="10" width="32" height="14" rx="3" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+      <rect x="8" y="22" width="48" height="22" rx="6" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+      <rect x="16" y="36" width="32" height="18" rx="3" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <line x1="22" y1="43" x2="42" y2="43" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+      <line x1="22" y1="49" x2="36" y2="49" stroke="#94a3b8" stroke-width="2.5" stroke-linecap="round"/>
+    `,
+    download: () => `
+      <rect x="10" y="44" width="44" height="12" rx="4" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
+      <path d="M32 10 V38 M20 27 L32 40 L44 27" fill="none" stroke="#fde047" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    `,
+    book: () => `
+      <path d="M8 14 C16 10, 26 11, 32 16 C38 11, 48 10, 56 14 V50 C48 46, 38 47, 32 52 C26 47, 16 46, 8 50 Z" fill="#0284c7" stroke="#bae6fd" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="32" y1="16" x2="32" y2="52" stroke="#fef08a" stroke-width="3"/>
+    `,
+    fire: () => `
+      <defs>
+        <linearGradient id="g-fi" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="50%" stop-color="#f97316"/><stop offset="100%" stop-color="#dc2626"/></linearGradient>
+      </defs>
+      <path d="M34 6 C46 18, 52 28, 48 42 C45 52, 38 57, 30 57 C19 57, 13 48, 16 36 C18 29, 23 26, 24 20 C27 25, 29 27, 31 23 C33 17, 31 11, 34 6 Z" fill="url(#g-fi)" stroke="#fde68a" stroke-width="2"/>
+    `,
+    shield: () => `
+      <defs>
+        <linearGradient id="g-sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#0369a1"/></linearGradient>
+      </defs>
+      <path d="M32 7 L52 15 V31 C52 44, 43 53, 32 58 C21 53, 12 44, 12 31 V15 Z" fill="url(#g-sh)" stroke="#e0f2fe" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M24 32 L30 38 L42 24" fill="none" stroke="#fef08a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    `,
+    stop: () => `
+      <rect x="12" y="12" width="40" height="40" rx="10" fill="#ef4444" stroke="#fecaca" stroke-width="3"/>
+      <rect x="23" y="23" width="18" height="18" rx="3" fill="#ffffff"/>
+    `,
+    play: () => `
+      <circle cx="32" cy="32" r="25" fill="#10b981" stroke="#bbf7d0" stroke-width="2.5"/>
+      <polygon points="25,19 47,32 25,45" fill="#ffffff"/>
+    `,
+    huelva: () => `
+      <circle cx="32" cy="32" r="25" fill="#0284c7" stroke="#fde047" stroke-width="3"/>
+      <path d="M12 38 Q32 22 52 38" fill="none" stroke="#f59e0b" stroke-width="4"/>
+      <line x1="14" y1="40" x2="50" y2="40" stroke="#7dd3fc" stroke-width="3.5"/>
+      <line x1="22" y1="40" x2="22" y2="52" stroke="#fde047" stroke-width="3"/>
+      <line x1="32" y1="40" x2="32" y2="54" stroke="#fde047" stroke-width="3"/>
+      <line x1="42" y1="40" x2="42" y2="52" stroke="#fde047" stroke-width="3"/>
+      <circle cx="44" cy="20" r="5" fill="#fde047"/>
+    `,
+    andalucia: () => `
+      <rect x="8" y="14" width="48" height="12" rx="2" fill="#15803d"/>
+      <rect x="8" y="26" width="48" height="12" fill="#ffffff"/>
+      <rect x="8" y="38" width="48" height="12" rx="2" fill="#15803d"/>
+      <rect x="8" y="14" width="48" height="36" rx="5" fill="none" stroke="#bbf7d0" stroke-width="2.5"/>
+      <circle cx="32" cy="32" r="5" fill="#f59e0b"/>
+    `,
+    spain: () => `
+      <rect x="8" y="14" width="48" height="9" rx="2" fill="#dc2626"/>
+      <rect x="8" y="23" width="48" height="18" fill="#facc15"/>
+      <rect x="8" y="41" width="48" height="9" rx="2" fill="#dc2626"/>
+      <rect x="8" y="14" width="48" height="36" rx="5" fill="none" stroke="#fef08a" stroke-width="2.5"/>
+      <circle cx="24" cy="32" r="4.5" fill="#b91c1c"/>
+    `,
+    world: () => DEFS.globe()
+  };
+
+  function get(name, size = 20, anim = null, extraClass = '') {
+    const fn = DEFS[name] || DEFS.spark;
+    const defaultAnims = {
+      gear: 'spin',
+      compass: 'spin',
+      globe: 'tilt',
+      world: 'tilt',
+      trophy: 'float',
+      fire: 'pulse',
+      bulb: 'pulse',
+      spark: 'pulse',
+      clock: 'tilt',
+      music: 'bounce',
+      voice: 'pulse'
+    };
+    const a = anim || defaultAnims[name] || 'float';
+    // Make gradient IDs unique per instance so multiple icons never clash
+    uid++;
+    const raw = fn().replace(/id="g-([a-z0-9]+)"/g, `id="g-$1-${uid}"`).replace(/url\(#g-([a-z0-9]+)\)/g, `url(#g-$1-${uid})`);
+    return svg(raw, a, size, extraClass);
+  }
+
+  return { get };
+})();
+
+
 /* =========================================================================
    ADVENTURE AUDIO ENGINE — INDIANA JONES STYLE NON-REPEATING ORCHESTRA + SFX
    ========================================================================= */
@@ -2341,11 +3055,12 @@ const AdventureAudio = (() => {
   }
 
   function updateButtons() {
+    const ic = (name) => (typeof Icons3D !== 'undefined' ? Icons3D.get(name, 18) : '');
     const btnS = document.getElementById('btn-sound');
-    if (btnS) btnS.textContent = soundOn ? '🔊 Sonido' : '🔇 Mudo';
+    if (btnS) btnS.innerHTML = soundOn ? `${ic('sound')} <span>Sonido</span>` : `${ic('mute')} <span>Mudo</span>`;
     const btnM = document.getElementById('btn-music');
     if (btnM) {
-      btnM.textContent = musicOn ? '🎺 Aventura: ON' : '🎺 Aventura';
+      btnM.innerHTML = musicOn ? `${ic('music')} <span>Música: ON</span>` : `${ic('music')} <span>Música</span>`;
       btnM.classList.toggle('btn-music-on', musicOn);
     }
   }
@@ -4633,6 +5348,97 @@ const QuestionBank = (() => {
     "El Monasterio de La Rábida, junto a la ría del Tinto, fue lugar clave en la preparación del viaje de Colón."
   ];
 
+  // ---- 64 MATH CURIOSITIES (HUELVA, ANDALUCÍA, ESPAÑA & INTERNACIONAL) ----
+  const MATH_CURIOSITIES = {
+    huelva: [
+      { title: 'El Muelle del Tinto y sus 1.165 metros', text: 'El Muelle del Tinto en Huelva capital mide 1.165 metros de longitud y se construyó en 1876 con miles de toneladas de hierro y cálculos de ingeniería geométrica para resistir las mareas de la ría.' },
+      { title: 'Las 3 Carabelas y la navegación trigonométrica', text: 'En 1492 zarparon desde Palos de la Frontera 3 naves (Pinta, Niña y Santa María) con unas 90 personas. Usaban cuadrantes y astrolabios para medir ángulos con las estrellas y calcular su latitud.' },
+      { title: 'Los 420 pilares del Muelle del Tinto', text: 'Para soportar trenes cargados de mineral sobre el fango del río Odiel, el Muelle del Tinto repartió el peso entre cientos de columnas formando una cuadrícula geométrica exacta.' },
+      { title: 'La Flecha del Rompido crece cada año', text: 'La lengua de arena de la Flecha del Rompido mide unos 12 kilómetros y avanza entre 30 y 40 metros cada año por las corrientes atlánticas: ¡en 10 años puede crecer más de 3 campos de fútbol!' },
+      { title: 'Simetría en las 12 lagunas de la Gruta de las Maravillas', text: 'En Aracena, la Gruta de las Maravillas tiene más de 2.130 metros de galerías y 12 salas subterráneas donde las estalactitas crecen apenas 1 centímetro cada 100 años.' },
+      { title: 'El pH 2 del Río Tinto', text: 'El río Tinto tiene un pH muy ácido cercano a 2 (similar al limón) y más de 100 kilómetros de recorrido. Sus proporciones químicas son tan parecidas a Marte que la NASA lo estudia como laboratorio.' },
+      { title: 'Fresas de Huelva por toneladas', text: 'Huelva produce más del 95% de las fresas de toda España: más de 300 millones de kilos al año. Si se pusieran en fila, darían varias vueltas completas al planeta Tierra.' },
+      { title: 'Las más de 300 especies de Doñana', text: 'En el Parque Nacional de Doñana se han censado más de 300 especies de aves. Además, sus dunas móviles avanzan entre 3 y 6 metros cada año empujadas por el viento del Atlántico.' },
+      { title: 'El lince ibérico multiplicado por 20', text: 'En el año 2002 quedaban menos de 100 linces ibéricos en el mundo. Gracias a la conservación desde Doñana y Andalucía, hoy superan los 2.000 ejemplares: ¡se ha multiplicado por más de 20!' },
+      { title: 'El reloj de las mareas en Punta Umbría', text: 'En la costa de Huelva hay 2 pleamares y 2 bajamares cada 24 horas y 50 minutos: ¡un ciclo periódico perfecto gobernado por la gravedad matemática de la Luna!' },
+      { title: 'El 100% de sol en la Costa de la Luz', text: 'Huelva disfruta de más de 3.000 horas de sol al año de las 8.760 horas que tiene un año completo: ¡más de un tercio de todo el año con luz solar directa!' },
+      { title: 'Los 37 metros del Monumento a Colón', text: 'En la Punta del Sebo de Huelva, el Monumento a la Fe Descubridora alcanza los 37 metros de altura y está esculpido con bloques cúbicos y prismáticos de estilo cubista.' },
+      { title: 'Patrones hexagonales en las salinas del Odiel', text: 'Cuando se evapora el agua en las Marismas del Odiel, los cristales de sal forman pequeños cubos microscópicos perfectos gracias a la geometría de los átomos de sodio y cloro.' },
+      { title: 'La velocidad del águila imperial en Doñana', text: 'Un águila imperial ibérica tiene una envergadura de hasta 2 metros (200 cm) y en picado puede superar los 120 km/h: ¡recorre 2 kilómetros en un solo minuto!' },
+      { title: 'El puente sobre el Odiel', text: 'El puente del Odiel que conecta Huelva capital con Aljaraque y las playas mide más de 2.400 metros de longitud y permite cruzar la reserva natural con 4 carriles paralelos.' },
+      { title: 'El año 1983 de la Reserva del Odiel', text: 'Las Marismas del Odiel fueron declaradas Reserva de la Biosfera por la UNESCO en 1983 y abarcan 7.185 hectáreas donde conviven miles de flamencos rosas.' }
+    ],
+    andalucia: [
+      { title: 'La Alhambra y los 17 grupos de simetría', text: 'Los matemáticos demostraron que solo existen 17 formas posibles de cubrir un plano con mosaicos repetidos... ¡y los artesanos de la Alhambra de Granada los plasmaron en sus azulejos siglos antes!' },
+      { title: 'Las 856 columnas de la Mezquita de Córdoba', text: 'La Mezquita-Catedral de Córdoba conserva 856 columnas de mármol y granito dispuestas en filas y columnas paralelas: un auténtico bosque geométrico de arcos bicolores.' },
+      { title: 'La Torre del Oro es un dodecágono', text: 'En Sevilla, la famosa Torre del Oro junto al Guadalquivir tiene base de 12 lados iguales (un dodecágono regular), diseñada en 1220 para vigilar el río desde cualquier ángulo de 360°.' },
+      { title: 'El Rectángulo Áureo en la Alhambra', text: 'Muchos patios y arcos de la Alhambra, como el Patio de los Leones, utilizan proporciones basadas en la raíz cuadrada de 2 (√2 ≈ 1,414) y la proporción cordobesa (≈ 1,306).' },
+      { title: 'La Proporción Cordobesa', text: 'El arquitecto Rafael de la Hoz descubrió en Córdoba un número irracional propio de la arquitectura andaluza: la proporción cordobesa (c ≈ 1,3065), obtenida al dividir el radio de un octógono entre su lado.' },
+      { title: 'El pico más alto de la Península: Mulhacén', text: 'En Sierra Nevada (Granada), el Mulhacén mide 3.479 metros sobre el nivel del mar, ¡a menos de 40 kilómetros en línea recta de las playas cálidas del Mediterráneo!' },
+      { title: 'Los 657 kilómetros del Guadalquivir', text: 'El río Guadalquivir recorre 657 km desde Cazorla (Jaén) hasta desembocar en Sanlúcar de Barrameda junto a Doñana, siendo el único gran río navegable de España.' },
+      { title: 'La Giralda y sus 35 rampas sin escalones', text: 'La torre de la Giralda en Sevilla mide 104 metros de altura y en lugar de escaleras tiene 35 rampas con pendiente matemática suave para que se pudiera subir a caballo.' },
+      { title: 'El Estadio y la Plaza de España de Sevilla', text: 'La Plaza de España de Sevilla forma un semicírculo exacto de 170 metros de diámetro (un arco de 180°), con 48 bancos de azulejos ordenados alfabéticamente por provincias.' },
+      { title: 'Las 8 provincias de Andalucía', text: 'Andalucía tiene 8 provincias (Almería, Cádiz, Córdoba, Granada, Huelva, Jaén, Málaga y Sevilla) y ocupa 87.599 km², casi un 17,3% de toda la superficie de España.' },
+      { title: 'El Puente Nuevo de Ronda: 98 metros', text: 'El impresionante Puente Nuevo de Ronda (Málaga) salva el Tajo con un arco central de medio punto y una altura de 98 metros, casi como un edificio de 32 pisos.' },
+      { title: 'El Telescopio de Calar Alto en Almería', text: 'En la Sierra de los Filabres (Almería) se encuentra el Observatorio de Calar Alto con espejos parabólicos de 3,5 metros de diámetro que calculan órbitas de asteroides y exoplanetas.' },
+      { title: 'Los 14 kilómetros del Estrecho de Gibraltar', text: 'En Tarifa (Cádiz), Europa y África se acercan a tan solo 14,4 kilómetros de distancia: ¡un cruce por donde migran cientos de miles de aves cada otoño y primavera!' },
+      { title: 'El Caminito del Rey y las alturas', text: 'En Málaga, las pasarelas del Caminito del Rey cuelgan a más de 100 metros sobre el desfiladero de los Gaitanes y recorren 7,7 kilómetros de sendero.' },
+      { title: 'Los olivos de Jaén: más de 66 millones', text: 'En la provincia de Jaén crecen más de 66 millones de olivos plantados en cuadrículas geométricas paralelas llamadas "marcos de plantación", visibles incluso desde el espacio.' },
+      { title: 'El Método ABN nació en Andalucía', text: 'El método de cálculo Abierto Basado en Números (ABN), que ayuda a miles de niños a calcular mentalmente con sentido, fue creado en Cádiz por el maestro e inspector Jaime Martínez Montero.' }
+    ],
+    espana: [
+      { title: 'El Cuadrado Mágico de la Sagrada Familia', text: 'En Barcelona, la Fachada de la Pasión de la Sagrada Familia tiene un cuadrado mágico de 4×4 donde filas, columnas y diagonales suman siempre 33, la edad histórica de Jesús.' },
+      { title: 'Los 167 arcos del Acueducto de Segovia', text: 'Construido por los romanos hace casi 2.000 años con 20.400 bloques de granito encajados SIN cemento: ¡se sostiene únicamente por geometría, equilibrio y gravedad!' },
+      { title: 'El Teide: 3.715 metros en Tenerife', text: 'El volcán del Teide en Canarias es el pico más alto de España (3.715 m sobre el mar), pero si se mide desde el fondo del océano Atlántico supera los 7.500 metros.' },
+      { title: 'Las curvas catenarias de Antoni Gaudí', text: 'El arquitecto catalán Antoni Gaudí colgaba cadenas con pesos boca abajo para hallar la curva matemática perfecta (la catenaria) y luego la invertía para construir arcos indestructibles.' },
+      { title: 'Los casi 8.000 kilómetros de costa', text: 'España cuenta con unos 7.905 kilómetros de costa entre la Península, Baleares y Canarias. ¡Es una de las figuras fractales más famosas al medir su perímetro!' },
+      { title: 'El Kilómetro 0 en la Puerta del Sol', text: 'Desde 1950 existe en Madrid la placa del Kilómetro 0, origen geométrico desde donde se miden las 6 carreteras radiales principales de España (A-1 a A-6).' },
+      { title: 'María Andresa Casamayor (1720–1780)', text: 'Fue una matemática zaragozana que publicó a los 17 años "Tyrocinio Arithmético", el primer libro científico impreso escrito por una mujer en España.' },
+      { title: 'El Puente de Vizcaya: 45 metros de altura', text: 'Inaugurado en 1893, fue el primer puente transbordador del mundo con estructura metálica colgante: mide 160 metros de largo y usa poleas y cables en equilibrio.' },
+      { title: 'Las Murallas de Ávila: 87 torreones', text: 'El perímetro amurallado de Ávila mide 2.516 metros de contorno cerrado y cuenta con 87 torreones semicirculares y 9 puertas dispuestas estratégicamente.' },
+      { title: 'El meridiano de Greenwich pasa por España', text: 'El meridiano 0° de longitud atraviesa la Península Ibérica de norte a sur por Aragón, Cataluña y la Comunitat Valenciana (en Castellón hay un monumento exacto al meridiano 0).' },
+      { title: 'La Torre de Hércules: el faro más antiguo', text: 'En A Coruña, la Torre de Hércules lleva casi 2.000 años funcionando. Mide 55 metros de altura y su haz de luz alcanza los 44 kilómetros mar adentro.' },
+      { title: 'El matemático Leonardo Torres Quevedo', text: 'Este ingeniero cántabro inventó en 1912 "El Ajedrecista", considerada la primera máquina automática de la historia capaz de jugar finales de ajedrez usando lógica pura.' },
+      { title: 'El reloj astronómico de Astorga', text: 'En León y otras ciudades españolas existen relojes astronómicos que combinan engranajes con razones exactas de dientes para marcar horas, fases lunares y estaciones.' },
+      { title: 'El 505.990 km² de territorio español', text: 'España tiene una superficie de 505.990 km² y 17 Comunidades Autónomas más 2 Ciudades Autónomas (Ceuta y Melilla), siendo el cuarto país más extenso de Europa.' },
+      { title: 'El Museo Guggenheim de Bilbao y el cálculo digital', text: 'Sus 33.000 placas de titanio curvadas fueron diseñadas con software matemático de superficies paramétricas (CATIA), donde cada pieza tiene una forma única.' },
+      { title: 'La Ciudad de las Artes y las Ciencias de Valencia', text: 'Sus bóvedas parabólicas y el ojo elíptico del Hemisfèric se basan en cónicas (elipses, parábolas e hipérbolas) que además crean efectos acústicos increíbles.' }
+    ],
+    internacional: [
+      { title: 'Las abejas son geómetras expertas', text: 'Los panales de abejas usan hexágonos regulares porque es la figura que guarda más miel usando la menor cantidad posible de cera, sin dejar huecos vacíos.' },
+      { title: 'La sucesión de Fibonacci en los girasoles', text: '1, 1, 2, 3, 5, 8, 13, 21, 34... Cada número es la suma de los dos anteriores. ¡Las espirales de pipas en los girasoles, las piñas y las margaritas siguen casi siempre números de Fibonacci!' },
+      { title: 'El número Pi (π) nunca termina', text: 'Pi (3,14159265...) es el resultado de dividir la longitud de cualquier círculo entre su diámetro. Tiene infinitos decimales que nunca se repiten en bucle y se han calculado más de 100 billones.' },
+      { title: 'El número cero nació en la India', text: 'El matemático indio Brahmagupta escribió en el año 628 d.C. las primeras reglas para calcular con el cero (0). Antes de eso, ¡multiplicar con números romanos era dificilísimo!' },
+      { title: 'Hipatia de Alejandría', text: 'Vivió hace más de 1.600 años en Egipto y fue la primera gran mujer matemática y astrónoma documentada de la historia; perfeccionó el astrolabio y estudió las secciones cónicas.' },
+      { title: 'Eratóstenes midió la Tierra con un palo', text: 'Hace más de 2.200 años, el griego Eratóstenes midió la sombra del Sol en dos ciudades a la vez y calculó la circunferencia de la Tierra (≈40.000 km) ¡con menos de un 2% de error!' },
+      { title: 'El secreto del número 1089', text: 'Elige un número de 3 cifras distintas (ej: 531), dale la vuelta (135), réstalos (396), invierte el resultado (693) y súmalos (396 + 693)... ¡SIEMPRE da 1089!' },
+      { title: 'Las Pirámides de Giza y la geometría', text: 'La Gran Pirámide de Keops (Egipto) tiene una base cuadrada de 230 metros de lado orientada casi con exactitud absoluta hacia los 4 puntos cardinales (Norte, Sur, Este y Oeste).' },
+      { title: 'Katherine Johnson llevó el Apolo 11 a la Luna', text: 'La matemática de la NASA Katherine Johnson calculó a mano las trayectorias orbitales que hicieron posible el primer alunizaje en 1969 y el regreso seguro de los astronautas.' },
+      { title: 'Un balón de fútbol es un icosaedro truncado', text: 'El balón clásico blanco y negro está formado exactamente por 12 pentágonos negros y 20 hexágonos blancos (32 caras en total), cumpliendo la famosa fórmula de Euler.' },
+      { title: '¿Por qué un minuto tiene 60 segundos?', text: 'Se lo debemos a los antiguos babilonios de hace 4.000 años, que contaban en base 60 porque el 60 se puede dividir exactamente entre 1, 2, 3, 4, 5, 6, 10, 12, 15, 20 y 30.' },
+      { title: 'El teorema del cumpleaños', text: 'En una clase de solo 23 alumnos, la probabilidad matemática de que dos personas cumplan años exactamente el mismo día ya supera el 50%.' },
+      { title: 'Ada Lovelace, primera programadora', text: 'En 1843, la matemática británica Ada Lovelace escribió el primer algoritmo pensado para una máquina, ¡más de un siglo antes de que existieran los ordenadores modernos!' },
+      { title: 'El récord de la hoja de papel doblada', text: 'Si pudieras doblar una hoja de papel normal por la mitad 42 veces seguidas (crecimiento exponencial 2⁴²), ¡su grosor superaría la distancia de la Tierra a la Luna!' },
+      { title: 'Los 4 colores de cualquier mapa', text: 'Un famoso teorema matemático demuestra que solo hacen falta como máximo 4 colores distintos para pintar cualquier mapa del mundo sin que dos países vecinos compartan color.' },
+      { title: 'La estrella de mar y la simetría pentagonal', text: 'La mayoría de las estrellas de mar tienen simetría rotacional de orden 5: si las giras 72° (360° ÷ 5), ¡vuelven a encajar exactamente igual!' }
+    ]
+  };
+
+  function getNextCuriosity(scope = 'huelva') {
+    const valid = ['huelva', 'andalucia', 'espana', 'internacional'];
+    let list = [];
+    let deckId = 'cur-' + scope;
+    if (scope === 'all') {
+      valid.forEach(k => MATH_CURIOSITIES[k].forEach(it => list.push({ ...it, scope: k })));
+    } else {
+      const key = valid.includes(scope) ? scope : 'huelva';
+      list = MATH_CURIOSITIES[key].map(it => ({ ...it, scope: key }));
+      deckId = 'cur-' + key;
+    }
+    const drawn = drawFromDeck(deckId, list);
+    return drawn.it;
+  }
+
   function getNextFact() {
     const drawn = drawFromDeck('huelva-facts', HUELVA_FACTS);
     return drawn.it;
@@ -4812,8 +5618,452 @@ const QuestionBank = (() => {
     { visual: '🔢 1,5 + 2,75', text: 'Suma de decimales: 1,5 + 2,75', correct: '4,25', opts: ['4,25', '3,25', '4,15', '4,50'] }
   ];
 
+  // ---- DYNAMIC PARAMETRIC PROBLEM & RESOURCE GENERATORS (THOUSANDS OF UNIQUE ACTIVITIES) ----
+  function buildDynamicProblem(grade) {
+    if (grade === 'neae' || grade === 'inf') {
+      const items = [
+        { ic: '🍓', name: 'fresas', place: 'Palos' },
+        { ic: '🍊', name: 'naranjas', place: 'Huelva' },
+        { ic: '🌰', name: 'castañas', place: 'Aracena' },
+        { ic: '🐚', name: 'conchas', place: 'Mazagón' },
+        { ic: '🐟', name: 'peces', place: 'la ría' },
+        { ic: '🦩', name: 'flamencos', place: 'el Odiel' }
+      ];
+      const it = pick(items);
+      if (Math.random() < 0.55) {
+        const a = randInt(2, 5), b = randInt(1, 5);
+        return {
+          key: `dprob-neae-add-${it.name}-${a}+${b}`,
+          cat: '🐾 Problema Visual',
+          visual: `<div class="abn-visual-container">${it.ic.repeat(a)} ➕ ${it.ic.repeat(b)}</div>`,
+          text: `En ${it.place} vemos ${a} ${it.name} y llegan ${b} más. ¿Cuántos hay en total?`,
+          sub: it.ic,
+          correct: a + b,
+          opts: makeNumOpts(a + b, [a + b + 1, a + b - 1, a + b + 2], 1)
+        };
+      }
+      const tot = randInt(5, 9), rem = randInt(1, tot - 1);
+      return {
+        key: `dprob-neae-sub-${it.name}-${tot}-${rem}`,
+        cat: '🐾 Problema Visual',
+        visual: `<div class="abn-visual-container">${it.ic.repeat(tot)} <span style="font-size:20px;color:#fb7185;">(quitamos ${rem})</span></div>`,
+        text: `Teníamos ${tot} ${it.name} en ${it.place} y quitamos ${rem}. ¿Cuántos quedan?`,
+        sub: it.ic,
+        correct: tot - rem,
+        opts: makeNumOpts(tot - rem, [tot - rem + 1, tot - rem - 1, tot - rem + 2], 0)
+      };
+    }
+
+    if (grade === '1prim' || grade === '2prim') {
+      const tpl = randInt(1, 6);
+      if (tpl === 1) {
+        const a = grade === '1prim' ? randInt(4, 15) : randInt(14, 48);
+        const b = grade === '1prim' ? randInt(3, 12) : randInt(11, 35);
+        const place = pick(['Doñana', 'el Muelle del Tinto', 'Punta Umbría', 'la Sierra de Aracena', 'el Parque Moret']);
+        const thing = pick(['pájaros', 'pinos', 'flores', 'bicicletas', 'niños de excursión']);
+        return {
+          key: `dp12-sum-${a}+${b}-${thing}`,
+          cat: '🐾 Problema de Suma',
+          visual: `🌿 ${place}`,
+          text: `En ${place} contamos ${a} ${thing} por la mañana y ${b} por la tarde. ¿Cuántos contamos en total?`,
+          correct: a + b,
+          opts: makeNumOpts(a + b, [a + b + 1, a + b - 1, a + b + 2, a + b + 10], 1)
+        };
+      }
+      if (tpl === 2) {
+        const tot = grade === '1prim' ? randInt(12, 26) : randInt(28, 75);
+        const rem = grade === '1prim' ? randInt(3, tot - 3) : randInt(8, tot - 8);
+        const item = pick(['cromos de animales', 'fresas frescas', 'lápices de colores', 'castañas asadas', 'canicas']);
+        return {
+          key: `dp12-sub-${tot}-${rem}-${item}`,
+          cat: '🐾 Problema de Resta',
+          visual: `🎒 Mochila Escolar`,
+          text: `Lucía tenía ${tot} ${item} y compartió ${rem} con su clase. ¿Cuántos le quedan ahora?`,
+          correct: tot - rem,
+          opts: makeNumOpts(tot - rem, [tot - rem + 1, tot - rem - 1, tot - rem + 2, tot - rem + 10], 0)
+        };
+      }
+      if (tpl === 3) {
+        const p1 = randInt(2, grade === '1prim' ? 9 : 18);
+        const p2 = randInt(2, grade === '1prim' ? 8 : 16);
+        return {
+          key: `dp12-eur-${p1}+${p2}`,
+          cat: '💶 Problema con Euros',
+          visual: `💶 ${p1} € + ${p2} €`,
+          text: `Un cuaderno cuesta ${p1} € y una caja de rotuladores cuesta ${p2} €. ¿Cuánto cuestan las dos cosas juntas?`,
+          correct: p1 + p2,
+          opts: makeNumOpts(p1 + p2, [p1 + p2 + 1, p1 + p2 - 1, p1 + p2 + 2], 1)
+        };
+      }
+      if (tpl === 4) {
+        const billete = grade === '1prim' ? 20 : pick([20, 50]);
+        const gasto = grade === '1prim' ? randInt(4, 15) : randInt(7, billete - 5);
+        return {
+          key: `dp12-chg-${billete}-${gasto}`,
+          cat: '💶 Cambio en Tienda',
+          visual: `💶 Pagas ${billete} € (cuesta ${gasto} €)`,
+          text: `Compras un libro de fauna que cuesta ${gasto} € y pagas con un billete de ${billete} €. ¿Cuántos euros te devuelven?`,
+          correct: billete - gasto,
+          opts: makeNumOpts(billete - gasto, [billete - gasto + 1, billete - gasto - 1, billete - gasto + 2], 1)
+        };
+      }
+      if (tpl === 5) {
+        const groups = grade === '1prim' ? pick([2, 3]) : pick([2, 3, 4, 5]);
+        const per = grade === '1prim' ? randInt(2, 5) : randInt(3, 9);
+        const obj = pick(['naranjas', 'libros', 'galletas', 'globos', 'pegatinas']);
+        return {
+          key: `dp12-grp-${groups}x${per}`,
+          cat: '🐾 Grupos Iguales',
+          visual: `📦 ${groups} cajas × ${per}`,
+          text: `Preparamos ${groups} cajas y metemos ${per} ${obj} en cada una. ¿Cuántos ${obj} hay en total?`,
+          correct: groups * per,
+          opts: makeNumOpts(groups * per, [groups * per + per, groups * per - per, groups + per], 2)
+        };
+      }
+      const a = randInt(5, 14), b = randInt(3, 10), c = randInt(2, 8);
+      return {
+        key: `dp12-3sum-${a}+${b}+${c}`,
+        cat: '🐾 Tres Datos',
+        visual: `🚌 Excursión Escolar`,
+        text: `En una excursión van ${a} niños de 1º, ${b} de 2º y ${c} monitores. ¿Cuántas personas van en total?`,
+        correct: a + b + c,
+        opts: makeNumOpts(a + b + c, [a + b + c + 1, a + b + c - 1, a + b + c + 2], 3)
+      };
+    }
+
+    if (grade === '3prim' || grade === '4prim') {
+      const tpl = randInt(1, 5);
+      if (tpl === 1) {
+        const rows = randInt(4, 12), cols = randInt(5, 14);
+        return {
+          key: `dp34-mul-${rows}x${cols}`,
+          cat: '🐾 Problema Multiplicativo',
+          visual: `🌱 Huerto Escolar (${rows} × ${cols})`,
+          text: `En el huerto plantamos ${rows} surcos con ${cols} semillas de girasol en cada surco. ¿Cuántas semillas plantamos?`,
+          correct: rows * cols,
+          opts: makeNumOpts(rows * cols, [rows * cols + cols, rows * cols - cols, rows * cols + 10], 4)
+        };
+      }
+      if (tpl === 2) {
+        const teams = randInt(3, 9), per = randInt(5, 15);
+        const tot = teams * per;
+        return {
+          key: `dp34-div-${tot}/${teams}`,
+          cat: '🐾 Problema de Reparto',
+          visual: `⛺ Campamento (${tot} ÷ ${teams})`,
+          text: `Repartimos ${tot} linternas entre ${teams} patrullas de exploradores por igual. ¿Cuántas recibe cada patrulla?`,
+          correct: per,
+          opts: makeNumOpts(per, [per + 1, per - 1, per + 2, per + 3], 1)
+        };
+      }
+      if (tpl === 3) {
+        const buses = randInt(2, 6), seats = pick([35, 45, 50, 55]);
+        const extra = randInt(5, 25);
+        const ans = buses * seats - extra;
+        return {
+          key: `dp34-2step-${buses}x${seats}-${extra}`,
+          cat: '🐾 Problema 2 Pasos',
+          visual: `🚌 ${buses} autobuses (${seats} plazas)`,
+          text: `Alquilamos ${buses} autobuses de ${seats} plazas para ir al museo. Si quedan ${extra} asientos vacíos, ¿cuántas personas viajan?`,
+          correct: ans,
+          opts: makeNumOpts(ans, [ans + 10, ans - 10, buses * seats + extra], 10)
+        };
+      }
+      if (tpl === 4) {
+        const side = randInt(6, 25);
+        const w = randInt(5, 18);
+        const perim = 2 * (side + w);
+        return {
+          key: `dp34-perim-${side}x${w}`,
+          cat: '📐 Problema Perímetro',
+          visual: `🏟️ Pista ${side}m × ${w}m`,
+          text: `El patio rectangular del colegio mide ${side} metros de largo y ${w} metros de ancho. ¿Cuántos metros mide una vuelta completa (perímetro)?`,
+          correct: perim,
+          opts: makeNumOpts(perim, [side + w, side * w, perim + 4], 10)
+        };
+      }
+      const price = randInt(6, 19), qty = randInt(3, 8);
+      return {
+        key: `dp34-shop-${price}x${qty}`,
+        cat: '💶 Compras del Aula',
+        visual: `📚 ${qty} libros a ${price} €`,
+        text: `La biblioteca compra ${qty} atlas de Andalucía a ${price} € cada uno. ¿Cuánto cuestan en total?`,
+        correct: price * qty,
+        opts: makeNumOpts(price * qty, [price * qty + price, price * qty - price, price * qty + 5], 5)
+      };
+    }
+
+    // 5º & 6º Primaria dynamic problems (percentages, fractions, averages, areas, speed)
+    const tpl = randInt(1, 5);
+    if (tpl === 1) {
+      const pct = pick([10, 20, 25, 50]);
+      const base = pick([60, 80, 120, 160, 200, 240, 300, 400]);
+      const disc = (base * pct) / 100;
+      const finalPrice = base - disc;
+      return {
+        key: `dp56-disc-${base}-${pct}`,
+        cat: '📊 Rebajas y %',
+        visual: `🏷️ ${base} € (-${pct}%)`,
+        text: `Un telescopio para el aula cuesta ${base} € y tiene un ${pct}% de descuento. ¿Cuánto pagamos finalmente?`,
+        correct: finalPrice,
+        opts: makeNumOpts(finalPrice, [disc, finalPrice + 10, finalPrice - 10], 5)
+      };
+    }
+    if (tpl === 2) {
+      const speed = pick([40, 50, 60, 80, 90, 100, 120]);
+      const hours = pick([2, 3, 4, 5]);
+      return {
+        key: `dp56-vel-${speed}x${hours}`,
+        cat: '🚄 Velocidad y Distancia',
+        visual: `🚄 ${speed} km/h × ${hours} h`,
+        text: `Un tren viaja a una velocidad constante de ${speed} km/h durante ${hours} horas sin parar. ¿Cuántos kilómetros recorre?`,
+        correct: speed * hours,
+        opts: makeNumOpts(speed * hours, [speed * hours + speed, speed * hours - speed, speed * hours + 20], 20)
+      };
+    }
+    if (tpl === 3) {
+      const den = pick([3, 4, 5, 6]);
+      const num = randInt(1, den - 1);
+      const unit = randInt(4, 15) * 2;
+      const tot = den * unit;
+      const ans = num * unit;
+      return {
+        key: `dp56-frac-${num}/${den}-${tot}`,
+        cat: '🍰 Problema de Fracciones',
+        visual: `🍰 ${num}/${den} de ${tot}`,
+        text: `En una reserva natural hay ${tot} árboles y ${num}/${den} partes son encinas. ¿Cuántas encinas hay?`,
+        correct: ans,
+        opts: makeNumOpts(ans, [ans + unit, ans - unit, tot - ans], 2)
+      };
+    }
+    if (tpl === 4) {
+      const b = randInt(6, 20), h = randInt(4, 14);
+      const area = b * h;
+      return {
+        key: `dp56-area-${b}x${h}`,
+        cat: '📐 Problema de Área',
+        visual: `📐 Parcela ${b} m × ${h} m`,
+        text: `Un jardín rectangular mide ${b} metros de largo y ${h} metros de ancho. ¿Cuál es su superficie en m²?`,
+        correct: area,
+        opts: makeNumOpts(area, [2 * (b + h), area + b, area - h], 6)
+      };
+    }
+    const base = randInt(4, 14);
+    const n1 = base - 2, n2 = base, n3 = base + 2;
+    return {
+      key: `dp56-avg-${n1}-${n2}-${n3}`,
+      cat: '📈 Estadística (Media)',
+      visual: `📊 Notas: ${n1}, ${n2}, ${n3}`,
+      text: `Un equipo consiguió ${n1}, ${n2} y ${n3} puntos en tres rondas. ¿Cuál es su media aritmética?`,
+      correct: base,
+      opts: makeNumOpts(base, [base + 1, base - 1, base + 2], 1)
+    };
+  }
+
+  // ---- DYNAMIC MEASURES, GEOMETRY, CLOCKS, PLACE VALUE & ROMAN NUMERALS ----
+  function buildDynamicMeasure(grade) {
+    if (grade === '1prim' || grade === '2prim') {
+      const k = randInt(1, 5);
+      if (k === 1) {
+        const d = randInt(1, 9), u = randInt(0, 9);
+        const val = d * 10 + u;
+        return {
+          key: `dmed12-du-${d}-${u}`,
+          cat: '📦 Valor Posicional',
+          visual: `📦 ${d}D + ${u}U`,
+          text: `¿Qué número forman ${d} Decenas y ${u} Unidades?`,
+          correct: val,
+          opts: makeNumOpts(val, [u * 10 + d, val + 10, val - 1, val + 1], 1)
+        };
+      }
+      if (k === 2) {
+        const a = randInt(12, grade === '1prim' ? 49 : 95);
+        const askPrev = Math.random() < 0.5;
+        const cor = askPrev ? a - 1 : a + 1;
+        return {
+          key: `dmed12-ord-${askPrev ? 'prev' : 'next'}-${a}`,
+          cat: '🔢 Anterior / Posterior',
+          visual: askPrev ? `❓ ➔ ${a}` : `${a} ➔ ❓`,
+          text: askPrev ? `¿Qué número va justo ANTES del ${a}?` : `¿Qué número va justo DESPUÉS del ${a}?`,
+          correct: cor,
+          opts: makeNumOpts(cor, [a + 1, a - 1, a + 2, a - 2], 0)
+        };
+      }
+      if (k === 3) {
+        const hr = randInt(1, 11);
+        const addH = randInt(1, 4);
+        const res = ((hr + addH - 1) % 12) + 1;
+        return {
+          key: `dmed12-clk-${hr}+${addH}`,
+          cat: '🕒 Horas y Reloj',
+          visual: `🕒 ${hr}:00 (+${addH} h)`,
+          text: `Si el reloj marca las ${hr}:00 y pasan ${addH} horas, ¿qué hora será?`,
+          correct: `${res}:00`,
+          opts: makeStrOpts(`${res}:00`, ['1:00','2:00','3:00','4:00','5:00','6:00','7:00','8:00','9:00','10:00','11:00','12:00'])
+        };
+      }
+      if (k === 4) {
+        const n5 = randInt(0, 2), n2 = randInt(1, 3), n1 = randInt(1, 4);
+        const tot = n5 * 5 + n2 * 2 + n1;
+        const parts = [];
+        if (n5) parts.push(`${n5}×5€`);
+        parts.push(`${n2}×2€`, `${n1}×1€`);
+        return {
+          key: `dmed12-eur-${n5}-${n2}-${n1}`,
+          cat: '💶 Monedas y Billetes',
+          visual: `💶 ${parts.join(' + ')}`,
+          text: '¿Cuántos euros hay en total en la hucha?',
+          correct: `${tot} €`,
+          opts: makeStrOpts(`${tot} €`, [`${tot + 1} €`, `${tot - 1} €`, `${tot + 2} €`, `${tot + 3} €`])
+        };
+      }
+      const a = randInt(10, grade === '1prim' ? 45 : 85);
+      const b = a + pick([-9, -4, 5, 11]);
+      const askMax = Math.random() < 0.5;
+      const cor = askMax ? Math.max(a, b) : Math.min(a, b);
+      const other = askMax ? Math.min(a, b) : Math.max(a, b);
+      return {
+        key: `dmed12-cmp-${askMax ? 'max' : 'min'}-${a}-${b}`,
+        cat: '⚖️ Comparación',
+        visual: `${a}   🆚   ${b}`,
+        text: askMax ? `¿Cuál es el número MAYOR entre ${a} y ${b}?` : `¿Cuál es el número MENOR entre ${a} y ${b}?`,
+        correct: cor,
+        opts: makeNumOpts(cor, [other, cor + 10, Math.abs(a - b)], 1)
+      };
+    }
+
+    if (grade === '3prim' || grade === '4prim') {
+      const k = randInt(1, 5);
+      if (k === 1) {
+        const m = randInt(2, 12);
+        return {
+          key: `dmed34-m-cm-${m}`,
+          cat: '📏 Longitud (m → cm)',
+          visual: `📏 ${m} metros`,
+          text: `¿Cuántos centímetros son ${m} metros?`,
+          correct: `${m * 100} cm`,
+          opts: makeStrOpts(`${m * 100} cm`, [`${m * 10} cm`, `${m * 1000} cm`, `${(m + 1) * 100} cm`, `${Math.max(1, m - 1) * 100} cm`])
+        };
+      }
+      if (k === 2) {
+        const kg = randInt(2, 9);
+        return {
+          key: `dmed34-kg-g-${kg}`,
+          cat: '⚖️ Masa (kg → g)',
+          visual: `⚖️ ${kg} kg`,
+          text: `¿Cuántos gramos pesan ${kg} kilogramos?`,
+          correct: `${kg}.000 g`,
+          opts: makeStrOpts(`${kg}.000 g`, [`${kg}00 g`, `${kg}0 g`, `${kg + 1}.000 g`, `${kg}.500 g`])
+        };
+      }
+      if (k === 3) {
+        const side = randInt(4, 15);
+        const per = side * 4;
+        return {
+          key: `dmed34-sqper-${side}`,
+          cat: '📐 Geometría • Perímetro',
+          visual: `🟦 Cuadrado lado ${side} cm`,
+          text: `¿Cuál es el perímetro de un cuadrado de ${side} cm de lado?`,
+          correct: `${per} cm`,
+          opts: makeStrOpts(`${per} cm`, [`${side * 2} cm`, `${side * side} cm`, `${per + 4} cm`, `${per - 4} cm`])
+        };
+      }
+      if (k === 4) {
+        const romans = [
+          { r: 'IV', v: 4 }, { r: 'IX', v: 9 }, { r: 'XII', v: 12 }, { r: 'XIV', v: 14 },
+          { r: 'XIX', v: 19 }, { r: 'XXIV', v: 24 }, { r: 'XL', v: 40 }, { r: 'LX', v: 60 },
+          { r: 'XC', v: 90 }, { r: 'CL', v: 150 }
+        ];
+        const it = pick(romans);
+        return {
+          key: `dmed34-rom-${it.r}`,
+          cat: '🏛️ Números Romanos',
+          visual: `🏛️ ${it.r}`,
+          text: `¿Qué número representa el número romano ${it.r}?`,
+          correct: it.v,
+          opts: makeNumOpts(it.v, [it.v + 1, it.v - 1, it.v + 10, it.v + 2], 1)
+        };
+      }
+      const hrs = randInt(2, 6);
+      return {
+        key: `dmed34-hr-min-${hrs}`,
+        cat: '⏱️ Tiempo (h → min)',
+        visual: `⏱️ ${hrs} horas`,
+        text: `¿Cuántos minutos hay en ${hrs} horas completas?`,
+        correct: `${hrs * 60} min`,
+        opts: makeStrOpts(`${hrs * 60} min`, [`${hrs * 100} min`, `${hrs * 30} min`, `${(hrs + 1) * 60} min`, `${hrs * 60 + 30} min`])
+      };
+    }
+
+    // 5º & 6º Primaria dynamic measures (squares, roots, decimals, areas, integers)
+    const k = randInt(1, 5);
+    if (k === 1) {
+      const n = randInt(4, 15);
+      return {
+        key: `dmed56-sq-${n}`,
+        cat: '⚡ Potencias',
+        visual: `⚡ ${n}²`,
+        text: `Calcula el cuadrado de ${n} (${n}²)`,
+        correct: n * n,
+        opts: makeNumOpts(n * n, [n * 2, n * n + n, n * n - n, n * n + 2], 4)
+      };
+    }
+    if (k === 2) {
+      const n = randInt(4, 15);
+      return {
+        key: `dmed56-sqrt-${n}`,
+        cat: '√ Raíces Cuadradas',
+        visual: `√${n * n}`,
+        text: `Calcula la raíz cuadrada de ${n * n}`,
+        correct: n,
+        opts: makeNumOpts(n, [n + 1, n - 1, n + 2, n - 2], 2)
+      };
+    }
+    if (k === 3) {
+      const a = randInt(-12, -2);
+      const b = randInt(3, 18);
+      const cor = a + b;
+      return {
+        key: `dmed56-int-${a}+${b}`,
+        cat: '🌡️ Números Enteros',
+        visual: `🌡️ (${a}) + ${b}`,
+        text: `La temperatura era de ${a}°C y sube ${b} grados. ¿Qué temperatura marca ahora?`,
+        correct: cor,
+        opts: makeNumOpts(cor, [cor + 2, cor - 2, Math.abs(a) + b], -20)
+      };
+    }
+    if (k === 4) {
+      const b = randInt(6, 16), h = randInt(4, 12);
+      const area = (b * h) / 2;
+      if (Number.isInteger(area)) {
+        return {
+          key: `dmed56-tri-${b}x${h}`,
+          cat: '📐 Área Triángulo',
+          visual: `🔺 Base ${b} cm • Altura ${h} cm`,
+          text: `Calcula el área de un triángulo de base ${b} cm y altura ${h} cm`,
+          correct: `${area} cm²`,
+          opts: makeStrOpts(`${area} cm²`, [`${b * h} cm²`, `${area + b} cm²`, `${b + h} cm²`, `${area + 4} cm²`])
+        };
+      }
+    }
+    const km = randInt(2, 12) + 0.5;
+    const m = Math.round(km * 1000);
+    return {
+      key: `dmed56-km-${m}`,
+      cat: '📏 Decimales y Longitud',
+      visual: `📏 ${String(km).replace('.', ',')} km`,
+      text: `¿Cuántos metros equivalen a ${String(km).replace('.', ',')} kilómetros?`,
+      correct: `${m} m`,
+      opts: makeStrOpts(`${m} m`, [`${m / 10} m`, `${m + 500} m`, `${m - 500} m`, `${m * 10} m`])
+    };
+  }
+
   // ---- CATEGORY BUILDERS ----
   function buildProblem(grade) {
+    // Mix curated contextualized problems with dynamic parametric problems for huge variety!
+    if (Math.random() < 0.48) {
+      return buildDynamicProblem(grade);
+    }
     if (grade === 'neae' || grade === 'inf') {
       const { it, idx } = drawFromDeck('prob-neae', PROBLEMS_NEAE);
       return {
@@ -4862,6 +6112,9 @@ const QuestionBank = (() => {
   }
 
   function buildMeasure(grade) {
+    if (grade !== 'neae' && grade !== 'inf' && Math.random() < 0.52) {
+      return buildDynamicMeasure(grade);
+    }
     let bank = MED_56;
     let id = 'med-56';
     if (grade === 'neae' || grade === 'inf') { bank = MED_NEAE; id = 'med-neae'; }
@@ -5920,6 +7173,8 @@ const QuestionBank = (() => {
     generateUnique,
     generateBatchForCards,
     getNextFact,
+    getNextCuriosity,
+    MATH_CURIOSITIES,
     resetHistory,
     getUsedCount
   };
@@ -6292,7 +7547,7 @@ const PrintEngine = (() => {
             </div>
             <div style="font-size:44px;line-height:1;">🏆</div>
             <div style="font-family:'Segoe UI',sans-serif;font-size:14px;font-weight:900;color:#b45309;text-align:right;">
-              SOGATIRA MATEMÁTICA 3D<br>
+              SOGATIRA MATEMÁTICA<br>
               <span style="font-size:11px;font-weight:700;color:#475569;">Fauna Autóctona de Huelva</span>
             </div>
           </div>
@@ -6370,7 +7625,7 @@ const PrintEngine = (() => {
     g.fillStyle = '#b45309';
     g.font = 'bold 28px "Segoe UI", sans-serif';
     g.textAlign = 'right';
-    g.fillText('SOGATIRA MATEMÁTICA 3D', 1500, 130);
+    g.fillText('SOGATIRA MATEMÁTICA', 1500, 130);
     g.fillStyle = '#475569';
     g.font = '20px "Segoe UI", sans-serif';
     g.fillText('Fauna Autóctona de Huelva', 1500, 160);
@@ -7354,15 +8609,16 @@ const DeviceScreenManager = (() => {
 
   function updateFullscreenBtn() {
     const fs = isFullscreen();
+    const icFs = typeof Icons3D !== 'undefined' ? Icons3D.get('fullscreen', 18) : '⛶';
     document.body.classList.toggle('is-fullscreen-fit', fs);
     document.querySelectorAll('.btn-fullscreen-sync').forEach(btn => {
-      btn.textContent = fs ? '🗗 Salir Pantalla Completa' : '⛶ Abrir Pantalla Completa';
+      btn.innerHTML = fs ? `${icFs} <span>Salir Pantalla Completa</span>` : `${icFs} <span>Abrir Pantalla Completa</span>`;
     });
     const topFs = document.getElementById('btn-fs-top');
-    if (topFs) topFs.textContent = fs ? '🗗 Salir' : '⛶ Pantalla Completa';
+    if (topFs) topFs.innerHTML = fs ? `${icFs} <span>Salir</span>` : `${icFs} <span>Pantalla</span>`;
     const fab = document.getElementById('fab-fullscreen');
     if (fab) {
-      fab.textContent = fs ? '🗗 Salir Pantalla' : '⛶ Pantalla Completa';
+      fab.innerHTML = fs ? `${icFs} <span>Salir Pantalla</span>` : `${icFs} <span>Pantalla Completa</span>`;
       fab.classList.toggle('is-active', fs);
     }
     const cb = document.getElementById('chk-auto-fs');
@@ -7388,9 +8644,10 @@ const DeviceScreenManager = (() => {
 
   function updateUI() {
     const m = META[current] || META.pc;
+    const icDev = typeof Icons3D !== 'undefined' ? Icons3D.get(current, 18) : m.icon;
     const topBtn = document.getElementById('btn-device-top');
     if (topBtn) {
-      topBtn.textContent = `${m.icon} ${m.label}`;
+      topBtn.innerHTML = `${icDev} <span>${m.label}</span>`;
       topBtn.title = `Modo actual: ${m.full} (clic para cambiar entre PDI, Tablet, PC y Móvil)`;
     }
     document.querySelectorAll('.device-pill-btn').forEach(b => {
@@ -7399,7 +8656,8 @@ const DeviceScreenManager = (() => {
     const detSpan = document.getElementById('detected-device-label');
     if (detSpan) {
       const dm = META[detected] || META.pc;
-      detSpan.textContent = `${dm.icon} ${dm.full}`;
+      const icDet = typeof Icons3D !== 'undefined' ? Icons3D.get(detected, 18) : dm.icon;
+      detSpan.innerHTML = `${icDet} ${dm.full}`;
     }
     updateFullscreenBtn();
   }
@@ -7593,18 +8851,22 @@ const ProfeNarrator = (() => {
   }
 
   function updateSpeakingUI() {
+    const icStop = typeof Icons3D !== 'undefined' ? Icons3D.get('stop', 16) : '⏹️';
+    const icSound = typeof Icons3D !== 'undefined' ? Icons3D.get('sound', 16) : '🔊';
+    const icVoice = typeof Icons3D !== 'undefined' ? Icons3D.get('voice', 18) : '🗣️';
+    const icMute = typeof Icons3D !== 'undefined' ? Icons3D.get('mute', 18) : '🔇';
     document.querySelectorAll('.btn-narration-stop').forEach(btn => {
       if (speaking) {
-        btn.textContent = '⏹️ Parar Lectura';
+        btn.innerHTML = `${icStop} <span>Parar Lectura</span>`;
         btn.classList.add('is-speaking');
       } else {
-        btn.textContent = '🔊 Leer Reto';
+        btn.innerHTML = `${icSound} <span>Leer Reto</span>`;
         btn.classList.remove('is-speaking');
       }
     });
     const autoBtn = document.getElementById('btn-auto-voice');
     if (autoBtn) {
-      autoBtn.textContent = enabled ? '🗣️ Voz Profe: ON' : '🔇 Voz Profe: OFF';
+      autoBtn.innerHTML = enabled ? `${icVoice} <span>Voz: ON</span>` : `${icMute} <span>Voz: OFF</span>`;
       autoBtn.classList.toggle('btn-voice-on', enabled);
     }
     if (typeof ProfeAgent3D !== 'undefined') {
@@ -8086,10 +9348,10 @@ const ProfeAgent3D = (() => {
   // Friendly smart pedagogical hint without spoiling the exact answer!
   function giveHint(q) {
     if (!q) {
-      const m = '¡Elige tu curso y pulsa Comenzar Expedición 3D para jugar!';
+      const m = '¡Elige tu curso y pulsa Comenzar Expedición para jugar!';
       react('happy', m);
       ProfeNarrator.speak(m, true);
-      return;
+      return m;
     }
     let hint = 'Lee con calma el reto y descarta las opciones que estén muy lejos.';
     const cat = (q.cat || '').toLowerCase();
@@ -8108,51 +9370,18 @@ const ProfeAgent3D = (() => {
     } else if (cat.includes('problema')) {
       hint = 'Subraya mentalmente los datos del problema: ¿tenemos que juntar, quitar o repartir?';
     }
-    react('thinking', '💡 ' + hint);
+    react('thinking', hint);
     ProfeNarrator.speak(hint, true);
+    return hint;
   }
 
-  function renderDockHTML(showHintAndRead = false) {
-    return `
-      <div class="profe-perch-bar">
-        <div class="profe-character-anchor" onclick="ProfeAgent3D.onTap()" title="¡Soy La Profe PerdIA! Haz clic para una pista o saludo">
-          <canvas id="profe-agent-canvas" width="196" height="128"></canvas>
-        </div>
-        <div class="profe-speech-panel">
-          <div class="profe-name-row">
-            <a href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer" class="profe-agent-tag">
-              ✨ La Profe PerdIA • Agente IA
-            </a>
-            <div class="profe-voice-controls">
-              ${showHintAndRead ? `
-                <button class="btn-profe-mini btn-narration-stop" onclick="handleReadOrStopClick()">🔊 Leer</button>
-                <button class="btn-profe-mini btn-stop-always" onclick="ProfeNarrator.stop()" title="Parar la lectura de voz inmediatamente">⏹️ Parar Voz</button>
-                <button class="btn-profe-mini btn-profe-hint" onclick="handleProfeHintClick()">💡 Pista</button>
-              ` : `
-                <button class="btn-profe-mini btn-narration-stop" onclick="handleReadOrStopClick()">🔊 Saludo</button>
-                <button class="btn-profe-mini btn-stop-always" onclick="ProfeNarrator.stop()" title="Parar la lectura de voz inmediatamente">⏹️ Parar</button>
-              `}
-            </div>
-          </div>
-          <div class="profe-bubble-text" id="profe-bubble-text">${escapeHtml(currentMsg)}</div>
-        </div>
-      </div>
-    `;
+  // Cloud/box dock removed per user design feedback: @profeperdIA is now a clean clickable 3D icon!
+  function renderDockHTML() {
+    return '';
   }
 
   function onTap() {
-    if (typeof currentQ1 !== 'undefined' && currentQ1 && document.getElementById('arena-3d-canvas')) {
-      giveHint(mode === 'coop' ? currentCoopQ : currentQ1);
-    } else {
-      const greetings = [
-        '¡Hola! Soy La Profe PerdIA. ¡Juntos vamos a proteger la fauna de Huelva con las mates!',
-        '¡Recuerda que puedes pulsar Parar Lectura cuando quieras silenciar mi voz!',
-        '¡Prueba el modo PDI o Pantalla Completa si estás en la pizarra digital del cole!'
-      ];
-      const msg = greetings[Math.floor(Math.random() * greetings.length)];
-      react('celebrate', msg);
-      ProfeNarrator.speak(msg, true);
-    }
+    if (typeof openProfeInfoModal === 'function') openProfeInfoModal();
   }
 
   return {
@@ -8165,6 +9394,107 @@ const ProfeAgent3D = (() => {
     onTap
   };
 })();
+
+/* =========================================================================
+   4. MODAL @profeperdIA — INFO + DATOS CURIOSOS MATEMÁTICOS
+      (Huelva • Andalucía • España • Internacional)
+   ========================================================================= */
+const ProfeCuriosityHub = (() => {
+  let activeScope = 'huelva';
+  let currentItem = null;
+
+  const SCOPE_META = {
+    huelva: { label: 'Huelva', icon: 'huelva', color: '#38bdf8' },
+    andalucia: { label: 'Andalucía', icon: 'andalucia', color: '#34d399' },
+    espana: { label: 'España', icon: 'spain', color: '#facc15' },
+    internacional: { label: 'Internacional', icon: 'world', color: '#c084fc' }
+  };
+
+  function open(scope = null) {
+    if (typeof AdventureAudio !== 'undefined') AdventureAudio.init();
+    if (scope && SCOPE_META[scope]) activeScope = scope;
+    const modal = document.getElementById('profe-info-modal');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    // Show live hint box if a match is currently running
+    const hintSection = document.getElementById('profe-live-hint-box');
+    const inArena = !!document.getElementById('arena-3d-canvas');
+    if (hintSection) {
+      hintSection.style.display = inArena ? 'block' : 'none';
+      const hintTxt = document.getElementById('profe-live-hint-text');
+      if (hintTxt) hintTxt.textContent = 'Pulsa el botón para recibir una pista matemática sin desvelar la respuesta.';
+    }
+    next(false);
+  }
+
+  function close() {
+    if (typeof ProfeNarrator !== 'undefined') ProfeNarrator.stop();
+    const modal = document.getElementById('profe-info-modal');
+    if (modal) modal.style.display = 'none';
+  }
+
+  function setScope(scope) {
+    if (!SCOPE_META[scope]) return;
+    activeScope = scope;
+    if (typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(540, 0.06, 'triangle');
+    next(false);
+  }
+
+  function next(playTone = true) {
+    if (playTone && typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(620, 0.07, 'triangle');
+    if (typeof QuestionBank !== 'undefined' && QuestionBank.getNextCuriosity) {
+      currentItem = QuestionBank.getNextCuriosity(activeScope);
+    }
+    render();
+  }
+
+  function render() {
+    Object.keys(SCOPE_META).forEach(k => {
+      document.getElementById('curtab-' + k)?.classList.toggle('active', k === activeScope);
+    });
+    const meta = SCOPE_META[activeScope];
+    const badge = document.getElementById('profe-cur-scope-badge');
+    const title = document.getElementById('profe-cur-title');
+    const text = document.getElementById('profe-cur-text');
+    if (badge && meta) {
+      const ic = typeof Icons3D !== 'undefined' ? Icons3D.get(meta.icon, 20) : '';
+      badge.innerHTML = `${ic} <span>Dato Curioso Matemático • ${meta.label}</span>`;
+      badge.style.borderColor = meta.color;
+      badge.style.color = meta.color;
+    }
+    if (currentItem) {
+      if (title) title.textContent = currentItem.title;
+      if (text) text.textContent = currentItem.text;
+    }
+  }
+
+  function speakCurrent() {
+    if (!currentItem || typeof ProfeNarrator === 'undefined') return;
+    ProfeNarrator.speak(`${currentItem.title}. ${currentItem.text}`, true);
+  }
+
+  function triggerHint() {
+    const q = (typeof mode !== 'undefined' && mode === 'coop') ? currentCoopQ : (typeof currentQ1 !== 'undefined' ? currentQ1 : null);
+    const hint = ProfeAgent3D.giveHint(q);
+    const hintTxt = document.getElementById('profe-live-hint-text');
+    if (hintTxt && hint) hintTxt.textContent = hint;
+  }
+
+  return { open, close, setScope, next, speakCurrent, triggerHint };
+})();
+
+function openProfeInfoModal(scope) { ProfeCuriosityHub.open(scope); }
+function closeProfeInfoModal() { ProfeCuriosityHub.close(); }
+
+function hydrate3DIcons(root = document) {
+  if (typeof Icons3D === 'undefined' || !root || !root.querySelectorAll) return;
+  root.querySelectorAll('[data-ico3d]').forEach(el => {
+    const name = el.getAttribute('data-ico3d');
+    const sz = parseInt(el.getAttribute('data-ico-size') || '18', 10);
+    el.innerHTML = Icons3D.get(name, sz);
+    el.removeAttribute('data-ico3d');
+  });
+}
 
 
 /* =========================================================================
@@ -8197,7 +9527,7 @@ const OnlineArena = (() => {
   let onlineQStart = 0;
 
   // Room creation defaults synced from app globals
-  let createGrade = '3prim';
+  let createGrade = '1prim';
   let createDiff = 'inter';
   let createDur = 90;
   let createFilter = 'all';
@@ -8286,7 +9616,7 @@ const OnlineArena = (() => {
     ProfeNarrator.stop();
 
     document.getElementById('btn-menu').style.display = 'inline-flex';
-    createGrade = grade || '3prim';
+    createGrade = grade || '1prim';
     createDiff = diff || 'inter';
     createDur = duration || 90;
     createFilter = opFilter || 'all';
@@ -9052,7 +10382,7 @@ const OnlineArena = (() => {
    MAIN APPLICATION CONTROLLER — SOGATIRA MATEMÁTICA 3D (EXPEDICIÓN DOÑANA)
    ========================================================================= */
 let mode = '1p';
-let grade = 'neae';
+let grade = '1prim';
 let neaeProfile = 'general'; // 'general' | 'tea' | 'discap' | 'auditiva'
 let diff = 'inter';
 let duration = 60;
@@ -9227,21 +10557,20 @@ function showMenu() {
   const detDev = DeviceScreenManager.getDetected();
   const devMeta = DeviceScreenManager.getMeta();
 
-  ProfeAgent3D.setMessage('¡Hola exploradores! Soy La Profe PerdIA. Adapta tu pantalla (PDI, Tablet, PC o Móvil), elige curso y ¡a tirar de la cuerda!');
+  const ic = (name, sz = 18) => (typeof Icons3D !== 'undefined' ? Icons3D.get(name, sz) : '');
 
   c.innerHTML = `
-    ${ProfeAgent3D.renderDockHTML(false)}
     <div class="menu-card">
       <div class="device-detect-bar">
         <div class="device-detect-info">
-          📡 Pantalla detectada: <b id="detected-device-label" style="color:#fcd34d;">${devMeta[detDev].icon} ${devMeta[detDev].full}</b>
+          ${ic(detDev, 18)} <span>Pantalla:</span> <b id="detected-device-label" style="color:#fcd34d;">${devMeta[detDev].full}</b>
         </div>
         <div class="device-pills-row">
-          <button class="device-pill-btn ${curDev==='pdi'?'active':''}" data-dev="pdi" onclick="DeviceScreenManager.selectMode('pdi', true)">🖥️ PDI</button>
-          <button class="device-pill-btn ${curDev==='tablet'?'active':''}" data-dev="tablet" onclick="DeviceScreenManager.selectMode('tablet', false)">📱 Tablet</button>
-          <button class="device-pill-btn ${curDev==='pc'?'active':''}" data-dev="pc" onclick="DeviceScreenManager.selectMode('pc', false)">💻 Ordenador</button>
-          <button class="device-pill-btn ${curDev==='mobile'?'active':''}" data-dev="mobile" onclick="DeviceScreenManager.selectMode('mobile', false)">📲 Móvil</button>
-          <button class="device-pill-btn btn-fullscreen-sync" style="background:linear-gradient(180deg,#0f766e,#115e59);color:#fff;border-color:#5eead4;" onclick="DeviceScreenManager.toggleFullscreen()">${DeviceScreenManager.isFullscreen() ? '🗗 Salir Pantalla Completa' : '⛶ Abrir Pantalla Completa'}</button>
+          <button class="device-pill-btn ${curDev==='pdi'?'active':''}" data-dev="pdi" onclick="DeviceScreenManager.selectMode('pdi', true)">${ic('pdi', 16)} PDI</button>
+          <button class="device-pill-btn ${curDev==='tablet'?'active':''}" data-dev="tablet" onclick="DeviceScreenManager.selectMode('tablet', false)">${ic('tablet', 16)} Tablet</button>
+          <button class="device-pill-btn ${curDev==='pc'?'active':''}" data-dev="pc" onclick="DeviceScreenManager.selectMode('pc', false)">${ic('pc', 16)} Ordenador</button>
+          <button class="device-pill-btn ${curDev==='mobile'?'active':''}" data-dev="mobile" onclick="DeviceScreenManager.selectMode('mobile', false)">${ic('mobile', 16)} Móvil</button>
+          <button class="device-pill-btn btn-fullscreen-sync" style="background:linear-gradient(180deg,#0f766e,#115e59);color:#fff;border-color:#5eead4;" onclick="DeviceScreenManager.toggleFullscreen()">${ic('fullscreen', 16)} <span>${DeviceScreenManager.isFullscreen() ? 'Salir Pantalla Completa' : 'Abrir Pantalla Completa'}</span></button>
           <label class="fs-checkbox-pill" title="Marca esta casilla para abrir automáticamente a pantalla completa al empezar">
             <input type="checkbox" id="chk-auto-fs" ${DeviceScreenManager.shouldAutoFullscreen() ? 'checked' : ''} onchange="DeviceScreenManager.setAutoFullscreen(this.checked)">
             <span>Pantalla completa al jugar</span>
@@ -9250,38 +10579,34 @@ function showMenu() {
       </div>
 
       <div class="menu-hero">
-        <div class="expedition-ribbon">🧭 Expedición Doñana • Edición 3D Aventura</div>
+        <div class="expedition-ribbon">${ic('compass', 18)} Expedición Doñana • Aventura Matemática</div>
         <h1 class="game-title">¡Sogatira Matemática de Huelva!</h1>
-        <div class="author-tag">
-          <a class="footer-link" href="https://www.ceipmuelledeltinto.es/" target="_blank" rel="noopener noreferrer">🏫 CEIP Muelle del Tinto</a> •
-          <a class="footer-link" style="color:#f9a8d4;" href="https://www.instagram.com/profeperdia/" target="_blank" rel="noopener noreferrer">👩‍🏫 Cristina Méndez (@profeperdIA)</a>
-        </div>
       </div>
 
       <div class="menu-grid-layout">
-        <!-- LEFT COLUMN: MODE, TEAMS & 3D PREVIEW -->
+        <!-- COLUMNA IZQUIERDA: ESCENARIO, MODALIDAD Y PARTICIPANTES -->
         <div class="menu-panel">
           <div class="menu-preview-canvas-wrap">
             <canvas id="menu-3d-preview" style="width:100%;height:100%;display:block;"></canvas>
-            <div class="menu-preview-badge">🐆 Lince &amp; 🦩 Flamenco 3D  🆚  🐗 Jabalí &amp; 🦎 Camaleón 3D</div>
+            <div class="menu-preview-badge">Lince y Flamenco  •  VS  •  Jabalí y Camaleón</div>
           </div>
 
-          <div class="section-title"><span class="step-pill">1</span> Modo de Juego</div>
+          <div class="section-title"><span class="step-pill">1</span> Modalidad de Juego</div>
           <div class="btn-grid" style="grid-template-columns:repeat(2,1fr);">
-            <button class="choice-btn ${mode==='1p'?'selected':''}" onclick="setOpt('mode','1p')">👤 1 Jugador</button>
-            <button class="choice-btn ${mode==='2p'?'selected':''}" onclick="setOpt('mode','2p')">👥 Duelo PDI (2J)</button>
-            <button class="choice-btn ${mode==='coop'?'selected':''}" onclick="setOpt('mode','coop')">🤝 Aula Cooperativa</button>
-            <button class="choice-btn selected-gold" style="background:linear-gradient(180deg,#06b6d4,#0e7490);border-color:#67e8f9;border-bottom-color:#083344;" onclick="OnlineArena.openLobby()">🌐 Sala Online (Colegio)</button>
+            <button class="choice-btn ${mode==='1p'?'selected':''}" onclick="setOpt('mode','1p')">${ic('solo', 20)} <span>1 Jugador</span></button>
+            <button class="choice-btn ${mode==='2p'?'selected':''}" onclick="setOpt('mode','2p')">${ic('duel', 20)} <span>Duelo PDI (2J)</span></button>
+            <button class="choice-btn ${mode==='coop'?'selected':''}" onclick="setOpt('mode','coop')">${ic('coop', 20)} <span>Aula Cooperativa</span></button>
+            <button class="choice-btn selected-gold" style="background:linear-gradient(180deg,#06b6d4,#0e7490);border-color:#67e8f9;border-bottom-color:#083344;" onclick="OnlineArena.openLobby()">${ic('globe', 20)} <span>Sala Online</span></button>
           </div>
 
           <div class="section-title"><span class="step-pill">2</span> Alumnado (Nombres / Iniciales) o Equipos</div>
           <div class="name-inputs">
             <div class="team-input-wrap">
-              <span class="team-input-label" style="color:#4ade80;">🟢 Alumno / Iniciales / Equipo 1</span>
+              <span class="team-input-label" style="color:#4ade80;">Jugador / Iniciales / Equipo 1</span>
               <input type="text" id="name1" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: A.G., Lucía o Equipo Lince">
             </div>
             <div class="team-input-wrap">
-              <span class="team-input-label" style="color:#fb7185;">🔴 Alumno / Iniciales / Equipo 2</span>
+              <span class="team-input-label" style="color:#fb7185;">Jugador / Iniciales / Equipo 2</span>
               <input type="text" id="name2" class="input-box" value="${escapeHtml(p2Name)}" placeholder="Ej: M.R., Hugo o Equipo 2" ${mode==='1p'?'disabled style="opacity:0.45;"':''}>
             </div>
           </div>
@@ -9292,7 +10617,7 @@ function showMenu() {
             if (merged.length > 0) {
               return `
                 <div class="saved-team-chips">
-                  <span style="font-size:11px;color:#94a3b8;font-weight:800;">👤 Alumnado / Equipos (clic para elegir):</span>
+                  <span style="font-size:11px;color:#94a3b8;font-weight:800;">Alumnado / Equipos (clic para elegir):</span>
                   ${merged.map(nm => `
                     <button class="team-chip" title="Clic: Jugador 1 | Shift+Clic: Jugador 2" onclick="pickSavedTeam(event, '${escapeHtml(nm)}')">
                       ${escapeHtml(nm)}
@@ -9302,34 +10627,34 @@ function showMenu() {
               `;
             }
             return `
-              <div style="font-size:11px;color:#94a3b8;margin-top:2px;">
-                📊 Escribe nombres o <b>iniciales</b> (ej: <i>A.G., M.L.</i>) para evaluar automáticamente cálculo, saberes y criterios LOMLOE en <b>📊 Evaluación</b>.
+              <div style="font-size:11.5px;color:#94a3b8;margin-top:4px;display:flex;align-items:center;gap:6px;">
+                ${ic('chart', 16)} <span>Escribe nombres o <b>iniciales</b> (ej: <i>A.G., M.L.</i>) para evaluar automáticamente en <b>Evaluación</b>.</span>
               </div>
             `;
           })()}
         </div>
 
-        <!-- RIGHT COLUMN: GRADE, DIFFICULTY, TIME & BANK STATUS -->
+        <!-- COLUMNA DERECHA: CURSO, DIFICULTAD, TIEMPO Y BANCO -->
         <div class="menu-panel">
-          <div class="section-title"><span class="step-pill">3</span> Curso / Nivel Educativo</div>
+          <div class="section-title"><span class="step-pill">3</span> Curso Escolar</div>
           <div class="course-rows">
             <div class="course-row">
-              <button class="choice-btn ${grade==='neae'?'selected-gold':''}" onclick="setOpt('grade','neae')">🧩 NEAE</button>
-              <button class="choice-btn ${grade==='inf'?'selected-gold':''}" onclick="setOpt('grade','inf')">🌱 5 Años</button>
-              <button class="choice-btn ${grade==='1prim'?'selected-gold':''}" onclick="setOpt('grade','1prim')">🐣 1º Prim.</button>
-              <button class="choice-btn ${grade==='2prim'?'selected-gold':''}" onclick="setOpt('grade','2prim')">🦊 2º Prim.</button>
+              <button class="choice-btn ${grade==='neae'?'selected-gold':''}" onclick="setOpt('grade','neae')">${ic('neae', 20)} <span>NEAE</span></button>
+              <button class="choice-btn ${grade==='inf'?'selected-gold':''}" onclick="setOpt('grade','inf')">${ic('inf', 20)} <span>5 Años</span></button>
+              <button class="choice-btn ${grade==='1prim'?'selected-gold':''}" onclick="setOpt('grade','1prim')">${ic('p1', 20)} <span>1º Prim.</span></button>
+              <button class="choice-btn ${grade==='2prim'?'selected-gold':''}" onclick="setOpt('grade','2prim')">${ic('p2', 20)} <span>2º Prim.</span></button>
             </div>
             <div class="course-row">
-              <button class="choice-btn ${grade==='3prim'?'selected-gold':''}" onclick="setOpt('grade','3prim')">🐾 3º Prim.</button>
-              <button class="choice-btn ${grade==='4prim'?'selected-gold':''}" onclick="setOpt('grade','4prim')">🦌 4º Prim.</button>
-              <button class="choice-btn ${grade==='5prim'?'selected-gold':''}" onclick="setOpt('grade','5prim')">🦅 5º Prim.</button>
-              <button class="choice-btn ${grade==='6prim'?'selected-gold':''}" onclick="setOpt('grade','6prim')">⚡ 6º Prim.</button>
+              <button class="choice-btn ${grade==='3prim'?'selected-gold':''}" onclick="setOpt('grade','3prim')">${ic('p3', 20)} <span>3º Prim.</span></button>
+              <button class="choice-btn ${grade==='4prim'?'selected-gold':''}" onclick="setOpt('grade','4prim')">${ic('p4', 20)} <span>4º Prim.</span></button>
+              <button class="choice-btn ${grade==='5prim'?'selected-gold':''}" onclick="setOpt('grade','5prim')">${ic('p5', 20)} <span>5º Prim.</span></button>
+              <button class="choice-btn ${grade==='6prim'?'selected-gold':''}" onclick="setOpt('grade','6prim')">${ic('p6', 20)} <span>6º Prim.</span></button>
             </div>
           </div>
 
           ${grade === 'neae' ? `
             <div class="neae-subprofile-box">
-              <div class="neae-subprofile-title">🧩 Elige el Perfil NEAE (Visual, Real y Baja Interferencia)</div>
+              <div class="neae-subprofile-title">${ic('neae', 17)} Elige el Perfil NEAE (Visual, Real y Baja Interferencia)</div>
               <div class="neae-subprofile-grid">
                 ${['tea', 'discap', 'auditiva', 'general'].map(pk => {
                   const pr = NEAE_PROFILES[pk];
@@ -9346,34 +10671,33 @@ function showMenu() {
 
           <div class="section-title"><span class="step-pill">4</span> Dificultad</div>
           <div class="btn-grid">
-            <button class="choice-btn ${diff==='easy'?'selected':''}" onclick="setOpt('diff','easy')">🟢 Fácil</button>
-            <button class="choice-btn ${diff==='inter'?'selected':''}" onclick="setOpt('diff','inter')">🟡 Intermedio</button>
-            <button class="choice-btn ${diff==='adv'?'selected':''}" onclick="setOpt('diff','adv')">🔴 Avanzado</button>
+            <button class="choice-btn ${diff==='easy'?'selected':''}" onclick="setOpt('diff','easy')">${ic('easy', 19)} <span>Fácil</span></button>
+            <button class="choice-btn ${diff==='inter'?'selected':''}" onclick="setOpt('diff','inter')">${ic('inter', 19)} <span>Intermedio</span></button>
+            <button class="choice-btn ${diff==='adv'?'selected':''}" onclick="setOpt('diff','adv')">${ic('adv', 19)} <span>Avanzado</span></button>
           </div>
 
           <div class="section-title"><span class="step-pill">5</span> Tiempo de Ronda</div>
           <div class="btn-grid" style="grid-template-columns:repeat(4,1fr);">
-            <button class="choice-btn ${duration===30?'selected':''}" onclick="setOpt('duration',30)">⏱️ 30s</button>
-            <button class="choice-btn ${duration===60?'selected':''}" onclick="setOpt('duration',60)">⏱️ 1m</button>
-            <button class="choice-btn ${duration===120?'selected':''}" onclick="setOpt('duration',120)">⏱️ 2m</button>
-            <button class="choice-btn ${duration===180?'selected':''}" onclick="setOpt('duration',180)">⏱️ 3m</button>
+            <button class="choice-btn ${duration===30?'selected':''}" onclick="setOpt('duration',30)">${ic('clock', 18)} <span>30s</span></button>
+            <button class="choice-btn ${duration===60?'selected':''}" onclick="setOpt('duration',60)">${ic('clock', 18)} <span>1m</span></button>
+            <button class="choice-btn ${duration===120?'selected':''}" onclick="setOpt('duration',120)">${ic('clock', 18)} <span>2m</span></button>
+            <button class="choice-btn ${duration===180?'selected':''}" onclick="setOpt('duration',180)">${ic('clock', 18)} <span>3m</span></button>
           </div>
 
           <div class="bank-status-pill">
-            <span>📚 Filtro activo: <b style="color:#fcd34d;">${FILTER_LABELS[opFilter] || 'Mixto'}</b> • Retos únicos jugados: <b>${usedCount}</b></span>
-            <button class="team-chip" style="border-color:#38bdf8;color:#bae6fd;background:rgba(56,189,248,0.16);" onclick="openTeacherModal()">⚙️ Cambiar</button>
+            <span style="display:inline-flex;align-items:center;gap:6px;">${ic('book', 18)} Filtro: <b style="color:#fcd34d;">${FILTER_LABELS[opFilter] || 'Mixto'}</b> • Retos únicos: <b>${usedCount}</b></span>
+            <button class="team-chip" style="border-color:#38bdf8;color:#bae6fd;background:rgba(56,189,248,0.16);display:inline-flex;align-items:center;gap:5px;" onclick="openTeacherModal()">${ic('gear', 15)} Cambiar</button>
           </div>
         </div>
       </div>
 
-      <button class="btn-start" onclick="startGame()">🧭 ¡COMENZAR EXPEDICIÓN 3D! 🪢</button>
+      <button class="btn-start" onclick="startGame()">${ic('compass', 26)} <span>¡COMENZAR EXPEDICIÓN!</span> ${ic('spark', 24)}</button>
     </div>
   `;
 
-  // Mount live 3D preview & 3D ProfePerdIA companion!
+  // Mount live 3D animal arena preview
   const prevCanvas = document.getElementById('menu-3d-preview');
   if (prevCanvas) Arena3DEngine.mount(prevCanvas, true);
-  ProfeAgent3D.mount('profe-agent-canvas');
 }
 
 function pickSavedTeam(ev, name) {
@@ -10249,13 +11573,14 @@ function resetQuestionHistoryUI() {
 function closeTeacherModal() {
   document.getElementById('teacher-modal').style.display = 'none';
   const btnT = document.getElementById('btn-teacher');
+  const icG = typeof Icons3D !== 'undefined' ? Icons3D.get('gear', 18) : '';
   if (btnT) {
     if (opFilter !== 'all') {
       btnT.classList.add('btn-docente-active');
-      btnT.textContent = '⚙️ ' + opFilter.toUpperCase();
+      btnT.innerHTML = `${icG} <span>${opFilter.toUpperCase()}</span>`;
     } else {
       btnT.classList.remove('btn-docente-active');
-      btnT.textContent = '⚙️ Docente';
+      btnT.innerHTML = `${icG} <span>Docente</span>`;
     }
   }
   if (document.getElementById('menu-3d-preview')) showMenu();
@@ -10863,6 +12188,7 @@ let booted = false;
 function bootApp() {
   if (booted) return;
   booted = true;
+  if (typeof hydrate3DIcons === 'function') hydrate3DIcons(document);
   DeviceScreenManager.init();
   ProfeNarrator.init();
   const params = new URLSearchParams(window.location.search || '');

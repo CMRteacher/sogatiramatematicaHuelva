@@ -4239,8 +4239,8 @@ const NEAEVisuals = (() => {
   }
 
   // Crisp, clean 10-frame (Caja de 10) on white card — zero sensory noise!
-  function renderTenFrame(total, itemType = 'fresa', removed = 0) {
-    const slots = Math.max(5, total <= 5 ? 5 : 10);
+  function renderTenFrame(total, itemType = 'fresa', removed = 0, forceSlots = 0) {
+    const slots = forceSlots > 0 ? forceSlots : Math.max(5, total <= 5 ? 5 : 10);
     const cols = 5;
     let cells = '';
     for (let i = 0; i < slots; i++) {
@@ -4948,7 +4948,7 @@ const QuestionBank = (() => {
         return {
           key: `tea-amg-${target}-${a}-${it.id}`,
           cat: `🧩 TEA • Completar ${target}`,
-          visual: V.renderTenFrame(a, it.id, 0),
+          visual: V.renderTenFrame(a, it.id, 0, target),
           text: `Hay ${a}. ¿Cuántas casillas vacías faltan para llegar a ${target}?`,
           modelPhrase: `¡Genial! Faltan ${need} para llegar a ${target}.`,
           visualAid: 'minirow',

@@ -1610,6 +1610,308 @@ body[data-device="mobile"] .ans-btn {
   user-select: all;
   -webkit-user-select: all;
 }
+
+/* =========================================================================
+   UNIVERSAL FULLSCREEN AUTO-FIT (PDI, 4K, LAPTOP, TABLET, IPAD, MOBILE)
+   ========================================================================= */
+#fab-fullscreen {
+  position: fixed;
+  bottom: 12px;
+  right: 14px;
+  z-index: 950;
+  background: linear-gradient(180deg, #0d9488 0%, #0f766e 100%);
+  color: #ffffff;
+  border: 2px solid #5eead4;
+  border-bottom: 4px solid #042f2e;
+  padding: 9px 15px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(94, 234, 212, 0.35);
+  transition: transform 0.12s, box-shadow 0.15s;
+  touch-action: manipulation;
+}
+
+#fab-fullscreen:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(13, 148, 136, 0.6);
+}
+
+#fab-fullscreen.is-active {
+  background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+  border-color: #fde68a;
+  border-bottom-color: #451a03;
+}
+
+.fs-checkbox-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 118, 110, 0.25);
+  border: 1.5px solid #5eead4;
+  color: #ccfbf1;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.fs-checkbox-pill input {
+  width: 15px;
+  height: 15px;
+  accent-color: #2dd4bf;
+  cursor: pointer;
+}
+
+/* PERFECT FULL-VIEWPORT AUTO-FIT IN FULLSCREEN ON EVERY SCREEN SIZE */
+body.is-fullscreen-fit #app-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 6px 12px;
+  gap: 6px;
+  overflow-y: auto;
+}
+
+body.is-fullscreen-fit footer,
+body.is-fullscreen-fit #visit-counter {
+  display: none !important;
+}
+
+body.is-fullscreen-fit header {
+  max-width: 100%;
+  padding: 6px 14px;
+  border-radius: 14px;
+}
+
+body.is-fullscreen-fit .game-area {
+  max-width: 100%;
+  flex: 1;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+body.is-fullscreen-fit .arena-container {
+  padding: 6px 12px 8px;
+  margin-bottom: 6px;
+}
+
+body.is-fullscreen-fit .arena-3d-stage {
+  height: clamp(120px, 22vh, 260px);
+}
+
+body.is-fullscreen-fit .profe-perch-bar {
+  max-width: 100%;
+  margin-top: -6px;
+  margin-bottom: -12px;
+}
+
+body.is-fullscreen-fit .profe-character-anchor,
+body.is-fullscreen-fit .profe-character-anchor canvas {
+  width: 116px;
+  height: 76px;
+}
+
+body.is-fullscreen-fit .play-layout {
+  flex: 1;
+  align-content: stretch;
+}
+
+body.is-fullscreen-fit .q-box {
+  min-height: clamp(64px, 11vh, 130px);
+  padding: 8px 14px;
+  margin-bottom: 8px;
+}
+
+body.is-fullscreen-fit .ans-btn {
+  min-height: clamp(54px, 10vh, 110px);
+  font-size: clamp(19px, 2.5vh, 32px);
+}
+
+@media print {
+  #fab-fullscreen {
+    display: none !important;
+  }
+}
+
+/* =========================================================================
+   NEAE SPECIALIZED PROFILES — CLEAN, REALISTIC, LOW-INTERFERENCE DUA STYLES
+   ========================================================================= */
+.neae-subprofile-box {
+  background: rgba(15, 36, 56, 0.85);
+  border: 2px solid #38bdf8;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin: 6px 0 10px;
+}
+
+.neae-subprofile-title {
+  font-size: 12px;
+  font-weight: 900;
+  color: #7dd3fc;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.neae-subprofile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 560px) {
+  .neae-subprofile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.neae-card-btn {
+  background: #0d2234;
+  border: 2px solid #335574;
+  border-radius: 13px;
+  padding: 9px 10px;
+  text-align: left;
+  cursor: pointer;
+  color: #e2e8f0;
+  transition: 0.15s;
+}
+
+.neae-card-btn:hover {
+  border-color: #7dd3fc;
+}
+
+.neae-card-btn.selected {
+  background: linear-gradient(135deg, #0369a1, #075985);
+  border-color: #fde047;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.45);
+}
+
+.neae-card-btn strong {
+  display: block;
+  font-size: 13px;
+  color: #fef08a;
+  margin-bottom: 2px;
+}
+
+.neae-card-btn span {
+  display: block;
+  font-size: 11px;
+  color: #cbd5e1;
+  line-height: 1.25;
+}
+
+/* Crisp white educational flashcard (maximum figure-ground clarity, zero visual clutter) */
+.neae-clean-card {
+  background: #ffffff;
+  border: 3px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 10px 14px;
+  display: inline-block;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  color: #0f172a;
+}
+
+.neae-tray {
+  background: #f8fafc;
+  border: 2.5px solid #64748b;
+  border-radius: 12px;
+  padding: 6px 10px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-width: 210px;
+  justify-content: center;
+  align-items: center;
+}
+
+.neae-step-strip {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.neae-step-chip {
+  background: #ffffff;
+  color: #0f172a;
+  border: 2px solid #38bdf8;
+  border-radius: 999px;
+  padding: 3px 12px;
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.lse-hand-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: #ffffff;
+  border: 2px solid #94a3b8;
+  border-radius: 10px;
+  padding: 2px 5px;
+  margin-top: 3px;
+}
+
+/* CALM LOW-INTERFERENCE THEME FOR TEA & DISCAPACIDAD */
+body[data-neae="tea"],
+body[data-neae="discap"] {
+  background: #102436 !important;
+}
+body[data-neae="tea"]::before,
+body[data-neae="discap"]::before {
+  display: none !important;
+}
+body[data-neae="tea"] *,
+body[data-neae="discap"] * {
+  animation-duration: 0s !important;
+}
+body[data-neae="tea"] .player-card,
+body[data-neae="discap"] .player-card {
+  background: #142c42 !important;
+  border-color: #38bdf8 !important;
+  box-shadow: none !important;
+}
+body[data-neae="tea"] .ans-btn,
+body[data-neae="discap"] .ans-btn {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border: 3px solid #38bdf8 !important;
+  border-bottom: 5px solid #0369a1 !important;
+}
+body[data-neae="tea"] .ans-btn.correct,
+body[data-neae="discap"] .ans-btn.correct {
+  background: #dcfce7 !important;
+  color: #14532d !important;
+  border-color: #16a34a !important;
+}
+body[data-neae="tea"] .ans-btn.wrong,
+body[data-neae="discap"] .ans-btn.wrong {
+  background: #fef3c7 !important;
+  color: #78350f !important;
+  border-color: #f59e0b !important;
+}
+
+/* LUMINOUS VISUAL-ALERT THEME FOR DISCAPACIDAD AUDITIVA (LSE) */
+body[data-neae="auditiva"] .profe-speech-panel {
+  border-width: 3px;
+  border-color: #facc15;
+  background: #0a1f33;
+}
+body[data-neae="auditiva"] .profe-bubble-text {
+  font-size: 16px;
+  font-weight: 900;
+  color: #fef08a;
+}
+body.visual-flash-ok #app-shell {
+  box-shadow: inset 0 0 0 10px #22c55e;
+}
+body.visual-flash-try #app-shell {
+  box-shadow: inset 0 0 0 10px #f59e0b;
+}
   </style>
 </head>
 <body>
@@ -1800,6 +2102,11 @@ body[data-device="mobile"] .ans-btn {
 
   <!-- ISOLATED PRINT STAGE (ONLY VISIBLE IN @media print) -->
   <div id="print-stage"></div>
+
+  <!-- FLOATING UNIVERSAL FULLSCREEN BUTTON (ALWAYS ACCESSIBLE ON PDI, TABLET, PC & MOBILE) -->
+  <button id="fab-fullscreen" onclick="DeviceScreenManager.toggleFullscreen()" title="Abrir o salir de Pantalla Completa en cualquier pantalla (PDI, Tablet, PC, Móvil)">
+    ⛶ Pantalla Completa
+  </button>
 
   <div id="visit-counter">
     🎮 Partidas: <span id="counter-num" style="color:#38bdf8;font-weight:800;">...</span>
@@ -2489,9 +2796,15 @@ const Arena3DEngine = (() => {
   let t = 0;
 
   let shake = 0;
+  let calmMode = false;
   let leftState = { mode: 'idle', timer: 0, bubble: '', bubbleTimer: 0 };
   let rightState = { mode: 'idle', timer: 0, bubble: '', bubbleTimer: 0 };
   let dustParticles = [];
+
+  function setCalmMode(val) {
+    calmMode = !!val;
+    if (calmMode) shake = 0;
+  }
 
   // 3D perspective camera helper (adapts FOV to both width & height so all 4 animals always fit!)
   function project(x, y, z, w, h, camX, camY, camZ) {
@@ -2923,8 +3236,8 @@ const Arena3DEngine = (() => {
       });
     }
 
-    // Dizzy orbiting 3D stars when slipping!
-    if (animState.mode === 'slip' && animState.timer > 0.05) {
+    // Dizzy orbiting 3D stars when slipping (disabled in calm low-interference mode)
+    if (!calmMode && animState.mode === 'slip' && animState.timer > 0.05) {
       for (let i = 0; i < 3; i++) {
         const a = t * 9 + (i * Math.PI * 2) / 3;
         const sx = ox + Math.cos(a) * 0.55;
@@ -3303,10 +3616,10 @@ const Arena3DEngine = (() => {
   }
 
   function triggerPull(isLeftWinner) {
-    const goodWords = ['¡TIRÓN ÉPICO!', '¡FUERZA DOÑANA!', '¡VAMOS LINCE!', '¡OLE!', '¡GENIAL!'];
-    const slipWords = ['¡RESBALÓN!', '¡AY, CUIDADO!', '¡OH NO!', '¡UFF!'];
+    const goodWords = calmMode ? ['¡Muy bien!', '¡Genial!', '¡Sí!'] : ['¡TIRÓN ÉPICO!', '¡FUERZA DOÑANA!', '¡VAMOS LINCE!', '¡OLE!', '¡GENIAL!'];
+    const slipWords = calmMode ? ['Otro intento', '¡Tú puedes!'] : ['¡RESBALÓN!', '¡AY, CUIDADO!', '¡OH NO!', '¡UFF!'];
     const pick = arr => arr[Math.floor(Math.random() * arr.length)];
-    shake = 0.55;
+    shake = calmMode ? 0 : 0.55;
 
     if (isLeftWinner) {
       leftState = { mode: 'pull', timer: 1.0, bubble: pick(goodWords), bubbleTimer: 1.4 };
@@ -3321,7 +3634,7 @@ const Arena3DEngine = (() => {
     }
   }
 
-  return { mount, stop, setRope, triggerPull };
+  return { mount, stop, setRope, triggerPull, setCalmMode };
 })();
 
 /* =========================================================================
@@ -3786,7 +4099,246 @@ const FX3DEngine = (() => {
     }
   }
 
-  return { spawnBomb, spawnSuccess, spawnShield, spawnVictory };
+  // Gentle, calm, low-stimulation visual feedback (for TEA / Discapacidad Intelectual!)
+  function spawnCalmHit(side = 'center', label = '⭐ ¡Muy bien!') {
+    if (!ensureCanvas()) return;
+    const cx = anchorX(side);
+    const cy = window.innerHeight * 0.44;
+    rings.push({ x: cx, y: cy, r: 16, maxR: 150, color: '#34d399', life: 0.9, tilt: 0.55 });
+    for (let i = 0; i < 6; i++) {
+      const ang = (i / 6) * Math.PI * 2;
+      particles.push({
+        kind: 'medal3d',
+        emoji: i % 2 === 0 ? '⭐' : '✅',
+        x: cx, y: cy, z: 0,
+        vx: Math.cos(ang) * 2.4,
+        vy: Math.sin(ang) * 2.4 - 1.5,
+        vz: 0,
+        size: 26,
+        rot: 0, vrot: 0.02,
+        gravity: 0.05, drag: 0.97, life: 1.0, decay: 0.018
+      });
+    }
+    banners.push({
+      x: cx, y: cy - 26,
+      text: label,
+      fill: '#fef9c3',
+      stroke: '#047857',
+      shadow: '#022c22',
+      scale: 0.4,
+      life: 1.0
+    });
+    startLoop();
+  }
+
+  function spawnCalmTryAgain(side = 'center', label = '💡 ¡Vamos a contar!') {
+    if (!ensureCanvas()) return;
+    const cx = anchorX(side);
+    const cy = window.innerHeight * 0.45;
+    rings.push({ x: cx, y: cy, r: 16, maxR: 130, color: '#38bdf8', life: 0.85, tilt: 0.55 });
+    banners.push({
+      x: cx, y: cy - 20,
+      text: label,
+      fill: '#e0f2fe',
+      stroke: '#0369a1',
+      shadow: '#082f49',
+      scale: 0.4,
+      life: 1.0
+    });
+    startLoop();
+  }
+
+  // Luminous visual-only alert for Discapacidad Auditiva (100% visual cues!)
+  function spawnVisualAlert(isSuccess, side = 'center') {
+    if (!ensureCanvas()) return;
+    flashAlpha = isSuccess ? 0.22 : 0.20;
+    flashColor = isSuccess ? '#22c55e' : '#f59e0b';
+    if (isSuccess) spawnCalmHit(side, '👍 ✅ ¡CORRECTO!');
+    else spawnCalmTryAgain(side, '🤟 INTÉNTALO OTRA VEZ');
+  }
+
+  return { spawnBomb, spawnSuccess, spawnShield, spawnVictory, spawnCalmHit, spawnCalmTryAgain, spawnVisualAlert };
+})();
+
+
+/* =========================================================================
+   NEAE VISUAL SVG RESOURCE LIBRARY (REALISTIC, CLEAN, LOW-INTERFERENCE)
+   Designed for TEA / Ecolalia, Discapacidad Intelectual, Discapacidad Auditiva (LSE)
+   ========================================================================= */
+const NEAEVisuals = (() => {
+
+  // Clean, realistic, high figure-ground contrast educational SVG objects
+  function itemSVG(type, size = 38) {
+    const s = `width="${size}" height="${size}" viewBox="0 0 64 64" style="display:inline-block;vertical-align:middle;"`;
+    switch (type) {
+      case 'fresa':
+        return `<svg ${s}><path d="M32 14 C16 14 10 28 16 42 C20 52 27 59 32 60 C37 59 44 52 48 42 C54 28 48 14 32 14 Z" fill="#dc2626" stroke="#7f1d1d" stroke-width="2.5"/><path d="M22 15 Q32 4 42 15 L36 18 L32 12 L28 18 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/><circle cx="24" cy="28" r="2" fill="#fef08a"/><circle cx="32" cy="25" r="2" fill="#fef08a"/><circle cx="40" cy="28" r="2" fill="#fef08a"/><circle cx="27" cy="39" r="2" fill="#fef08a"/><circle cx="37" cy="39" r="2" fill="#fef08a"/><circle cx="32" cy="49" r="2" fill="#fef08a"/></svg>`;
+      case 'naranja':
+        return `<svg ${s}><circle cx="32" cy="35" r="22" fill="#f97316" stroke="#9a3412" stroke-width="2.5"/><ellipse cx="25" cy="27" rx="6" ry="4" fill="#fdba74" opacity="0.65"/><path d="M32 13 C34 7 42 6 46 11 C42 15 36 15 32 13 Z" fill="#16a34a" stroke="#14532d" stroke-width="2"/><line x1="32" y1="13" x2="31" y2="8" stroke="#78350f" stroke-width="3" stroke-linecap="round"/></svg>`;
+      case 'manzana':
+        return `<svg ${s}><path d="M32 18 C22 12 10 20 12 36 C14 50 23 58 32 56 C41 58 50 50 52 36 C54 20 42 12 32 18 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/><ellipse cx="22" cy="30" rx="4" ry="8" fill="#fca5a5" opacity="0.55"/><line x1="32" y1="18" x2="34" y2="8" stroke="#78350f" stroke-width="3.5" stroke-linecap="round"/><path d="M34 11 C40 6 47 8 46 14 C41 16 36 15 34 11 Z" fill="#22c55e" stroke="#14532d" stroke-width="1.8"/></svg>`;
+      case 'euro1':
+        return `<svg ${s}><circle cx="32" cy="32" r="26" fill="#eab308" stroke="#854d0e" stroke-width="3"/><circle cx="32" cy="32" r="18" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#1e293b" font-family="Arial,sans-serif">1€</text></svg>`;
+      case 'euro2':
+        return `<svg ${s}><circle cx="32" cy="32" r="27" fill="#cbd5e1" stroke="#475569" stroke-width="3"/><circle cx="32" cy="32" r="19" fill="#facc15" stroke="#a16207" stroke-width="2"/><text x="32" y="40" text-anchor="middle" font-size="22" font-weight="900" fill="#422006" font-family="Arial,sans-serif">2€</text></svg>`;
+      case 'billete5':
+        return `<svg ${s}><rect x="4" y="14" width="56" height="36" rx="5" fill="#cbd5e1" stroke="#334155" stroke-width="2.5"/><rect x="9" y="19" width="46" height="26" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/><text x="32" y="39" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a" font-family="Arial,sans-serif">5 €</text></svg>`;
+      case 'castana':
+        return `<svg ${s}><path d="M32 10 C18 20 12 32 15 45 C18 54 46 54 49 45 C52 32 46 20 32 10 Z" fill="#7c2d12" stroke="#431407" stroke-width="2.5"/><ellipse cx="32" cy="48" rx="13" ry="6" fill="#d6b47c"/><ellipse cx="25" cy="30" rx="4" ry="8" fill="#c2410c" opacity="0.5"/></svg>`;
+      case 'concha':
+        return `<svg ${s}><path d="M10 42 C10 22 20 12 32 12 C44 12 54 22 54 42 L42 52 L22 52 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/><line x1="32" y1="12" x2="32" y2="52" stroke="#d97706" stroke-width="2"/><line x1="21" y1="17" x2="27" y2="52" stroke="#d97706" stroke-width="2"/><line x1="43" y1="17" x2="37" y2="52" stroke="#d97706" stroke-width="2"/></svg>`;
+      case 'pez':
+        return `<svg ${s}><ellipse cx="35" cy="32" rx="20" ry="13" fill="#0ea5e9" stroke="#0369a1" stroke-width="2.5"/><polygon points="15,32 5,20 5,44" fill="#0284c7" stroke="#0369a1" stroke-width="2"/><circle cx="44" cy="29" r="3.2" fill="#fff"/><circle cx="45" cy="29" r="1.6" fill="#0f172a"/><path d="M29 24 Q33 32 29 40" stroke="#bae6fd" stroke-width="2" fill="none"/></svg>`;
+      default:
+        return `<svg ${s}><circle cx="32" cy="32" r="22" fill="#22c55e" stroke="#14532d" stroke-width="2.5"/><circle cx="25" cy="25" r="5" fill="#bbf7d0" opacity="0.6"/></svg>`;
+    }
+  }
+
+  // Crisp, clean 10-frame (Caja de 10) on white card — zero sensory noise!
+  function renderTenFrame(total, itemType = 'fresa', removed = 0) {
+    const slots = Math.max(5, total <= 5 ? 5 : 10);
+    const cols = 5;
+    let cells = '';
+    for (let i = 0; i < slots; i++) {
+      const hasItem = i < total;
+      const isRemoved = hasItem && i >= (total - removed);
+      cells += `
+        <div style="width:48px;height:48px;border:2px solid #94a3b8;border-radius:8px;background:${isRemoved ? '#fee2e2' : '#ffffff'};display:flex;align-items:center;justify-content:center;position:relative;">
+          ${hasItem ? `<div style="opacity:${isRemoved ? 0.38 : 1};">${itemSVG(itemType, 36)}</div>` : ''}
+          ${isRemoved ? `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:900;color:#dc2626;line-height:1;">✕</div>` : ''}
+        </div>
+      `;
+    }
+    return `
+      <div class="neae-clean-card">
+        <div style="display:grid;grid-template-columns:repeat(${cols}, 48px);gap:5px;justify-content:center;">
+          ${cells}
+        </div>
+      </div>
+    `;
+  }
+
+  // Two clean white counting trays side-by-side (for clear visual addition / comparison)
+  function renderTwoTrays(a, b, itemType = 'fresa', midSymbol = '➕') {
+    const mkTray = (n) => {
+      let items = '';
+      for (let i = 0; i < n; i++) items += itemSVG(itemType, 34);
+      return `<div class="neae-tray">${items}</div>`;
+    };
+    return `
+      <div class="neae-clean-card" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">
+        ${mkTray(a)}
+        <span style="font-size:28px;font-weight:900;color:#0f172a;">${midSymbol}</span>
+        ${mkTray(b)}
+      </div>
+    `;
+  }
+
+  // Single-hand SVG for 0..5 fingers raised (clear LSE / Finger Counting style!)
+  function singleHandSVG(count, size = 54, mirror = false) {
+    // Fingers order (left-to-right on right palm facing viewer):
+    // Thumb (left), Index, Middle, Ring, Pinky
+    const up = {
+      0: [0, 0, 0, 0, 0],
+      1: [0, 1, 0, 0, 0],
+      2: [0, 1, 1, 0, 0],
+      3: [0, 1, 1, 1, 0],
+      4: [0, 1, 1, 1, 1],
+      5: [1, 1, 1, 1, 1]
+    }[Math.max(0, Math.min(5, count))] || [0, 0, 0, 0, 0];
+
+    const skin = '#fed7aa';
+    const stroke = '#7c2d12';
+    const folded = '#fdba74';
+
+    const fingerRect = (x, y, w, h, isUp) => isUp
+      ? `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${w / 2}" fill="${skin}" stroke="${stroke}" stroke-width="2.2"/>`
+      : `<rect x="${x}" y="35" width="${w}" height="12" rx="${w / 2}" fill="${folded}" stroke="${stroke}" stroke-width="2"/>`;
+
+    const thumb = up[0]
+      ? `<path d="M18 44 L7 31 C5 28 8 24 12 26 L22 36 Z" fill="${skin}" stroke="${stroke}" stroke-width="2.2"/>`
+      : `<rect x="14" y="38" width="13" height="9" rx="4" fill="${folded}" stroke="${stroke}" stroke-width="2"/>`;
+
+    return `
+      <svg width="${size}" height="${size}" viewBox="0 0 64 64" style="display:inline-block;vertical-align:middle;${mirror ? 'transform:scaleX(-1);' : ''}">
+        <!-- Palm -->
+        <rect x="17" y="32" width="32" height="26" rx="11" fill="${skin}" stroke="${stroke}" stroke-width="2.4"/>
+        <!-- 4 Vertical Fingers (Index, Middle, Ring, Pinky) -->
+        ${fingerRect(18, 9, 7.5, 27, up[1])}
+        ${fingerRect(26.5, 6, 7.5, 30, up[2])}
+        ${fingerRect(35, 9, 7.5, 27, up[3])}
+        ${fingerRect(43, 15, 6.5, 21, up[4])}
+        <!-- Thumb -->
+        ${thumb}
+      </svg>
+    `;
+  }
+
+  // Clear LSE / Finger-Counting Hand Illustration for 0..10
+  function renderHandSign(num, size = 46) {
+    const n = Math.max(0, Math.min(10, Number(num) || 0));
+    if (n <= 5) {
+      return `<span class="lse-hand-wrap" title="Signo numérico ${n}">${singleHandSVG(n, size, false)}</span>`;
+    }
+    return `<span class="lse-hand-wrap" title="Signo numérico ${n}">${singleHandSVG(5, size - 4, false)}${singleHandSVG(n - 5, size - 4, true)}</span>`;
+  }
+
+  // Clean Real Analog Clock SVG (o'clock or half past)
+  function renderClockSVG(hour, isHalf = false) {
+    const hAngle = ((hour % 12) * 30 + (isHalf ? 15 : 0) - 90) * Math.PI / 180;
+    const mAngle = ((isHalf ? 180 : 0) - 90) * Math.PI / 180;
+    const hx = 45 + Math.cos(hAngle) * 18;
+    const hy = 45 + Math.sin(hAngle) * 18;
+    const mx = 45 + Math.cos(mAngle) * 28;
+    const my = 45 + Math.sin(mAngle) * 28;
+    return `
+      <div class="neae-clean-card" style="display:inline-flex;align-items:center;justify-content:center;padding:8px 18px;">
+        <svg width="90" height="90" viewBox="0 0 90 90">
+          <circle cx="45" cy="45" r="40" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+          <text x="45" y="18" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">12</text>
+          <text x="74" y="49" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">3</text>
+          <text x="45" y="80" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">6</text>
+          <text x="16" y="49" text-anchor="middle" font-size="11" font-weight="900" fill="#0f172a">9</text>
+          <line x1="45" y1="45" x2="${mx}" y2="${my}" stroke="#0284c7" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="45" y1="45" x2="${hx}" y2="${hy}" stroke="#dc2626" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="45" cy="45" r="4" fill="#0f172a"/>
+        </svg>
+      </div>
+    `;
+  }
+
+  // Clean Geometric Shape Flashcard
+  function renderShapeCard(shape) {
+    let body = '';
+    if (shape === 'triangulo') body = `<polygon points="45,10 80,75 10,75" fill="#f59e0b" stroke="#92400e" stroke-width="4"/>`;
+    else if (shape === 'cuadrado') body = `<rect x="15" y="15" width="60" height="60" fill="#0ea5e9" stroke="#075985" stroke-width="4"/>`;
+    else if (shape === 'circulo') body = `<circle cx="45" cy="45" r="32" fill="#22c55e" stroke="#14532d" stroke-width="4"/>`;
+    else body = `<rect x="8" y="22" width="74" height="46" fill="#a855f7" stroke="#581c87" stroke-width="4"/>`;
+    return `
+      <div class="neae-clean-card" style="display:inline-flex;padding:8px 20px;">
+        <svg width="90" height="86" viewBox="0 0 90 86">${body}</svg>
+      </div>
+    `;
+  }
+
+  // Render exact visual quantity row for answer buttons (so kids can match 1-to-1!)
+  function renderMiniRow(n, itemType = 'fresa') {
+    const count = Math.max(0, Math.min(10, Number(n) || 0));
+    if (count === 0) return `<span style="font-size:12px;color:#64748b;font-weight:800;">(ninguno)</span>`;
+    let out = '';
+    for (let i = 0; i < count; i++) out += itemSVG(itemType, count > 5 ? 20 : 24);
+    return `<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin-top:3px;">${out}</div>`;
+  }
+
+  return {
+    itemSVG,
+    renderTenFrame,
+    renderTwoTrays,
+    renderHandSign,
+    renderClockSVG,
+    renderShapeCard,
+    renderMiniRow
+  };
 })();
 
 
@@ -4296,8 +4848,290 @@ const QuestionBank = (() => {
     };
   }
 
+  // ---- SPECIALIZED NEAE DUA VISUAL GENERATORS (TEA, DISCAPACIDAD, AUDITIVA) ----
+  const REAL_ITEMS = [
+    { id: 'fresa', singular: 'fresa', plural: 'fresas' },
+    { id: 'naranja', singular: 'naranja', plural: 'naranjas' },
+    { id: 'manzana', singular: 'manzana', plural: 'manzanas' },
+    { id: 'castana', singular: 'castaña', plural: 'castañas' },
+    { id: 'concha', singular: 'concha', plural: 'conchas' },
+    { id: 'pez', singular: 'pez', plural: 'peces' }
+  ];
+
+  function buildNEAESpecialized(neaeProfile, diff, opFilter) {
+    const V = typeof NEAEVisuals !== 'undefined' ? NEAEVisuals : null;
+    if (!V) return null;
+
+    // 1) 🧩 TEA / ECOLALIA — Literal, concreto, caja de 10 limpia, sin ruido visual, frases modelo funcionales
+    if (neaeProfile === 'tea') {
+      const it = pick(REAL_ITEMS);
+      const kind = opFilter === 'sub' ? 'sub' : (opFilter === 'sum' ? 'sum' : (opFilter === 'ser' ? 'amigos' : pick(['count', 'sum', 'sub', 'amigos'])));
+
+      if (kind === 'count') {
+        const n = diff === 'easy' ? randInt(1, 5) : (diff === 'inter' ? randInt(3, 8) : randInt(5, 10));
+        return {
+          key: `tea-cnt-${it.id}-${n}`,
+          cat: '🧩 TEA • Conteo Claro',
+          visual: V.renderTenFrame(n, it.id, 0),
+          text: `Mira y cuenta. ¿Cuántas ${it.plural} hay?`,
+          modelPhrase: `¡Muy bien! Hay ${n} ${n === 1 ? it.singular : it.plural}.`,
+          visualAid: 'minirow',
+          itemType: it.id,
+          correct: n,
+          opts: makeNumOpts(n, [n + 1, n - 1, n + 2], 1)
+        };
+      }
+      if (kind === 'sub') {
+        const tot = diff === 'easy' ? randInt(3, 5) : (diff === 'inter' ? randInt(5, 8) : randInt(6, 10));
+        const rem = randInt(1, Math.min(4, tot - 1));
+        const left = tot - rem;
+        return {
+          key: `tea-sub-${it.id}-${tot}-${rem}`,
+          cat: '🧩 TEA • Quitar',
+          visual: V.renderTenFrame(tot, it.id, rem),
+          text: `Hay ${tot} ${it.plural}. Tachamos ${rem}. ¿Cuántas quedan sin tachar?`,
+          modelPhrase: `¡Exacto! Quedan ${left} ${left === 1 ? it.singular : it.plural}.`,
+          visualAid: 'minirow',
+          itemType: it.id,
+          correct: left,
+          opts: makeNumOpts(left, [left + 1, left - 1, left + 2], 0)
+        };
+      }
+      if (kind === 'amigos') {
+        const a = diff === 'easy' ? randInt(1, 4) : randInt(2, 8);
+        const target = diff === 'easy' ? 5 : 10;
+        const need = target - a;
+        return {
+          key: `tea-amg-${target}-${a}-${it.id}`,
+          cat: `🧩 TEA • Completar ${target}`,
+          visual: V.renderTenFrame(a, it.id, 0),
+          text: `Hay ${a}. ¿Cuántas casillas vacías faltan para llegar a ${target}?`,
+          modelPhrase: `¡Genial! Faltan ${need} para llegar a ${target}.`,
+          visualAid: 'minirow',
+          itemType: it.id,
+          correct: need,
+          opts: makeNumOpts(need, [need + 1, need - 1, need + 2], 1)
+        };
+      }
+      // Sum with 2 clean white trays
+      const a = diff === 'easy' ? randInt(1, 3) : randInt(2, 5);
+      const b = diff === 'easy' ? randInt(1, 2) : randInt(1, 4);
+      const tot = a + b;
+      return {
+        key: `tea-sum-${it.id}-${a}+${b}`,
+        cat: '🧩 TEA • Juntar',
+        visual: V.renderTwoTrays(a, b, it.id, '➕'),
+        text: `Juntamos ${a} y ${b}. ¿Cuántas ${it.plural} hay en total?`,
+        modelPhrase: `¡Muy bien! En total hay ${tot} ${it.plural}.`,
+        visualAid: 'minirow',
+        itemType: it.id,
+        correct: tot,
+        opts: makeNumOpts(tot, [tot + 1, tot - 1, tot + 2], 1)
+      };
+    }
+
+    // 2) 💛 DISCAPACIDAD INTELECTUAL / APOYO EXTENSO — Vida diaria real (euros, relojes, formas, conteo 1-a-1)
+    if (neaeProfile === 'discap') {
+      const it = pick(REAL_ITEMS);
+      const kind = opFilter === 'med' ? pick(['euro', 'clock', 'shape']) : (opFilter === 'sub' ? 'sub' : (opFilter === 'sum' ? 'sum' : pick(['count', 'euro', 'sum', 'sub', 'clock', 'shape', 'hands'])));
+
+      if (kind === 'euro') {
+        if (diff === 'easy' || Math.random() < 0.55) {
+          const coins = diff === 'easy' ? randInt(1, 4) : randInt(2, 7);
+          return {
+            key: `disc-e1-${coins}`,
+            cat: '💛 Vida Diaria • Euros',
+            visual: V.renderTenFrame(coins, 'euro1', 0),
+            text: 'Cuenta las monedas de 1 euro. ¿Cuántos euros hay?',
+            modelPhrase: `¡Muy bien! Tienes ${coins} ${coins === 1 ? 'euro' : 'euros'}.`,
+            visualAid: 'minirow',
+            itemType: 'euro1',
+            correct: coins,
+            opts: makeNumOpts(coins, [coins + 1, coins - 1, coins + 2], 1)
+          };
+        }
+        const n2 = randInt(1, 4);
+        const tot = n2 * 2;
+        return {
+          key: `disc-e2-${n2}`,
+          cat: '💛 Vida Diaria • Monedas 2€',
+          visual: V.renderTenFrame(n2, 'euro2', 0),
+          text: `Cada moneda vale 2 euros. ¿Cuántos euros hay en total?`,
+          modelPhrase: `¡Genial! Son ${tot} euros.`,
+          visualAid: 'hand',
+          correct: tot,
+          opts: makeNumOpts(tot, [tot + 2, tot - 2, tot + 1], 2)
+        };
+      }
+      if (kind === 'clock') {
+        const hr = pick([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]);
+        return {
+          key: `disc-clk-${hr}`,
+          cat: '💛 Vida Diaria • El Reloj',
+          visual: V.renderClockSVG(hr, false),
+          text: 'Mira la aguja roja corta. ¿Qué hora en punto marca el reloj?',
+          modelPhrase: `¡Muy bien! Son las ${hr} en punto.`,
+          correct: `${hr}:00`,
+          opts: makeStrOpts(`${hr}:00`, ['1:00', '2:00', '3:00', '4:00', '5:00', '6:00', '7:00', '8:00', '9:00', '10:00', '11:00', '12:00'])
+        };
+      }
+      if (kind === 'shape') {
+        const shapes = [
+          { s: 'triangulo', label: 'Triángulo', sides: 3 },
+          { s: 'cuadrado', label: 'Cuadrado', sides: 4 },
+          { s: 'circulo', label: 'Círculo', sides: 0 },
+          { s: 'rectangulo', label: 'Rectángulo', sides: 4 }
+        ];
+        const sh = pick(shapes);
+        return {
+          key: `disc-sh-${sh.s}`,
+          cat: '💛 Formas Reales',
+          visual: V.renderShapeCard(sh.s),
+          text: '¿Cómo se llama esta figura?',
+          modelPhrase: `¡Genial! Es un ${sh.label}.`,
+          correct: sh.label,
+          opts: shuffleArray(['Triángulo', 'Cuadrado', 'Círculo', 'Rectángulo'])
+        };
+      }
+      if (kind === 'hands') {
+        const n = diff === 'easy' ? randInt(1, 5) : randInt(2, 9);
+        return {
+          key: `disc-hnd-${n}`,
+          cat: '💛 Contamos Dedos',
+          visual: `<div class="neae-clean-card">${V.renderHandSign(n, 74)}</div>`,
+          text: 'Cuenta los dedos levantados. ¿Qué número es?',
+          modelPhrase: `¡Exacto! Hay ${n} dedos levantados.`,
+          visualAid: 'minirow',
+          itemType: it.id,
+          correct: n,
+          opts: makeNumOpts(n, [n + 1, n - 1, n + 2], 1)
+        };
+      }
+      if (kind === 'sub') {
+        const tot = diff === 'easy' ? randInt(3, 5) : randInt(4, 8);
+        const rem = randInt(1, tot - 1);
+        const left = tot - rem;
+        return {
+          key: `disc-sub-${it.id}-${tot}-${rem}`,
+          cat: '💛 Quitar Objetos',
+          visual: V.renderTenFrame(tot, it.id, rem),
+          text: `Había ${tot} y quitamos ${rem}. ¿Cuántas quedan?`,
+          modelPhrase: `¡Muy bien! Quedan ${left}.`,
+          visualAid: 'minirow',
+          itemType: it.id,
+          correct: left,
+          opts: makeNumOpts(left, [left + 1, left - 1, left + 2], 0)
+        };
+      }
+      if (kind === 'sum') {
+        const a = diff === 'easy' ? randInt(1, 3) : randInt(2, 5);
+        const b = diff === 'easy' ? randInt(1, 2) : randInt(1, 4);
+        const tot = a + b;
+        return {
+          key: `disc-sum-${it.id}-${a}+${b}`,
+          cat: '💛 Juntar Objetos',
+          visual: V.renderTwoTrays(a, b, it.id, '➕'),
+          text: `Cuenta todas las ${it.plural}. ¿Cuántas hay?`,
+          modelPhrase: `¡Genial! Hay ${tot} en total.`,
+          visualAid: 'minirow',
+          itemType: it.id,
+          correct: tot,
+          opts: makeNumOpts(tot, [tot + 1, tot - 1, tot + 2], 1)
+        };
+      }
+      const n = diff === 'easy' ? randInt(1, 5) : randInt(3, 9);
+      return {
+        key: `disc-cnt-${it.id}-${n}`,
+        cat: '💛 Conteo 1 a 1',
+        visual: V.renderTenFrame(n, it.id, 0),
+        text: `Señala cada una y cuenta: ¿cuántas ${it.plural} hay?`,
+        modelPhrase: `¡Muy bien! Son ${n}.`,
+        visualAid: 'minirow',
+        itemType: it.id,
+        correct: n,
+        opts: makeNumOpts(n, [n + 1, n - 1, n + 2], 1)
+      };
+    }
+
+    // 3) 🤟 DISCAPACIDAD AUDITIVA — 100% Visual, Signos Numéricos LSE (Manos 0–10), Subtítulos claros
+    if (neaeProfile === 'auditiva') {
+      const it = pick(REAL_ITEMS);
+      const kind = opFilter === 'sub' ? 'sub' : (opFilter === 'sum' ? 'sum' : pick(['signMatch', 'sumLSE', 'sub', 'countLSE', 'euroLSE']));
+
+      if (kind === 'signMatch') {
+        const n = diff === 'easy' ? randInt(1, 5) : randInt(2, 10);
+        return {
+          key: `aud-sgn-${n}`,
+          cat: '🤟 LSE • Signo y Número',
+          visual: `<div class="neae-clean-card">${V.renderHandSign(n, 78)}</div>`,
+          text: '👀 Mira el signo de las manos. ¿Qué número es?',
+          visualAid: 'minirow',
+          itemType: it.id,
+          correct: n,
+          opts: makeNumOpts(n, [n + 1, n - 1, n + 2], 1)
+        };
+      }
+      if (kind === 'sumLSE') {
+        const a = diff === 'easy' ? randInt(1, 4) : randInt(2, 5);
+        const b = diff === 'easy' ? randInt(1, 3) : randInt(1, 5);
+        const tot = a + b;
+        return {
+          key: `aud-sum-${a}+${b}`,
+          cat: '🤟 LSE • Suma Visual',
+          visual: `<div class="neae-clean-card" style="display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;">${V.renderHandSign(a, 62)} <span style="font-size:30px;font-weight:900;color:#0f172a;">➕</span> ${V.renderHandSign(b, 62)}</div>`,
+          text: `👀 Suma visual: ${a} + ${b}. Elige el número y su signo:`,
+          visualAid: 'lse',
+          correct: tot,
+          opts: makeNumOpts(tot, [tot + 1, tot - 1, tot + 2], 1)
+        };
+      }
+      if (kind === 'sub') {
+        const tot = diff === 'easy' ? randInt(3, 6) : randInt(5, 10);
+        const rem = randInt(1, tot - 1);
+        const left = tot - rem;
+        return {
+          key: `aud-sub-${it.id}-${tot}-${rem}`,
+          cat: '🤟 LSE • Resta Visual',
+          visual: V.renderTenFrame(tot, it.id, rem),
+          text: `👀 Había ${tot} y tachamos ${rem}. ¿Cuántas quedan?`,
+          visualAid: 'lse',
+          correct: left,
+          opts: makeNumOpts(left, [left + 1, left - 1, left + 2], 0)
+        };
+      }
+      if (kind === 'euroLSE') {
+        const coins = diff === 'easy' ? randInt(1, 5) : randInt(3, 9);
+        return {
+          key: `aud-eur-${coins}`,
+          cat: '🤟 LSE • Euros Reales',
+          visual: V.renderTenFrame(coins, 'euro1', 0),
+          text: '👀 Cuenta las monedas de 1 euro y elige el signo correcto:',
+          visualAid: 'lse',
+          correct: coins,
+          opts: makeNumOpts(coins, [coins + 1, coins - 1, coins + 2], 1)
+        };
+      }
+      const n = diff === 'easy' ? randInt(1, 5) : randInt(4, 10);
+      return {
+        key: `aud-cnt-${it.id}-${n}`,
+        cat: '🤟 LSE • Conteo Visual',
+        visual: V.renderTenFrame(n, it.id, 0),
+        text: `👀 Cuenta las ${it.plural} y elige el número con su signo:`,
+        visualAid: 'lse',
+        correct: n,
+        opts: makeNumOpts(n, [n + 1, n - 1, n + 2], 1)
+      };
+    }
+
+    return null;
+  }
+
   // ---- CORE ARITHMETIC BUILDER FOR EVERY GRADE, DIFFICULTY & FILTER ----
-  function buildCoreQuestion(grade, diff, opFilter) {
+  function buildCoreQuestion(grade, diff, opFilter, neaeProfile = 'general') {
+    if (grade === 'neae' && neaeProfile && neaeProfile !== 'general') {
+      const sp = buildNEAESpecialized(neaeProfile, diff, opFilter);
+      if (sp) return sp;
+    }
     // Decide category if filter === 'all'
     if (opFilter === 'prob') return buildProblem(grade);
     if (opFilter === 'ser') return buildSeries(grade, diff);
@@ -4875,9 +5709,9 @@ const QuestionBank = (() => {
     };
   }
 
-  function generateUnique(grade, diff, opFilter) {
+  function generateUnique(grade, diff, opFilter, neaeProfile = 'general') {
     for (let attempt = 0; attempt < 90; attempt++) {
-      const q = buildCoreQuestion(grade, diff, opFilter);
+      const q = buildCoreQuestion(grade, diff, opFilter, neaeProfile);
       if (q && q.key && !usedKeys.has(q.key) && Array.isArray(q.opts) && q.opts.length === 4) {
         usedKeys.add(q.key);
         saveSession();
@@ -4886,7 +5720,7 @@ const QuestionBank = (() => {
     }
     // If the teacher exhausted literally EVERY question in a tiny narrow filter,
     // clear ONLY that filter's stale keys rather than repeating inside a single round!
-    const q = buildCoreQuestion(grade, diff, opFilter);
+    const q = buildCoreQuestion(grade, diff, opFilter, neaeProfile);
     if (q && Array.isArray(q.opts) && q.opts.length >= 2) {
       return q;
     }
@@ -4902,11 +5736,11 @@ const QuestionBank = (() => {
   }
 
   // Generate a fresh batch of unique questions for printable Teacher Classroom Challenge Cards!
-  function generateBatchForCards(grade, diff, opFilter, count = 8) {
+  function generateBatchForCards(grade, diff, opFilter, count = 8, neaeProfile = 'general') {
     const batch = [];
     const localKeys = new Set();
     for (let i = 0; i < count * 12 && batch.length < count; i++) {
-      const q = buildCoreQuestion(grade, diff, opFilter);
+      const q = buildCoreQuestion(grade, diff, opFilter, neaeProfile);
       if (q && !localKeys.has(q.key)) {
         localKeys.add(q.key);
         batch.push(q);
@@ -5535,6 +6369,8 @@ const DeviceScreenManager = (() => {
   let detected = 'pc';
   let current = 'pc';
   let userLocked = false;
+  let pseudoFs = false;
+  let autoFullscreen = false;
 
   const META = {
     pdi:    { icon: '🖥️', label: 'PDI', full: 'Pizarra Digital (PDI)' },
@@ -5579,37 +6415,77 @@ const DeviceScreenManager = (() => {
       if (!userLocked) apply(detected, false);
       else updateUI();
     });
-    document.addEventListener('fullscreenchange', updateFullscreenBtn);
-    document.addEventListener('webkitfullscreenchange', updateFullscreenBtn);
+    document.addEventListener('fullscreenchange', () => {
+      if (!isNativeFullscreen()) pseudoFs = false;
+      updateFullscreenBtn();
+    });
+    document.addEventListener('webkitfullscreenchange', () => {
+      if (!isNativeFullscreen()) pseudoFs = false;
+      updateFullscreenBtn();
+    });
+  }
+
+  function isNativeFullscreen() {
+    return !!(document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement);
   }
 
   function isFullscreen() {
-    return !!(document.fullscreenElement || document.webkitFullscreenElement);
+    return isNativeFullscreen() || pseudoFs;
+  }
+
+  function enterFullscreen() {
+    const el = document.documentElement;
+    pseudoFs = true;
+    document.body.classList.add('is-fullscreen-fit');
+    const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
+    if (fn && !isNativeFullscreen()) {
+      try {
+        const res = fn.call(el);
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+      } catch (e) {}
+    }
+    updateFullscreenBtn();
+  }
+
+  function exitFullscreen() {
+    pseudoFs = false;
+    document.body.classList.remove('is-fullscreen-fit');
+    const fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
+    if (fn && isNativeFullscreen()) {
+      try {
+        const res = fn.call(document);
+        if (res && typeof res.catch === 'function') res.catch(() => {});
+      } catch (e) {}
+    }
+    updateFullscreenBtn();
   }
 
   function toggleFullscreen() {
-    const el = document.documentElement;
-    if (!isFullscreen()) {
-      const fn = el.requestFullscreen || el.webkitRequestFullscreen || el.msRequestFullscreen;
-      if (fn) {
-        try { fn.call(el); } catch (e) {}
-      }
-    } else {
-      const fn = document.exitFullscreen || document.webkitExitFullscreen || document.msExitFullscreen;
-      if (fn) {
-        try { fn.call(document); } catch (e) {}
-      }
-    }
-    setTimeout(updateFullscreenBtn, 120);
+    if (!isFullscreen()) enterFullscreen();
+    else exitFullscreen();
+    setTimeout(updateFullscreenBtn, 150);
+  }
+
+  function setAutoFullscreen(val) {
+    autoFullscreen = !!val;
+    if (autoFullscreen && !isFullscreen()) enterFullscreen();
   }
 
   function updateFullscreenBtn() {
     const fs = isFullscreen();
+    document.body.classList.toggle('is-fullscreen-fit', fs);
     document.querySelectorAll('.btn-fullscreen-sync').forEach(btn => {
-      btn.textContent = fs ? '🗗 Salir Pantalla' : '⛶ Pantalla Completa';
+      btn.textContent = fs ? '🗗 Salir Pantalla Completa' : '⛶ Abrir Pantalla Completa';
     });
     const topFs = document.getElementById('btn-fs-top');
-    if (topFs) topFs.textContent = fs ? '🗗 Salir' : '⛶ Pantalla';
+    if (topFs) topFs.textContent = fs ? '🗗 Salir' : '⛶ Pantalla Completa';
+    const fab = document.getElementById('fab-fullscreen');
+    if (fab) {
+      fab.textContent = fs ? '🗗 Salir Pantalla' : '⛶ Pantalla Completa';
+      fab.classList.toggle('is-active', fs);
+    }
+    const cb = document.getElementById('chk-auto-fs');
+    if (cb) cb.checked = autoFullscreen;
   }
 
   function cycleMode() {
@@ -5653,6 +6529,11 @@ const DeviceScreenManager = (() => {
     selectMode,
     cycleMode,
     toggleFullscreen,
+    enterFullscreen,
+    exitFullscreen,
+    setAutoFullscreen,
+    shouldAutoFullscreen: () => autoFullscreen,
+    isFullscreen,
     getCurrent: () => current,
     getDetected: () => detected,
     getMeta: () => META
@@ -7281,8 +8162,75 @@ const OnlineArena = (() => {
    ========================================================================= */
 let mode = '1p';
 let grade = 'neae';
+let neaeProfile = 'general'; // 'general' | 'tea' | 'discap' | 'auditiva'
 let diff = 'inter';
 let duration = 60;
+
+const NEAE_PROFILES = {
+  tea: {
+    title: '🧩 TEA / Ecolalia',
+    short: 'TEA / Ecolalia',
+    desc: 'Baja estimulación, caja de 10, objetos reales, frases cortas y sin bombas fuertes'
+  },
+  discap: {
+    title: '💛 Discapacidad',
+    short: 'Discapacidad',
+    desc: 'Euros reales, relojes, formas, conteo 1 a 1 paso a paso y modo sin prisa'
+  },
+  auditiva: {
+    title: '🤟 Discapacidad Auditiva',
+    short: 'Auditiva (LSE)',
+    desc: '100% visual, signos de números con manos (LSE), alertas luminosas y subtítulos'
+  },
+  general: {
+    title: '🌱 NEAE General (ABN)',
+    short: 'NEAE General',
+    desc: 'Apoyo visual ABN, amigos del 10 y problemas visuales de Huelva'
+  }
+};
+
+function isSpecializedCalmNEAE() {
+  return grade === 'neae' && (neaeProfile === 'tea' || neaeProfile === 'discap');
+}
+
+function isAuditivaNEAE() {
+  return grade === 'neae' && neaeProfile === 'auditiva';
+}
+
+function setNeaeProfile(prof) {
+  AdventureAudio.init();
+  AdventureAudio.playTone(520, 0.06, 'triangle');
+  neaeProfile = prof;
+  document.body.setAttribute('data-neae', grade === 'neae' ? neaeProfile : 'none');
+  showMenu();
+}
+
+function triggerVisualEdgeFlash(isOk) {
+  const cls = isOk ? 'visual-flash-ok' : 'visual-flash-try';
+  document.body.classList.remove('visual-flash-ok', 'visual-flash-try');
+  void document.body.offsetWidth;
+  document.body.classList.add(cls);
+  setTimeout(() => document.body.classList.remove(cls), 750);
+}
+
+function renderAnswerVisualAid(q, opt) {
+  if (!q) return '';
+  if (typeof NEAEVisuals !== 'undefined') {
+    if (q.visualAid === 'lse' && typeof opt === 'number' && opt >= 0 && opt <= 10) {
+      return NEAEVisuals.renderHandSign(opt, 42);
+    }
+    if (q.visualAid === 'hand' && typeof opt === 'number' && opt >= 0 && opt <= 10) {
+      return NEAEVisuals.renderHandSign(opt, 38);
+    }
+    if (q.visualAid === 'minirow' && typeof opt === 'number' && opt >= 0 && opt <= 10) {
+      return NEAEVisuals.renderMiniRow(opt, q.itemType || 'fresa');
+    }
+  }
+  if (q.sub && typeof opt === 'number' && opt > 0) {
+    return `<span class="ans-sub">${q.sub.repeat(Math.min(opt, 5))}</span>`;
+  }
+  return '';
+}
 let opFilter = 'all';
 let p1Name = 'Equipo Lince';
 let p2Name = 'Equipo Flamenco';
@@ -7374,7 +8322,9 @@ function showMenu() {
   clearInterval(timer);
   isTimerPaused = false;
   Arena3DEngine.stop();
+  Arena3DEngine.setCalmMode(false);
   ProfeNarrator.stop();
+  document.body.setAttribute('data-neae', grade === 'neae' ? neaeProfile : 'none');
 
   const c = document.getElementById('game-container');
   if (!c) return;
@@ -7399,7 +8349,11 @@ function showMenu() {
           <button class="device-pill-btn ${curDev==='tablet'?'active':''}" data-dev="tablet" onclick="DeviceScreenManager.selectMode('tablet', false)">📱 Tablet</button>
           <button class="device-pill-btn ${curDev==='pc'?'active':''}" data-dev="pc" onclick="DeviceScreenManager.selectMode('pc', false)">💻 Ordenador</button>
           <button class="device-pill-btn ${curDev==='mobile'?'active':''}" data-dev="mobile" onclick="DeviceScreenManager.selectMode('mobile', false)">📲 Móvil</button>
-          <button class="device-pill-btn btn-fullscreen-sync" style="background:linear-gradient(180deg,#0f766e,#115e59);color:#fff;border-color:#5eead4;" onclick="DeviceScreenManager.toggleFullscreen()">⛶ Pantalla Completa</button>
+          <button class="device-pill-btn btn-fullscreen-sync" style="background:linear-gradient(180deg,#0f766e,#115e59);color:#fff;border-color:#5eead4;" onclick="DeviceScreenManager.toggleFullscreen()">${DeviceScreenManager.isFullscreen() ? '🗗 Salir Pantalla Completa' : '⛶ Abrir Pantalla Completa'}</button>
+          <label class="fs-checkbox-pill" title="Marca esta casilla para abrir automáticamente a pantalla completa al empezar">
+            <input type="checkbox" id="chk-auto-fs" ${DeviceScreenManager.shouldAutoFullscreen() ? 'checked' : ''} onchange="DeviceScreenManager.setAutoFullscreen(this.checked)">
+            <span>Pantalla completa al jugar</span>
+          </label>
         </div>
       </div>
 
@@ -7473,6 +8427,23 @@ function showMenu() {
               <button class="choice-btn ${grade==='6prim'?'selected-gold':''}" onclick="setOpt('grade','6prim')">⚡ 6º Prim.</button>
             </div>
           </div>
+
+          ${grade === 'neae' ? `
+            <div class="neae-subprofile-box">
+              <div class="neae-subprofile-title">🧩 Elige el Perfil NEAE (Visual, Real y Baja Interferencia)</div>
+              <div class="neae-subprofile-grid">
+                ${['tea', 'discap', 'auditiva', 'general'].map(pk => {
+                  const pr = NEAE_PROFILES[pk];
+                  return `
+                    <button class="neae-card-btn ${neaeProfile === pk ? 'selected' : ''}" onclick="setNeaeProfile('${pk}')">
+                      <strong>${pr.title}</strong>
+                      <span>${pr.desc}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          ` : ''}
 
           <div class="section-title"><span class="step-pill">4</span> Dificultad</div>
           <div class="btn-grid">
@@ -7550,9 +8521,26 @@ function returnToMenu() {
    ========================================================================= */
 function startGame() {
   AdventureAudio.init();
-  if (!userDisabledMusic && !AdventureAudio.isMusicOn()) {
+  document.body.setAttribute('data-neae', grade === 'neae' ? neaeProfile : 'none');
+
+  if (DeviceScreenManager.shouldAutoFullscreen() && !DeviceScreenManager.isFullscreen()) {
+    DeviceScreenManager.enterFullscreen();
+  }
+
+  // Sensory adaptation for specialized NEAE modes:
+  const calm = isSpecializedCalmNEAE() || isAuditivaNEAE();
+  Arena3DEngine.setCalmMode(calm);
+  if (calm) {
+    // Low-interference: keep music off automatically in TEA / Discapacidad / Auditiva
+    AdventureAudio.stopMusic();
+  } else if (!userDisabledMusic && !AdventureAudio.isMusicOn()) {
     AdventureAudio.startMusic();
   }
+  if (isAuditivaNEAE()) {
+    // 100% visual mode for hearing impairment: silence spoken TTS automatically
+    ProfeNarrator.stop();
+  }
+
   p1Name = document.getElementById('name1')?.value.trim() || (mode === 'coop' ? 'Toda la Clase' : 'Equipo Lince');
   p2Name = document.getElementById('name2')?.value.trim() || (mode === '1p' ? 'Fauna Rival' : 'Equipo Flamenco');
   document.getElementById('btn-menu').style.display = 'inline-flex';
@@ -7561,7 +8549,8 @@ function startGame() {
   ropePosition = 0;
   resetPowerups();
   timeLeft = duration;
-  isTimerPaused = false;
+  // Unhurried mode (timer paused by default) for TEA & Discapacidad so zero clock anxiety!
+  isTimerPaused = isSpecializedCalmNEAE();
   stats = {
     p1: { hits: 0, miss: 0, streak: 0, bestStreak: 0 },
     p2: { hits: 0, miss: 0, streak: 0, bestStreak: 0 }
@@ -7585,11 +8574,12 @@ function renderArena() {
   const leftTitle = mode === 'coop' ? '🤝 ' + p1Name : '🟢 ' + p1Name;
   const rightTitle = mode === 'coop' ? '🌊 Reto de la Ría' : (mode === '1p' ? '🐗 Fauna Rival' : '🔴 ' + p2Name);
 
+  const levelBadge = grade === 'neae' ? `🧩 ${NEAE_PROFILES[neaeProfile]?.short || 'NEAE'}` : GRADE_LABELS[grade];
   c.innerHTML = `
     <div class="timer-wrap">
       <div class="timer-bar" id="timer-box">⏱️ <span id="timer-val">${formatTime(timeLeft)}</span></div>
-      <span class="hud-pill">📚 ${GRADE_LABELS[grade]} • ${DIFF_LABELS[diff]}</span>
-      <button class="btn-pause-timer" id="btn-pause" onclick="togglePauseTimer()">⏸️ Pausar</button>
+      <span class="hud-pill">📚 ${levelBadge} • ${DIFF_LABELS[diff]}</span>
+      <button class="btn-pause-timer ${isTimerPaused ? 'paused' : ''}" id="btn-pause" onclick="togglePauseTimer()">${isTimerPaused ? '🕊️ Sin Prisa (Activar Reloj)' : '⏸️ Pausar'}</button>
       <button class="btn-add-time" onclick="addGameTime(60)" title="Añadir 1 minuto extra">➕ 1 min</button>
       <button class="btn-add-time" onclick="addGameTime(120)" title="Añadir 2 minutos extra">➕ 2 min</button>
     </div>
@@ -7816,13 +8806,16 @@ function triggerPowerup(pId, type) {
    QUESTION LOADING & ANSWER EVALUATION (WITH 3D FX!)
    ========================================================================= */
 function loadQuestion(pId) {
-  const q = QuestionBank.generateUnique(grade, diff, opFilter);
+  const q = QuestionBank.generateUnique(grade, diff, opFilter, grade === 'neae' ? neaeProfile : 'general');
   if (pId === 'p1') currentQ1 = q;
   else currentQ2 = q;
   qStartTime[pId] = Date.now();
 
   const card = document.getElementById(`card-${pId}`);
   if (!card) return;
+  const stepStrip = isSpecializedCalmNEAE()
+    ? `<div class="neae-step-strip"><span class="neae-step-chip">1️⃣ Miro</span><span class="neae-step-chip">2️⃣ Cuento</span><span class="neae-step-chip">3️⃣ Elijo</span></div>`
+    : (isAuditivaNEAE() ? `<div class="neae-step-strip"><span class="neae-step-chip">👀 100% Visual • Signos LSE</span></div>` : '');
 
   if (mode === 'coop') {
     currentCoopQ = q;
@@ -7855,7 +8848,7 @@ function loadQuestion(pId) {
               <button class="ans-btn" data-idx="${idx}" style="border-color:${cm.border};background:${cm.bg};" onclick="checkCoopByIdx(${idx}, this)">
                 <span style="font-size:17px;">${cm.icon} ${cm.name}</span>
                 <span style="font-size:24px;font-weight:900;color:#fff;">${escapeHtml(opt)}</span>
-                ${(q.sub && typeof opt === 'number' && opt > 0) ? `<span class="ans-sub">${q.sub.repeat(Math.min(opt, 5))}</span>` : ''}
+                ${renderAnswerVisualAid(q, opt)}
               </button>
             `;
           }).join('')}
@@ -7913,12 +8906,13 @@ function loadQuestion(pId) {
 
   // 1P or 2P Duel Card
   card.innerHTML = `
+    ${stepStrip}
     <div class="q-meta-bar">
       <span style="color:${pId === 'p1' ? '#4ade80' : '#fb7185'};font-size:14px;font-weight:900;">
         ${pId === 'p1' ? '🟢 ' + escapeHtml(p1Name) : '🔴 ' + escapeHtml(p2Name)}
       </span>
       <div style="display:flex;align-items:center;gap:6px;">
-        <button class="btn-profe-mini btn-narration-stop" onclick="ProfeNarrator.togglePlayStop(${pId === 'p1' ? 'currentQ1' : 'currentQ2'})">🔊 Leer Reto</button>
+        ${!isAuditivaNEAE() ? `<button class="btn-profe-mini btn-narration-stop" onclick="ProfeNarrator.togglePlayStop(${pId === 'p1' ? 'currentQ1' : 'currentQ2'})">🔊 Leer</button>` : `<span class="q-cat-badge" style="border-color:#facc15;color:#fef08a;">🤟 Subtítulo Activo</span>`}
         <span class="q-cat-badge">${escapeHtml(q.cat || 'Reto')}</span>
       </div>
     </div>
@@ -7930,7 +8924,7 @@ function loadQuestion(pId) {
       ${q.opts.map((opt, idx) => `
         <button class="ans-btn" data-idx="${idx}" onclick="checkAnswerByIdx('${pId}', ${idx}, this)">
           <span>${escapeHtml(opt)}</span>
-          ${(q.sub && typeof opt === 'number' && opt > 0) ? `<span class="ans-sub">${q.sub.repeat(Math.min(opt, 5))}</span>` : ''}
+          ${renderAnswerVisualAid(q, opt)}
         </button>
       `).join('')}
     </div>
@@ -7938,8 +8932,11 @@ function loadQuestion(pId) {
   `;
 
   if (pId === 'p1') {
-    ProfeAgent3D.setMessage(q.cat && q.cat.includes('Problema') ? `📖 Escucha el problema: ${q.text}` : `🎯 ¡A por ello! ${q.text}`);
-    if (ProfeNarrator.isEnabled() && (mode !== '2p' || (q.cat && q.cat.includes('Problema')))) {
+    const bubbleTxt = isAuditivaNEAE()
+      ? `💬 SUBTÍTULO VISUAL: ${q.text}`
+      : (q.cat && q.cat.includes('Problema') ? `📖 Escucha el problema: ${q.text}` : `🎯 ${q.text}`);
+    ProfeAgent3D.setMessage(bubbleTxt);
+    if (!isAuditivaNEAE() && ProfeNarrator.isEnabled() && (mode !== '2p' || (q.cat && q.cat.includes('Problema')))) {
       ProfeNarrator.speakQuestion(q, false);
     }
   }
@@ -8089,11 +9086,24 @@ function checkAnswerByIdx(pId, idx, btn) {
 
     const leftWinsPull = (pId === 'p1');
     ropePosition += leftWinsPull ? step : -step;
-    AdventureAudio.playApplauseHit(isSuper || stats[pId].streak >= 3);
-    AdventureAudio.playRopePull(leftWinsPull);
     Arena3DEngine.triggerPull(leftWinsPull);
-    FX3DEngine.spawnSuccess(fxSide, isSuper || stats[pId].streak >= 3);
-    ProfeAgent3D.react('celebrate', `👏 ¡Genial ${pId === 'p1' ? p1Name : p2Name}! ¡Menudo tirón matemático! 🌟`);
+
+    if (isAuditivaNEAE()) {
+      triggerVisualEdgeFlash(true);
+      FX3DEngine.spawnVisualAlert(true, fxSide);
+      ProfeAgent3D.react('celebrate', '👍 ✅ ¡CORRECTO! ¡Muy bien hecho!');
+    } else if (isSpecializedCalmNEAE()) {
+      AdventureAudio.playTone(620, 0.16, 'sine', 0.06);
+      FX3DEngine.spawnCalmHit(fxSide, '⭐ ¡Muy bien!');
+      const calmMsg = q.modelPhrase || '⭐ ¡Muy bien! Respuesta correcta.';
+      ProfeAgent3D.react('celebrate', calmMsg);
+      if (ProfeNarrator.isEnabled() && q.modelPhrase) ProfeNarrator.speak(q.modelPhrase, false);
+    } else {
+      AdventureAudio.playApplauseHit(isSuper || stats[pId].streak >= 3);
+      AdventureAudio.playRopePull(leftWinsPull);
+      FX3DEngine.spawnSuccess(fxSide, isSuper || stats[pId].streak >= 3);
+      ProfeAgent3D.react('celebrate', `👏 ¡Genial ${pId === 'p1' ? p1Name : p2Name}! ¡Menudo tirón matemático! 🌟`);
+    }
   } else {
     if (btn) btn.classList.add('wrong');
     stats[pId].miss++;
@@ -8101,18 +9111,30 @@ function checkAnswerByIdx(pId, idx, btn) {
 
     if (powerups[pId].shield_active) {
       powerups[pId].shield_active = false;
-      AdventureAudio.playShieldDeflect();
+      if (!isAuditivaNEAE()) AdventureAudio.playShieldDeflect();
       FX3DEngine.spawnShield(fxSide);
       showArmedBadge(pId, '🛡️ ¡Escudo Doñana! Sin retroceso', '#0284c7');
-      ProfeAgent3D.react('happy', '🛡️ ¡El Escudo de Doñana os ha salvado de la bomba!');
+      ProfeAgent3D.react('happy', '🛡️ ¡El Escudo de Doñana os ha salvado!');
     } else {
       const leftWinsPull = (pId !== 'p1');
       ropePosition += leftWinsPull ? 1 : -1;
-      AdventureAudio.playBombExplosion();
-      AdventureAudio.playRopePull(leftWinsPull);
       Arena3DEngine.triggerPull(leftWinsPull);
-      FX3DEngine.spawnBomb(fxSide);
-      ProfeAgent3D.react('encourage', '💣 ¡Uy, casi! De los fallos se aprende un montón, ¡ánimo! 💪');
+
+      if (isAuditivaNEAE()) {
+        triggerVisualEdgeFlash(false);
+        FX3DEngine.spawnVisualAlert(false, fxSide);
+        ProfeAgent3D.react('encourage', '🤟 Casi. Mira los signos y prueba la siguiente.');
+      } else if (isSpecializedCalmNEAE()) {
+        // Soft calm tone — NO scary bomb blast for TEA / Discapacidad!
+        AdventureAudio.playTone(330, 0.16, 'sine', 0.05);
+        FX3DEngine.spawnCalmTryAgain(fxSide, '💡 ¡Vamos a contar!');
+        ProfeAgent3D.react('encourage', '💙 No pasa nada. Miramos y contamos con calma.');
+      } else {
+        AdventureAudio.playBombExplosion();
+        AdventureAudio.playRopePull(leftWinsPull);
+        FX3DEngine.spawnBomb(fxSide);
+        ProfeAgent3D.react('encourage', '💣 ¡Uy, casi! De los fallos se aprende un montón, ¡ánimo! 💪');
+      }
     }
   }
 
@@ -8368,7 +9390,7 @@ function selectCardsTab(tab) {
     preview.innerHTML = PrintEngine.buildPlickersHTML(plickersCount);
   } else {
     if (previewChallengeBatch.length === 0) {
-      previewChallengeBatch = QuestionBank.generateBatchForCards(grade, diff, opFilter, 8);
+      previewChallengeBatch = QuestionBank.generateBatchForCards(grade, diff, opFilter, 8, grade === 'neae' ? neaeProfile : 'general');
     }
     optsBar.innerHTML = `
       <div style="display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;">
@@ -8387,7 +9409,7 @@ function setPlickersCount(n) {
 
 function regenerateChallengeCards() {
   AdventureAudio.playTone(560, 0.06, 'triangle');
-  previewChallengeBatch = QuestionBank.generateBatchForCards(grade, diff, opFilter, 8);
+  previewChallengeBatch = QuestionBank.generateBatchForCards(grade, diff, opFilter, 8, grade === 'neae' ? neaeProfile : 'general');
   selectCardsTab('challenges');
 }
 
@@ -8398,7 +9420,7 @@ function executePrintCards() {
   else if (activeCardsTab === 'plickers') html = PrintEngine.buildPlickersHTML(plickersCount);
   else {
     if (previewChallengeBatch.length === 0) {
-      previewChallengeBatch = QuestionBank.generateBatchForCards(grade, diff, opFilter, 8);
+      previewChallengeBatch = QuestionBank.generateBatchForCards(grade, diff, opFilter, 8, grade === 'neae' ? neaeProfile : 'general');
     }
     html = PrintEngine.buildChallengeCardsHTML(previewChallengeBatch, GRADE_LABELS[grade], DIFF_LABELS[diff]);
   }

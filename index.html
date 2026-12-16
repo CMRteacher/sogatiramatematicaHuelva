@@ -2555,6 +2555,21 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
   border-radius: 20px !important;
   border: 2px solid rgba(252, 211, 77, 0.45) !important;
   box-shadow: 0 12px 30px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+
+.menu-preview-hero .menu-preview-badge {
+  position: absolute !important;
+  top: 9px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  z-index: 4;
+  background: rgba(6, 18, 30, 0.72);
+  border: 1px solid rgba(252, 211, 77, 0.45);
+  border-radius: 999px;
+  padding: 3px 14px;
+  white-space: nowrap;
 }
 
 .menu-grid-clean {
@@ -11017,7 +11032,7 @@ function showMenu() {
       <div class="menu-grid-clean">
         <!-- BLOQUE 1: MODO Y PARTICIPANTES -->
         <div class="menu-panel-clean">
-          <div class="clean-panel-head">${ic('solo', 18)} <span>¿Cómo jugamos?</span></div>
+          <div class="clean-panel-head"><span>${ic('solo', 18)} ¿Cómo jugamos?</span></div>
           <div class="mode-pills-4">
             <button class="choice-btn ${mode==='1p'?'selected':''}" onclick="setOpt('mode','1p')">${ic('solo', 20)} <span>1 Jugador</span></button>
             <button class="choice-btn ${mode==='2p'?'selected':''}" onclick="setOpt('mode','2p')">${ic('duel', 20)} <span>Duelo 2J</span></button>

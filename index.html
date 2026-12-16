@@ -1666,67 +1666,111 @@ body[data-device="mobile"] .ans-btn {
 }
 
 /* PERFECT FULL-VIEWPORT AUTO-FIT IN FULLSCREEN ON EVERY SCREEN SIZE */
-body.is-fullscreen-fit #app-shell {
-  height: 100dvh;
-  max-height: 100dvh;
-  padding: 6px 12px;
-  gap: 6px;
-  overflow-y: auto;
-}
-
 body.is-fullscreen-fit footer,
 body.is-fullscreen-fit #visit-counter {
   display: none !important;
 }
 
-body.is-fullscreen-fit header {
+/* On Menu in Fullscreen: clean full-width layout without overlap */
+body.is-fullscreen-fit:not(.in-game) #app-shell {
+  min-height: 100dvh;
+  padding: 8px 14px;
+  gap: 8px;
+}
+body.is-fullscreen-fit:not(.in-game) header {
   max-width: 100%;
   padding: 6px 14px;
-  border-radius: 14px;
 }
 
-body.is-fullscreen-fit .game-area {
-  max-width: 100%;
-  flex: 1;
+/* DURING GAMEPLAY IN FULLSCREEN: ONLY QUESTION + ANSWER OPTIONS! 100% CLEAN, ZERO OVERLAP */
+body.is-fullscreen-fit.in-game header,
+body.is-fullscreen-fit.in-game .timer-wrap,
+body.is-fullscreen-fit.in-game .arena-container,
+body.is-fullscreen-fit.in-game .profe-perch-bar {
+  display: none !important;
+}
+
+body.is-fullscreen-fit.in-game #app-shell {
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 14px 20px 52px;
+  gap: 0;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+body.is-fullscreen-fit.in-game .game-area {
+  width: 100%;
+  max-width: 1440px;
+  height: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+body.is-fullscreen-fit.in-game .play-layout {
+  width: 100%;
+  height: 100%;
+  align-items: stretch;
+  gap: 16px;
+}
+
+body.is-fullscreen-fit.in-game .player-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-radius: 24px;
+  gap: 12px;
+  overflow: hidden;
+}
+
+body.is-fullscreen-fit.in-game .q-box {
+  flex: 1.15;
   min-height: 0;
-  justify-content: flex-start;
+  margin-bottom: 0;
+  padding: 14px 20px;
+  gap: 10px;
+  overflow-y: auto;
 }
 
-body.is-fullscreen-fit .arena-container {
-  padding: 6px 12px 8px;
-  margin-bottom: 6px;
+body.is-fullscreen-fit.in-game .q-visual {
+  font-size: clamp(28px, 4.2vh, 52px);
 }
 
-body.is-fullscreen-fit .arena-3d-stage {
-  height: clamp(120px, 22vh, 260px);
+body.is-fullscreen-fit.in-game .q-text {
+  font-size: clamp(20px, 3vh, 36px);
+  line-height: 1.3;
 }
 
-body.is-fullscreen-fit .profe-perch-bar {
-  max-width: 100%;
-  margin-top: -6px;
-  margin-bottom: -12px;
-}
-
-body.is-fullscreen-fit .profe-character-anchor,
-body.is-fullscreen-fit .profe-character-anchor canvas {
-  width: 116px;
-  height: 76px;
-}
-
-body.is-fullscreen-fit .play-layout {
+body.is-fullscreen-fit.in-game .ans-grid {
   flex: 1;
+  gap: 14px;
   align-content: stretch;
 }
 
-body.is-fullscreen-fit .q-box {
-  min-height: clamp(64px, 11vh, 130px);
-  padding: 8px 14px;
-  margin-bottom: 8px;
+body.is-fullscreen-fit.in-game .ans-btn {
+  height: 100%;
+  min-height: 76px;
+  font-size: clamp(24px, 3.6vh, 44px);
+  padding: 12px;
 }
 
-body.is-fullscreen-fit .ans-btn {
-  min-height: clamp(54px, 10vh, 110px);
-  font-size: clamp(19px, 2.5vh, 32px);
+body.is-fullscreen-fit.in-game #fab-fullscreen {
+  bottom: 8px;
+  right: 12px;
+  padding: 6px 13px;
+  font-size: 12px;
+  opacity: 0.88;
+}
+
+/* Zero overlap for calm NEAE modes even outside Fullscreen */
+body[data-neae="tea"] .profe-perch-bar,
+body[data-neae="discap"] .profe-perch-bar,
+body[data-neae="auditiva"] .profe-perch-bar {
+  margin-top: 2px;
+  margin-bottom: 6px;
 }
 
 @media print {
@@ -7398,6 +7442,7 @@ const OnlineArena = (() => {
   // ---- OPEN ONLINE CLASSROOM LOBBY ----
   function openLobby(prefillCode = '') {
     AdventureAudio.init();
+    document.body.classList.remove('in-game');
     cleanupListeners();
     clearInterval(timer);
     Arena3DEngine.stop();
@@ -7756,6 +7801,7 @@ const OnlineArena = (() => {
   }
 
   function startOnlineMatchUI(data) {
+    document.body.classList.add('in-game');
     // Sync local curriculum settings to room settings!
     grade = data.grade;
     diff = data.diff;
@@ -8036,6 +8082,7 @@ const OnlineArena = (() => {
   function finishOnlineMatch(data, reason) {
     if (onlineFinished) return;
     onlineFinished = true;
+    document.body.classList.remove('in-game');
     clearInterval(onlineTimer);
     Arena3DEngine.stop();
     ProfeNarrator.stop();
@@ -8319,6 +8366,7 @@ function handleProfeHintClick() {
    ========================================================================= */
 function showMenu() {
   document.getElementById('btn-menu').style.display = 'none';
+  document.body.classList.remove('in-game');
   clearInterval(timer);
   isTimerPaused = false;
   Arena3DEngine.stop();
@@ -8521,6 +8569,7 @@ function returnToMenu() {
    ========================================================================= */
 function startGame() {
   AdventureAudio.init();
+  document.body.classList.add('in-game');
   document.body.setAttribute('data-neae', grade === 'neae' ? neaeProfile : 'none');
 
   if (DeviceScreenManager.shouldAutoFullscreen() && !DeviceScreenManager.isFullscreen()) {
@@ -8699,6 +8748,7 @@ function continueOvertime(seconds) {
   matchId = `match-ot-${Date.now()}`;
   timeLeft = seconds;
   isTimerPaused = false;
+  document.body.classList.add('in-game');
   if (!userDisabledMusic && !AdventureAudio.isMusicOn()) AdventureAudio.startMusic();
   renderArena();
   updateRope();
@@ -8912,7 +8962,7 @@ function loadQuestion(pId) {
         ${pId === 'p1' ? '🟢 ' + escapeHtml(p1Name) : '🔴 ' + escapeHtml(p2Name)}
       </span>
       <div style="display:flex;align-items:center;gap:6px;">
-        ${!isAuditivaNEAE() ? `<button class="btn-profe-mini btn-narration-stop" onclick="ProfeNarrator.togglePlayStop(${pId === 'p1' ? 'currentQ1' : 'currentQ2'})">🔊 Leer</button>` : `<span class="q-cat-badge" style="border-color:#facc15;color:#fef08a;">🤟 Subtítulo Activo</span>`}
+        ${!isAuditivaNEAE() ? `<button class="btn-profe-mini btn-narration-stop" onclick="ProfeNarrator.togglePlayStop(${pId === 'p1' ? 'currentQ1' : 'currentQ2'})">🔊 Leer</button><button class="btn-profe-mini btn-stop-always" onclick="ProfeNarrator.stop()" title="Parar lectura">⏹️ Parar</button>` : `<span class="q-cat-badge" style="border-color:#facc15;color:#fef08a;">🤟 Subtítulo Activo</span>`}
         <span class="q-cat-badge">${escapeHtml(q.cat || 'Reto')}</span>
       </div>
     </div>
@@ -9154,6 +9204,7 @@ function checkAnswerByIdx(pId, idx, btn) {
    ========================================================================= */
 function finishGame(reason) {
   clearInterval(timer);
+  document.body.classList.remove('in-game');
   Arena3DEngine.stop();
   ProfeNarrator.stop();
 

@@ -10344,34 +10344,25 @@ const OnlineArena = (() => {
               </label>
             </div>
 
-            <label style="display:flex;align-items:center;gap:8px;font-size:12px;color:#bae6fd;margin:8px 0 12px;cursor:pointer;">
-              <input type="checkbox" id="online-create-public" checked style="width:16px;height:16px;">
-              <span>🔓 Mostrar sala en la lista del colegio (desmarca si quieres solo por código privado)</span>
-            </label>
-
-            <button class="btn-start" style="margin-top:4px;font-size:18px;padding:13px;" onclick="OnlineArena.createRoom()">
-              🚀 Crear Sala y Esperar Rival
+            <button class="btn-start" style="margin-top:12px;font-size:18px;padding:13px;" onclick="OnlineArena.createRoom()">
+              🚀 Crear Partida y Esperar Rival
             </button>
           </div>
 
-          <!-- RIGHT: LIVE CLASSROOM LOBBY + JOIN BY CODE -->
+          <!-- RIGHT: LIVE CLASSROOM LOBBY (NO PIN REQUIRED!) -->
           <div class="menu-panel" style="display:flex;flex-direction:column;">
-            <div class="section-title"><span class="step-pill">2</span> Unirse por Código o Retar en Directo</div>
-            <div style="display:flex;gap:8px;margin-bottom:10px;">
-              <input type="text" id="online-join-code" class="input-box" value="${escapeHtml(prefillCode)}" placeholder="Código (ej: LIN42)" style="text-transform:uppercase;letter-spacing:2px;flex:1;">
-              <button class="choice-btn selected-gold" style="padding:10px 18px;white-space:nowrap;" onclick="OnlineArena.joinByCodeInput()">⚔️ Entrar</button>
-            </div>
+            <div class="section-title"><span class="step-pill">2</span> Reta a un Compañero (Sin PIN)</div>
             <div id="online-join-err" style="display:none;color:#fca5a5;font-size:12px;font-weight:800;margin-bottom:8px;"></div>
 
             <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
-              <span style="font-size:12px;font-weight:900;color:#34d399;">🟢 Salas Esperando Rival:</span>
-              <select id="online-lobby-filter" onchange="OnlineArena.setLobbyFilter(this.value)" style="background:#071521;color:#fcd34d;border:1.5px solid #355978;border-radius:9px;padding:4px 8px;font-size:12px;font-weight:800;">
+              <span style="font-size:12.5px;font-weight:900;color:#34d399;">🟢 Compañeros Esperando Rival:</span>
+              <select id="online-lobby-filter" onchange="OnlineArena.setLobbyFilter(this.value)" style="background:#071521;color:#fcd34d;border:1.5px solid #355978;border-radius:9px;padding:5px 10px;font-size:12px;font-weight:800;">
                 <option value="all">Todos los cursos</option>
                 ${Object.entries(GRADE_LABELS).map(([k, v]) => `<option value="${k}" ${k===lobbyGradeFilter?'selected':''}>${v}</option>`).join('')}
               </select>
             </div>
 
-            <div class="online-rooms-list" id="online-rooms-list">
+            <div class="online-rooms-list" id="online-rooms-list" style="min-height:255px;">
               <div style="padding:26px;text-align:center;color:#94a3b8;font-size:13px;">⏳ Conectando con la Sala del Colegio...</div>
             </div>
           </div>
@@ -10379,8 +10370,10 @@ const OnlineArena = (() => {
       </div>
     `;
 
-    ProfeAgent3D.mount('profe-agent-canvas');
     subscribeLobby();
+    if (prefillCode) {
+      setTimeout(() => joinRoom(prefillCode), 250);
+    }
   }
 
   function syncCreateCfg() {
@@ -10388,7 +10381,7 @@ const OnlineArena = (() => {
     createDiff = document.getElementById('online-create-diff')?.value || createDiff;
     createDur = Number(document.getElementById('online-create-dur')?.value || 90);
     createFilter = document.getElementById('online-create-filter')?.value || 'all';
-    createPublic = document.getElementById('online-create-public')?.checked !== false;
+    createPublic = true;
   }
 
   function setLobbyFilter(val) {
@@ -10446,12 +10439,12 @@ const OnlineArena = (() => {
     box.innerHTML = list.map(r => `
       <div class="online-room-row">
         <div style="text-align:left;">
-          <div style="font-size:15px;font-weight:900;color:#fef08a;">🐆 ${escapeHtml(r.p1?.name || 'Compañero')} <span style="font-size:11px;color:#38bdf8;background:rgba(56,189,248,0.16);padding:2px 7px;border-radius:6px;">#${escapeHtml(r.code)}</span></div>
+          <div style="font-size:15px;font-weight:900;color:#fef08a;">🐆 ${escapeHtml(r.p1?.name || 'Compañero')}</div>
           <div style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">
             📚 <b>${GRADE_LABELS[r.grade] || r.grade}</b> • ${DIFF_LABELS[r.diff] || r.diff} • ⏱️ ${r.duration}s • ${FILTER_LABELS[r.opFilter] || 'Mixto'}
           </div>
         </div>
-        <button class="choice-btn selected-gold" style="padding:8px 14px;font-size:13px;white-space:nowrap;" onclick="OnlineArena.joinRoom('${escapeHtml(r.code)}')">
+        <button class="choice-btn selected-gold" style="padding:8px 16px;font-size:13px;white-space:nowrap;" onclick="OnlineArena.joinRoom('${escapeHtml(r.code)}')">
           ⚔️ ¡Retar!
         </button>
       </div>
@@ -10509,32 +10502,27 @@ const OnlineArena = (() => {
     ProfeAgent3D.setMessage(`⏳ Sala ${data.code} abierta. ¡Comparte el código o espera a que un compañero te rete desde la Sala del Cole!`);
 
     c.innerHTML = `
-      ${ProfeAgent3D.renderDockHTML(false)}
-      <div class="stats-card" style="max-width:740px;">
+      <div class="stats-card" style="max-width:660px;">
         <div class="expedition-ribbon">⏳ Esperando Rival en Tiempo Real...</div>
-        <h2 style="color:#fcd34d;font-size:26px;margin:10px 0 4px;">¡Tu Sala está Abierta!</h2>
-        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
-          Un compañero puede pulsar <b>⚔️ ¡Retar!</b> desde la Sala Online o escribir este código:
+        <h2 style="color:#fcd34d;font-size:26px;margin:10px 0 6px;">¡Tu Partida está Abierta!</h2>
+        <p style="font-size:14.5px;color:#cbd5e1;margin-bottom:14px;line-height:1.45;">
+          Ya apareces en la lista de la <b>Sala Online</b> sin necesidad de PIN.<br>
+          En cuanto un compañero pulse <b>⚔️ ¡Retar!</b> comenzará el duelo automáticamente.
         </p>
 
-        <div class="room-code-big">${escapeHtml(data.code)}</div>
-
-        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0;">
-          <button class="choice-btn selected" style="padding:9px 16px;font-size:13px;" onclick="OnlineArena.copyText('${escapeHtml(data.code)}', '¡Código copiado!')">📋 Copiar Código</button>
-          <button class="choice-btn selected-gold" style="padding:9px 16px;font-size:13px;" onclick="OnlineArena.copyText('${escapeHtml(inviteUrl)}', '¡Enlace de invitación copiado!')">🔗 Copiar Enlace Directo</button>
-        </div>
-        <div id="online-copy-toast" style="height:20px;font-size:12px;font-weight:800;color:#4ade80;"></div>
-
-        <div class="didactic-box" style="text-align:center;">
+        <div class="didactic-box" style="text-align:center;margin-bottom:14px;">
           🟢 <b>${escapeHtml(data.p1.name)}</b> • 📚 <b>${GRADE_LABELS[data.grade]}</b> • ${DIFF_LABELS[data.diff]} • ⏱️ ${data.duration}s • ${FILTER_LABELS[data.opFilter]}
         </div>
 
-        <button class="choice-btn" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;margin-top:8px;padding:11px 24px;" onclick="OnlineArena.leaveRoom()">
-          ❌ Cancelar y Volver a la Sala
-        </button>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:10px 0;">
+          <button class="choice-btn selected-gold" style="padding:10px 18px;font-size:13.5px;" onclick="OnlineArena.copyText('${escapeHtml(inviteUrl)}', '¡Enlace directo copiado!')">🔗 Copiar Enlace Directo (Opcional)</button>
+          <button class="choice-btn" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;padding:10px 22px;" onclick="OnlineArena.leaveRoom()">
+            ❌ Cancelar y Volver
+          </button>
+        </div>
+        <div id="online-copy-toast" style="height:20px;font-size:12px;font-weight:800;color:#4ade80;margin-top:4px;"></div>
       </div>
     `;
-    ProfeAgent3D.mount('profe-agent-canvas');
   }
 
   function copyText(txt, okMsg) {
@@ -11285,14 +11273,13 @@ function showMenu() {
 
           ${grade === 'neae' ? `
             <div class="neae-subprofile-box" style="margin-top:8px;">
-              <div class="neae-subprofile-title">${ic('neae', 16)} Perfil NEAE (Visual y Baja Interferencia)</div>
+              <div class="neae-subprofile-title">${ic('neae', 16)} Perfil NEAE</div>
               <div class="neae-subprofile-grid">
                 ${['tea', 'discap', 'auditiva', 'general'].map(pk => {
                   const pr = NEAE_PROFILES[pk];
                   return `
-                    <button class="neae-card-btn ${neaeProfile === pk ? 'selected' : ''}" onclick="setNeaeProfile('${pk}')">
+                    <button class="neae-card-btn ${neaeProfile === pk ? 'selected' : ''}" title="${escapeHtml(pr.desc)}" onclick="setNeaeProfile('${pk}')" style="text-align:center;padding:10px 8px;">
                       <strong>${pr.title}</strong>
-                      <span>${pr.desc}</span>
                     </button>
                   `;
                 }).join('')}

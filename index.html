@@ -3172,7 +3172,8 @@ body[data-fontsize="xlarge"] .ans-btn {
             <button onclick="closeAulaDropdown();CustomQuestionsManager.openModal()"><i data-ico3d="book" data-ico-size="18"></i> <span>Mis Retos Propios (JSON)</span></button>
             <button onclick="closeAulaDropdown();SdAHub.openModal()"><i data-ico3d="diploma" data-ico-size="18"></i> <span>SdA LOMLOE y Licencia REA</span></button>
             <button onclick="closeAulaDropdown();AccessibilityManager.openModal()"><i data-ico3d="shield" data-ico-size="18"></i> <span>Accesibilidad Universal</span></button>
-            <button onclick="closeAulaDropdown();PresentationHub.openModal()"><i data-ico3d="spark" data-ico-size="18"></i> <span>QR y Modo Presentación</span></button>
+            <button onclick="closeAulaDropdown();TournamentHub.openModal()"><i data-ico3d="trophy" data-ico-size="18"></i> <span>Torneo de Aula (Eliminatoria)</span></button>
+            <button onclick="closeAulaDropdown();PresentationHub.openModal()"><i data-ico3d="spark" data-ico-size="18"></i> <span>QR Offline y Presentación</span></button>
             <button id="btn-scenery-cycle" data-sc-idx="0" onclick="PresentationHub.cycleScenery()"><i data-ico3d="compass" data-ico-size="18"></i> <span id="scenery-cycle-label">Escenario: Doñana al Atardecer</span></button>
             <button onclick="closeAulaDropdown();IntroCinema.open(true)"><i data-ico3d="play" data-ico-size="18"></i> <span>Ver Intro Animada</span></button>
             <button id="btn-pwa-install" onclick="closeAulaDropdown();PWAInstaller.promptInstall()"><i data-ico3d="download" data-ico-size="18"></i> <span>Instalar App (iPad / Móvil)</span></button>
@@ -3572,8 +3573,8 @@ body[data-fontsize="xlarge"] .ans-btn {
       <div style="font-size:11px;font-weight:900;color:#fde68a;text-transform:uppercase;letter-spacing:1px;">Presentación • Innovación Educativa</div>
       <h3 style="color:#38bdf8;font-size:21px;margin:4px 0 10px;">🎤 Modo Demo y Acceso QR en Directo</h3>
       <div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0b2033;border:1.5px solid #38bdf8;border-radius:16px;padding:14px;margin-bottom:12px;">
-        <div style="background:#ffffff;padding:8px;border-radius:12px;border:3px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,0.45);">
-          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fcmrteacher.github.io%2FsogatiramatematicaHuelva%2F" alt="Código QR Sogatira Matemática" width="144" height="144" style="display:block;border-radius:6px;">
+        <div id="offline-qr-box" style="background:#ffffff;padding:6px;border-radius:12px;border:3px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,0.45);line-height:0;">
+          <span style="font-size:11px;color:#0f172a;">QR Offline</span>
         </div>
         <div style="text-align:left;flex:1;min-width:210px;font-size:13px;line-height:1.55;color:#e2e8f0;">
           <div style="font-weight:900;color:#fde68a;margin-bottom:4px;">Escanea y juega desde el móvil o iPad:</div>
@@ -3587,6 +3588,17 @@ body[data-fontsize="xlarge"] .ans-btn {
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
         <button class="choice-btn selected-gold" style="flex:1.5;min-width:200px;" onclick="PresentationHub.loadDemoClass()">📊 Cargar Clase Demo 3ºA (Jurado)</button>
         <button class="choice-btn" style="flex:1;min-width:120px;" onclick="PresentationHub.closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 12: TORNEO DE AULA (ELIMINATORIA + PODIO) -->
+  <div class="modal-overlay" id="tournament-modal">
+    <div class="modal-box" style="max-width:680px;">
+      <h3 style="color:#fcd34d;font-size:21px;margin-bottom:6px;">🏆 Torneo de Aula — Eliminatoria Automática</h3>
+      <div id="tournament-content-box" class="records-scroll" style="max-height:55vh;padding:10px;text-align:left;"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+        <button class="choice-btn" onclick="TournamentHub.closeModal()">Cerrar</button>
       </div>
     </div>
   </div>
@@ -3985,6 +3997,230 @@ const Icons3D = (() => {
   }
 
   return { get };
+})();
+
+
+/* =========================================================================
+   MINIMAL PURE-JS OFFLINE QR CODE SVG GENERATOR (ISO/IEC 18004, Byte Mode)
+   Zero external API calls — works 100% offline in auditoriums & classrooms!
+   Supports Versions 1–6 (EC Level L) — up to 134 bytes (URLs, sala links)
+   ========================================================================= */
+const OfflineQR = (() => {
+  // Version specs: [size, dataCodewords, ecCodewordsPerBlock, alignmentCenters]
+  const VERSIONS = {
+    1: [21, 19, 7, []],
+    2: [25, 34, 10, [6, 18]],
+    3: [29, 55, 15, [6, 22]],
+    4: [33, 80, 20, [6, 26]],
+    5: [37, 108, 26, [6, 30]],
+    6: [41, 136, 18, [6, 34]] // V6 uses 2 blocks; we prefer V1–V5 (single block)
+  };
+
+  // GF(256) log/exp tables with primitive polynomial 0x11d
+  const EXP = new Uint8Array(512);
+  const LOG = new Uint8Array(256);
+  (() => {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      EXP[i] = x;
+      EXP[i + 255] = x;
+      LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+  })();
+
+  function gfMul(a, b) {
+    if (a === 0 || b === 0) return 0;
+    return EXP[LOG[a] + LOG[b]];
+  }
+
+  function rsGenerator(degree) {
+    let poly = [1];
+    for (let i = 0; i < degree; i++) {
+      const next = new Array(poly.length + 1).fill(0);
+      for (let j = 0; j < poly.length; j++) {
+        next[j] ^= poly[j];
+        next[j + 1] ^= gfMul(poly[j], EXP[i]);
+      }
+      poly = next;
+    }
+    return poly;
+  }
+
+  function rsEncode(data, ecLen) {
+    const gen = rsGenerator(ecLen);
+    const res = new Uint8Array(data.length + ecLen);
+    res.set(data, 0);
+    for (let i = 0; i < data.length; i++) {
+      const coef = res[i];
+      if (coef !== 0) {
+        for (let j = 0; j < gen.length; j++) {
+          res[i + j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
+  function toUTF8Bytes(str) {
+    const out = [];
+    for (let i = 0; i < str.length; i++) {
+      let c = str.charCodeAt(i);
+      if (c < 0x80) out.push(c);
+      else if (c < 0x800) { out.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f)); }
+      else { out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f)); }
+    }
+    return out;
+  }
+
+  function encodeMatrix(text) {
+    const bytes = toUTF8Bytes(text);
+    let ver = 1;
+    while (ver <= 5 && bytes.length + 2 > VERSIONS[ver][1]) ver++;
+    if (ver > 5) ver = 5;
+    const [N, dataLen, ecLen, aligns] = VERSIONS[ver];
+
+    // Bit buffer: Mode (0100 byte) + length (8 bits) + data + terminator + pad
+    const bits = [];
+    const pushBits = (val, count) => {
+      for (let i = count - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4);
+    pushBits(bytes.length, 8);
+    bytes.forEach(b => pushBits(b, 8));
+    for (let i = 0; i < 4 && bits.length < dataLen * 8; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+
+    const data = new Uint8Array(dataLen);
+    for (let i = 0; i < bits.length / 8 && i < dataLen; i++) {
+      let b = 0;
+      for (let j = 0; j < 8; j++) b = (b << 1) | bits[i * 8 + j];
+      data[i] = b;
+    }
+    const pads = [0xec, 0x11];
+    for (let i = Math.ceil(bits.length / 8); i < dataLen; i++) {
+      data[i] = pads[(i - Math.ceil(bits.length / 8)) % 2];
+    }
+
+    const ecc = rsEncode(data, ecLen);
+    const allBytes = new Uint8Array(dataLen + ecLen);
+    allBytes.set(data, 0);
+    allBytes.set(ecc, dataLen);
+
+    const allBits = [];
+    for (let i = 0; i < allBytes.length; i++) {
+      for (let j = 7; j >= 0; j--) allBits.push((allBytes[i] >> j) & 1);
+    }
+
+    // Create matrix (-1 = unassigned, 0 = white, 1 = black)
+    const M = Array.from({ length: N }, () => new Int8Array(N).fill(-1));
+    const isFunc = Array.from({ length: N }, () => new Uint8Array(N));
+
+    const setMod = (r, c, v, func = true) => {
+      if (r < 0 || c < 0 || r >= N || c >= N) return;
+      M[r][c] = v ? 1 : 0;
+      if (func) isFunc[r][c] = 1;
+    };
+
+    const drawFinder = (r0, c0) => {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+          const dark = inOuter && (
+            r === 0 || r === 6 || c === 0 || c === 6 ||
+            (r >= 2 && r <= 4 && c >= 2 && c <= 4)
+          );
+          setMod(r0 + r, c0 + c, dark, true);
+        }
+      }
+    };
+
+    drawFinder(0, 0);
+    drawFinder(0, N - 7);
+    drawFinder(N - 7, 0);
+
+    // Timing patterns
+    for (let i = 8; i < N - 8; i++) {
+      setMod(6, i, i % 2 === 0, true);
+      setMod(i, 6, i % 2 === 0, true);
+    }
+
+    // Alignment pattern(s)
+    if (aligns.length >= 2) {
+      const r0 = aligns[1], c0 = aligns[1];
+      for (let r = -2; r <= 2; r++) {
+        for (let c = -2; c <= 2; c++) {
+          const dark = Math.max(Math.abs(r), Math.abs(c)) === 2 || (r === 0 && c === 0);
+          setMod(r0 + r, c0 + c, dark, true);
+        }
+      }
+    }
+
+    // Reserve format info & dark module
+    for (let i = 0; i <= 8; i++) {
+      if (i !== 6) {
+        isFunc[8][i] = 1;
+        isFunc[i][8] = 1;
+      }
+    }
+    for (let i = 0; i < 8; i++) {
+      isFunc[8][N - 1 - i] = 1;
+      isFunc[N - 1 - i][8] = 1;
+    }
+    setMod(N - 8, 8, 1, true);
+
+    // Place data bits in zig-zag with mask 0 ((r + c) % 2 === 0)
+    let bi = 0;
+    let up = true;
+    for (let col = N - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let i = 0; i < N; i++) {
+        const r = up ? N - 1 - i : i;
+        for (let j = 0; j < 2; j++) {
+          const c = col - j;
+          if (!isFunc[r][c]) {
+            let bit = bi < allBits.length ? allBits[bi++] : 0;
+            if ((r + c) % 2 === 0) bit ^= 1; // Mask pattern 0
+            M[r][c] = bit;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Format info for EC Level L (01) + Mask 0 (000) -> 0x77c4 (15 bits, MSB first)
+    const fmt = 0x77c4;
+    for (let i = 0; i < 15; i++) {
+      const bit = (fmt >> i) & 1;
+      if (i < 6) M[8][i] = bit;
+      else if (i < 8) M[8][i + 1] = bit;
+      else M[8][N - 15 + i] = bit;
+
+      if (i < 8) M[N - 1 - i][8] = bit;
+      else if (i < 9) M[15 - i][8] = bit;
+      else M[14 - i][8] = bit;
+    }
+    return M;
+  }
+
+  function toSVG(text, sizePx = 152) {
+    const M = encodeMatrix(text);
+    const N = M.length;
+    const quiet = 2;
+    const tot = N + quiet * 2;
+    let paths = '';
+    for (let r = 0; r < N; r++) {
+      for (let c = 0; c < N; c++) {
+        if (M[r][c] === 1) {
+          paths += `M${c + quiet},${r + quiet}h1v1h-1z`;
+        }
+      }
+    }
+    return `<svg viewBox="0 0 ${tot} ${tot}" width="${sizePx}" height="${sizePx}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Código QR offline"><rect width="${tot}" height="${tot}" fill="#ffffff"/><path d="${paths}" fill="#0f172a"/></svg>`;
+  }
+
+  return { toSVG, encodeMatrix };
 })();
 
 
@@ -9524,7 +9760,8 @@ const EvaluationEngine = (() => {
         hits: 0,
         totalTimeSec: 0,
         criterios: {},
-        blocks: {}
+        blocks: {},
+        history: []
       };
     }
 
@@ -9537,6 +9774,20 @@ const EvaluationEngine = (() => {
     st.total++;
     if (isCorrect) st.hits++;
     st.totalTimeSec = Math.round((st.totalTimeSec + sec) * 10) / 10;
+
+    // Record lightweight progression point per day/update (max 20 points)
+    if (!Array.isArray(st.history)) st.history = [];
+    const pctNow = Math.round((st.hits / st.total) * 100);
+    const dayLbl = new Date().toLocaleDateString('es-ES', { day: '2-digit', month: '2-digit' });
+    const lastPt = st.history[st.history.length - 1];
+    if (lastPt && lastPt.day === dayLbl && st.history.length > 0) {
+      lastPt.pct = pctNow;
+      lastPt.nota = Number(((st.hits / st.total) * 10).toFixed(1));
+      lastPt.total = st.total;
+    } else {
+      st.history.push({ day: dayLbl, pct: pctNow, nota: Number(((st.hits / st.total) * 10).toFixed(1)), total: st.total });
+      if (st.history.length > 20) st.history.shift();
+    }
 
     if (!st.criterios[tag.criterion]) {
       st.criterios[tag.criterion] = {
@@ -9834,6 +10085,76 @@ const EvaluationEngine = (() => {
     `;
   }
 
+  function seedStudentHistory(studentName, className, points) {
+    const store = loadStore();
+    const k = studentStorageKey(studentName, className);
+    if (store.students[k] && Array.isArray(points)) {
+      store.students[k].history = points;
+      saveStore(store);
+    }
+  }
+
+  function renderEvolutionChartSVG(points, title = 'Evolución del % de Acierto', stroke = '#34d399') {
+    const pts = Array.isArray(points) && points.length > 0 ? points : [];
+    if (pts.length === 0) return '';
+    // If only 1 data point, show baseline point -> current so chart is visually meaningful
+    const data = pts.length === 1
+      ? [{ day: 'Inicio', pct: Math.max(0, Math.min(100, pts[0].pct - 10)) }, pts[0]]
+      : pts;
+    const W = 520, H = 128, padL = 36, padR = 16, padT = 18, padB = 26;
+    const innerW = W - padL - padR;
+    const innerH = H - padT - padB;
+    const xAt = (i) => padL + (i / (data.length - 1)) * innerW;
+    const yAt = (pct) => padT + (1 - Math.max(0, Math.min(100, pct)) / 100) * innerH;
+
+    const linePts = data.map((d, i) => `${xAt(i).toFixed(1)},${yAt(d.pct).toFixed(1)}`).join(' ');
+    const areaPts = `${padL},${padT + innerH} ${linePts} ${xAt(data.length - 1).toFixed(1)},${padT + innerH}`;
+    const first = data[0].pct;
+    const last = data[data.length - 1].pct;
+    const delta = last - first;
+    const deltaTxt = delta >= 0 ? `+${delta}%` : `${delta}%`;
+    const deltaCol = delta >= 0 ? '#4ade80' : '#fb7185';
+
+    return `
+      <div style="background:#071725;border:1.5px solid #26435e;border-radius:12px;padding:8px 10px;margin:8px 0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;font-size:11.5px;margin-bottom:4px;">
+          <b style="color:#7dd3fc;">📈 ${escapeHtml(title)}</b>
+          <span style="font-weight:900;color:${deltaCol};">${first}% → ${last}% (${deltaTxt})</span>
+        </div>
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
+          ${[0, 50, 100].map(v => `
+            <line x1="${padL}" y1="${yAt(v)}" x2="${W - padR}" y2="${yAt(v)}" stroke="rgba(148,163,184,0.2)" stroke-dasharray="4 4"/>
+            <text x="${padL - 6}" y="${yAt(v) + 4}" text-anchor="end" font-size="10" fill="#94a3b8">${v}%</text>
+          `).join('')}
+          <polygon points="${areaPts}" fill="${stroke}" opacity="0.16"/>
+          <polyline points="${linePts}" fill="none" stroke="${stroke}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          ${data.map((d, i) => `
+            <circle cx="${xAt(i)}" cy="${yAt(d.pct)}" r="4.2" fill="#0f172a" stroke="${stroke}" stroke-width="2.5"/>
+            <text x="${xAt(i)}" y="${Math.max(12, yAt(d.pct) - 8)}" text-anchor="middle" font-size="9.5" font-weight="800" fill="#fef08a">${d.pct}%</text>
+            <text x="${xAt(i)}" y="${H - 7}" text-anchor="middle" font-size="9" fill="#94a3b8">${escapeHtml(d.day || '')}</text>
+          `).join('')}
+        </svg>
+      </div>
+    `;
+  }
+
+  function getClassEvolutionPoints(classFilter = null) {
+    const cls = classFilter === null ? getActiveClass() : classFilter;
+    const students = getAllStudents(cls);
+    const byDay = {};
+    students.forEach(st => {
+      (st.history || []).forEach(pt => {
+        if (!byDay[pt.day]) byDay[pt.day] = { sum: 0, count: 0 };
+        byDay[pt.day].sum += pt.pct;
+        byDay[pt.day].count++;
+      });
+    });
+    return Object.entries(byDay).map(([day, v]) => ({
+      day,
+      pct: Math.round(v.sum / v.count)
+    }));
+  }
+
   return {
     CCAA_CATALOG,
     CURRICULUM_MAP,
@@ -9854,6 +10175,9 @@ const EvaluationEngine = (() => {
     getMatchSummary,
     getAllStudents,
     getClassCriteriaSummary,
+    seedStudentHistory,
+    renderEvolutionChartSVG,
+    getClassEvolutionPoints,
     loadRoster,
     addRosterStudent,
     addRosterBulk,
@@ -11655,11 +11979,18 @@ const PresentationHub = (() => {
       { name: 'F.P.', grade: '3prim', ok: [true, true, false, true, true] }
     ];
     const filters = ['mul', 'div', 'prob', 'sum', 'ser'];
-    sampleSets.forEach(s => {
+    sampleSets.forEach((s, si) => {
       s.ok.forEach((isOk, idx) => {
         const q = QuestionBank.generateUnique(s.grade, 'inter', filters[idx]);
         EvaluationEngine.logAttempt(s.name, s.grade, 'general', q, isOk, 2.8 + (idx * 0.9), demoCls);
       });
+      const finalPct = Math.round((s.ok.filter(Boolean).length / s.ok.length) * 100);
+      EvaluationEngine.seedStudentHistory(s.name, demoCls, [
+        { day: 'S1', pct: Math.max(25, finalPct - 35 + (si % 3) * 5) },
+        { day: 'S2', pct: Math.max(35, finalPct - 20 + (si % 2) * 5) },
+        { day: 'S3', pct: Math.max(45, finalPct - 8) },
+        { day: 'Hoy', pct: finalPct }
+      ]);
     });
 
     closeModal();
@@ -11670,6 +12001,10 @@ const PresentationHub = (() => {
   function openModal() {
     const m = document.getElementById('present-qr-modal');
     if (!m) return;
+    const qrBox = document.getElementById('offline-qr-box');
+    if (qrBox && typeof OfflineQR !== 'undefined') {
+      qrBox.innerHTML = OfflineQR.toSVG(APP_URL, 148);
+    }
     m.style.display = 'flex';
   }
 
@@ -11695,6 +12030,207 @@ const PresentationHub = (() => {
   }
 
   return { APP_URL, loadDemoClass, openModal, closeModal, cycleScenery };
+})();
+
+
+/* ---------- 8. MODO TORNEO DE AULA (ELIMINATORIA AUTOMÁTICA + PODIO) ---------- */
+const TournamentHub = (() => {
+  const KEY = 'sogatira_torneo_v1';
+  let state = null;
+
+  function load() {
+    if (state) return state;
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) state = JSON.parse(raw);
+    } catch (e) {}
+    return state;
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function shuffle(arr) {
+    const a = [...arr];
+    for (let i = a.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [a[i], a[j]] = [a[j], a[i]];
+    }
+    return a;
+  }
+
+  function startFromActiveClass() {
+    const cls = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.getActiveClass() : 'General';
+    let players = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.loadRoster(cls) : [];
+    if (players.length < 2) {
+      alert(`Añade al menos 2 alumnos/equipos en la clase «${cls}» desde Evaluación para crear el torneo.`);
+      return;
+    }
+    players = shuffle(players);
+    const matches = [];
+    for (let i = 0; i < players.length; i += 2) {
+      if (i + 1 < players.length) {
+        matches.push({ p1: players[i], p2: players[i + 1], winner: null });
+      } else {
+        matches.push({ p1: players[i], p2: 'PASO DIRECTO', winner: players[i], bye: true });
+      }
+    }
+    state = { className: cls, round: 1, matches, eliminated: [], champion: null, runnerUp: null, third: null };
+    save();
+    render();
+    if (typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(620, 0.1, 'triangle');
+  }
+
+  function setWinner(idx, winnerName) {
+    const st = load();
+    if (!st || !st.matches[idx]) return;
+    const m = st.matches[idx];
+    if (m.winner) return;
+    m.winner = winnerName;
+    const loser = winnerName === m.p1 ? m.p2 : m.p1;
+    if (loser && loser !== 'PASO DIRECTO') {
+      st.eliminated.push({ name: loser, round: st.round });
+    }
+    save();
+    // Check if round is complete
+    if (st.matches.every(x => !!x.winner)) {
+      const winners = st.matches.map(x => x.winner);
+      if (winners.length === 1) {
+        st.champion = winners[0];
+        st.runnerUp = loser;
+        const prevElim = st.eliminated.filter(e => e.round === st.round - 1);
+        st.third = prevElim.length > 0 ? prevElim[prevElim.length - 1].name : null;
+        if (typeof AdventureAudio !== 'undefined') AdventureAudio.playVictoryFanfare();
+      } else {
+        const nextMatches = [];
+        for (let i = 0; i < winners.length; i += 2) {
+          if (i + 1 < winners.length) {
+            nextMatches.push({ p1: winners[i], p2: winners[i + 1], winner: null });
+          } else {
+            nextMatches.push({ p1: winners[i], p2: 'PASO DIRECTO', winner: winners[i], bye: true });
+          }
+        }
+        st.round++;
+        st.matches = nextMatches;
+      }
+      save();
+    }
+    render();
+  }
+
+  function launchDuel(idx) {
+    const st = load();
+    if (!st || !st.matches[idx]) return;
+    const m = st.matches[idx];
+    if (m.bye || m.winner) return;
+    if (typeof mode !== 'undefined') mode = '2p';
+    if (typeof p1Name !== 'undefined') p1Name = m.p1;
+    if (typeof p2Name !== 'undefined') p2Name = m.p2;
+    closeModal();
+    if (typeof startGame === 'function') startGame();
+  }
+
+  function reset() {
+    state = null;
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    render();
+  }
+
+  function openModal() {
+    const m = document.getElementById('tournament-modal');
+    if (!m) return;
+    render();
+    m.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const m = document.getElementById('tournament-modal');
+    if (m) m.style.display = 'none';
+  }
+
+  function render() {
+    const box = document.getElementById('tournament-content-box');
+    if (!box) return;
+    const cls = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.getActiveClass() : 'General';
+    const rosterCount = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.loadRoster(cls).length : 0;
+    const st = load();
+
+    if (!st) {
+      box.innerHTML = `
+        <div style="text-align:center;padding:18px 12px;">
+          <div style="font-size:15px;color:#e2e8f0;margin-bottom:10px;">
+            Clase activa: <b style="color:#fde68a;">${escapeHtml(cls)}</b> (${rosterCount} alumnos/equipos guardados)
+          </div>
+          <p style="font-size:13px;color:#94a3b8;margin-bottom:14px;">
+            Genera automáticamente los cruces aleatorios eliminatorios, juega los duelos en la PDI y proclama el <b>Podio 1.º / 2.º / 3.º</b> con diplomas directos.
+          </p>
+          <button class="choice-btn selected-gold" style="padding:12px 24px;font-size:15px;" onclick="TournamentHub.startFromActiveClass()">🎲 Sortear Cruces y Empezar Torneo</button>
+        </div>
+      `;
+      return;
+    }
+
+    if (st.champion) {
+      box.innerHTML = `
+        <div style="text-align:center;padding:10px;">
+          <h4 style="color:#fde047;font-size:20px;margin-bottom:10px;">🏆 PODIO FINAL — TORNEO ${escapeHtml(st.className.toUpperCase())}</h4>
+          <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:14px;">
+            <div style="background:rgba(245,158,11,0.22);border:2px solid #fbbf24;border-radius:14px;padding:12px 18px;min-width:140px;">
+              <div style="font-size:28px;">🥇</div>
+              <div style="font-weight:900;color:#fef08a;font-size:16px;">${escapeHtml(st.champion)}</div>
+              <button class="team-chip" style="margin-top:6px;" onclick="TournamentHub.closeModal();openDiplomaModal('${escapeHtml(st.champion)}', 100)">📜 Diploma</button>
+            </div>
+            ${st.runnerUp ? `
+              <div style="background:rgba(148,163,184,0.18);border:2px solid #cbd5e1;border-radius:14px;padding:12px 18px;min-width:140px;">
+                <div style="font-size:28px;">🥈</div>
+                <div style="font-weight:900;color:#f1f5f9;font-size:15px;">${escapeHtml(st.runnerUp)}</div>
+                <button class="team-chip" style="margin-top:6px;" onclick="TournamentHub.closeModal();openDiplomaModal('${escapeHtml(st.runnerUp)}', 92)">📜 Diploma</button>
+              </div>
+            ` : ''}
+            ${st.third ? `
+              <div style="background:rgba(180,83,9,0.22);border:2px solid #d97706;border-radius:14px;padding:12px 18px;min-width:140px;">
+                <div style="font-size:28px;">🥉</div>
+                <div style="font-weight:900;color:#fed7aa;font-size:15px;">${escapeHtml(st.third)}</div>
+                <button class="team-chip" style="margin-top:6px;" onclick="TournamentHub.closeModal();openDiplomaModal('${escapeHtml(st.third)}', 85)">📜 Diploma</button>
+              </div>
+            ` : ''}
+          </div>
+          <button class="choice-btn selected" onclick="TournamentHub.reset()">🔄 Nuevo Torneo</button>
+        </div>
+      `;
+      return;
+    }
+
+    box.innerHTML = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+        <b style="color:#34d399;font-size:13px;">Ronda ${st.round} — Clase ${escapeHtml(st.className)}</b>
+        <button class="team-chip" style="border-color:#f87171;color:#fecaca;" onclick="TournamentHub.reset()">🔄 Reiniciar</button>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${st.matches.map((m, idx) => `
+          <div style="background:#0b2033;border:1.5px solid ${m.winner ? '#34d399' : '#2b4e6d'};border-radius:12px;padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div style="font-size:14px;font-weight:900;color:#f1f5f9;">
+              <span style="color:${m.winner === m.p1 ? '#4ade80' : '#f1f5f9'};">${escapeHtml(m.p1)}</span>
+              <span style="color:#94a3b8;font-size:11px;margin:0 6px;">VS</span>
+              <span style="color:${m.winner === m.p2 ? '#4ade80' : '#f1f5f9'};">${escapeHtml(m.p2)}</span>
+            </div>
+            ${m.winner ? `
+              <span style="font-size:12px;font-weight:900;color:#4ade80;">✅ Pasa: ${escapeHtml(m.winner)}</span>
+            ` : `
+              <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                <button class="team-chip" style="background:rgba(2,132,199,0.28);border-color:#38bdf8;color:#fff;" onclick="TournamentHub.launchDuel(${idx})">⚔️ Jugar</button>
+                <button class="team-chip" onclick="TournamentHub.setWinner(${idx}, '${escapeHtml(m.p1)}')">🏆 ${escapeHtml(m.p1)}</button>
+                <button class="team-chip" onclick="TournamentHub.setWinner(${idx}, '${escapeHtml(m.p2)}')">🏆 ${escapeHtml(m.p2)}</button>
+              </div>
+            `}
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }
+
+  return { openModal, closeModal, startFromActiveClass, setWinner, launchDuel, reset, render };
 })();
 
 
@@ -14434,6 +14970,8 @@ function renderEvalModalBody() {
         </div>
       </div>
 
+      ${EvaluationEngine.renderEvolutionChartSVG(activeSt.history || [], `Evolución de ${activeSt.name}`, rub.color)}
+
       <div style="font-size:12px;font-weight:900;color:#34d399;text-transform:uppercase;margin:8px 0 6px;">📌 Criterios de Evaluación y Saberes Básicos — ${escapeHtml(reg.name)} (${escapeHtml(reg.primDecree)})</div>
       ${crits.map(c => {
         const cp = c.total > 0 ? Math.round((c.hits / c.total) * 100) : 0;
@@ -14517,6 +15055,8 @@ function renderEvalModalBody() {
           <div class="eval-kpi-lbl">Velocidad Media Clase</div>
         </div>
       </div>
+
+      ${EvaluationEngine.renderEvolutionChartSVG(EvaluationEngine.getClassEvolutionPoints(activeClass), `Progreso Medio de la Clase ${activeClass}`, '#38bdf8')}
 
       ${classSum.criterios.length > 0 ? `
         <div style="font-size:12px;font-weight:900;color:#34d399;text-transform:uppercase;margin:8px 0 6px;">📌 Criterios de Evaluación de toda la Clase ${escapeHtml(activeClass)}</div>

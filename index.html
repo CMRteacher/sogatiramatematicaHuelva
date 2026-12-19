@@ -3586,7 +3586,7 @@ body[data-fontsize="xlarge"] .ans-btn {
         </div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-        <button class="choice-btn selected-gold" style="flex:1.5;min-width:200px;" onclick="PresentationHub.loadDemoClass()">📊 Cargar Clase Demo 3ºA (Jurado)</button>
+        <button class="choice-btn selected-gold" style="flex:1.5;min-width:200px;" onclick="PresentationHub.loadDemoClass()">📊 Ver Clase de Ejemplo (Demo)</button>
         <button class="choice-btn" style="flex:1;min-width:120px;" onclick="PresentationHub.closeModal()">Cerrar</button>
       </div>
     </div>
@@ -9585,9 +9585,28 @@ const EvaluationEngine = (() => {
     return clean;
   }
 
+  function autoRemoveDemoClassIfPresent(exceptClass) {
+    const demoCls = 'Demo 3ºA';
+    if (exceptClass === demoCls) return;
+    const map = loadClassesMap();
+    if (!map[demoCls]) return;
+    delete map[demoCls];
+    saveClassesMap(map);
+    const store = loadStore();
+    let changed = false;
+    Object.keys(store.students).forEach(sk => {
+      if ((store.students[sk].className || DEFAULT_CLASS) === demoCls) {
+        delete store.students[sk];
+        changed = true;
+      }
+    });
+    if (changed) saveStore(store);
+  }
+
   function createClass(className) {
     const clean = String(className || '').trim();
     if (!clean) return null;
+    autoRemoveDemoClassIfPresent(clean);
     const map = loadClassesMap();
     if (!map[clean]) {
       map[clean] = { name: clean, roster: [], createdAt: Date.now() };
@@ -9699,6 +9718,7 @@ const EvaluationEngine = (() => {
 
   function addRosterBulk(rawText, className = null) {
     const cls = className || getActiveClass();
+    autoRemoveDemoClassIfPresent(cls);
     const tokens = String(rawText || '')
       .split(/[,;\n|\t]+/)
       .map(s => s.trim())
@@ -11958,7 +11978,7 @@ const SdAHub = (() => {
 })();
 
 
-/* ---------- 7. MODO DEMO PRESENTACIÓN Y CÓDIGO QR PARA EL JURADO ---------- */
+/* ---------- 7. CLASE DE EJEMPLO (DEMO) Y CÓDIGO QR OFFLINE ---------- */
 const PresentationHub = (() => {
   const APP_URL = 'https://cmrteacher.github.io/sogatiramatematicaHuelva/';
 

@@ -1694,79 +1694,128 @@ body.is-fullscreen-fit:not(.in-game) header {
   padding: 6px 14px;
 }
 
-/* DURING GAMEPLAY IN FULLSCREEN: ONLY QUESTION + ANSWER OPTIONS! 100% CLEAN, ZERO OVERLAP */
+/* DURING GAMEPLAY IN FULLSCREEN:
+   - Normal modes (1P, Duelo 2J, Coop): COMPACT SOGATIRA ARENA ALWAYS VISIBLE ON TOP + CLEAN QUESTION CARDS BELOW!
+   - Calm NEAE modes (TEA, Discapacidad, Auditiva): ONLY QUESTION + ANSWERS (zero sensory interference) */
 body.is-fullscreen-fit.in-game header,
 body.is-fullscreen-fit.in-game .timer-wrap,
-body.is-fullscreen-fit.in-game .arena-container,
 body.is-fullscreen-fit.in-game .profe-perch-bar {
+  display: none !important;
+}
+
+body.is-fullscreen-fit.in-game[data-neae="tea"] .arena-container,
+body.is-fullscreen-fit.in-game[data-neae="discap"] .arena-container,
+body.is-fullscreen-fit.in-game[data-neae="auditiva"] .arena-container {
   display: none !important;
 }
 
 body.is-fullscreen-fit.in-game #app-shell {
   height: 100dvh;
   max-height: 100dvh;
-  padding: 14px 20px 52px;
-  gap: 0;
-  justify-content: center;
+  padding: 10px 16px 46px;
+  gap: 8px;
+  justify-content: flex-start;
   align-items: center;
   overflow: hidden;
 }
 
 body.is-fullscreen-fit.in-game .game-area {
   width: 100%;
-  max-width: 1440px;
+  max-width: 1520px;
   height: 100%;
-  justify-content: center;
-  align-items: center;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  align-items: stretch;
+  gap: 10px;
+}
+
+body.is-fullscreen-fit.in-game .arena-container {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 6px 12px 6px;
+  border-radius: 16px;
+  margin-bottom: 0;
+}
+
+body.is-fullscreen-fit.in-game .arena-3d-stage {
+  height: clamp(104px, 19vh, 152px) !important;
+}
+
+body.is-fullscreen-fit.in-game .teams-header {
+  margin-bottom: 2px;
+  font-size: 13px;
+}
+
+body.is-fullscreen-fit.in-game .arena-footer-bar {
+  margin-top: 3px;
+}
+
+body.is-fullscreen-fit.in-game #rope-score-status {
+  margin-top: 2px !important;
+  font-size: 11px;
 }
 
 body.is-fullscreen-fit.in-game .play-layout {
   width: 100%;
-  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
   align-items: stretch;
-  gap: 16px;
+  gap: 12px;
+}
+
+/* ALWAYS side-by-side 2 columns for Duelo 2J in fullscreen on iPad / PDI / PC! */
+body.is-fullscreen-fit.in-game .play-layout.duel {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
 }
 
 body.is-fullscreen-fit.in-game .player-card {
   height: 100%;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 18px 24px;
-  border-radius: 24px;
-  gap: 12px;
-  overflow: hidden;
+  padding: 10px 14px;
+  border-radius: 20px;
+  gap: 8px;
+  overflow-y: auto;
 }
 
 body.is-fullscreen-fit.in-game .q-box {
-  flex: 1.15;
+  flex: 1 1 auto;
   min-height: 0;
   margin-bottom: 0;
-  padding: 14px 20px;
-  gap: 10px;
+  padding: 8px 10px;
+  gap: 5px;
+  justify-content: center;
   overflow-y: auto;
 }
 
 body.is-fullscreen-fit.in-game .q-visual {
-  font-size: clamp(28px, 4.2vh, 52px);
+  font-size: clamp(20px, 2.8vh, 34px);
+  line-height: 1.15;
 }
 
 body.is-fullscreen-fit.in-game .q-text {
-  font-size: clamp(20px, 3vh, 36px);
-  line-height: 1.3;
+  font-size: clamp(14px, 2vh, 23px);
+  line-height: 1.22;
 }
 
 body.is-fullscreen-fit.in-game .ans-grid {
-  flex: 1;
-  gap: 14px;
-  align-content: stretch;
+  flex: 0 0 auto;
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 8px;
 }
 
 body.is-fullscreen-fit.in-game .ans-btn {
-  height: 100%;
-  min-height: 76px;
-  font-size: clamp(24px, 3.6vh, 44px);
-  padding: 12px;
+  height: auto;
+  min-height: clamp(50px, 8.5vh, 72px);
+  font-size: clamp(18px, 2.7vh, 30px);
+  padding: 8px 6px;
 }
 
 body.is-fullscreen-fit.in-game #fab-fullscreen {
@@ -1775,6 +1824,59 @@ body.is-fullscreen-fit.in-game #fab-fullscreen {
   padding: 6px 13px;
   font-size: 12px;
   opacity: 0.88;
+}
+
+/* Crisp automatic question illustration strip */
+.q-auto-illus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  background: rgba(15, 38, 60, 0.72);
+  border: 1.5px solid rgba(56, 189, 248, 0.28);
+}
+
+.q-illus-group {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 3px;
+  max-width: 170px;
+}
+
+.q-illus-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  display: inline-block;
+  box-shadow: inset -2px -2px 3px rgba(0,0,0,0.35), inset 2px 2px 3px rgba(255,255,255,0.45);
+}
+
+.q-illus-dot.is-crossed {
+  opacity: 0.35;
+  text-decoration: line-through;
+  position: relative;
+  border: 1.5px solid #fb7185;
+}
+
+.q-illus-scene {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fde68a;
+}
+
+.q-illus-emoji-lg {
+  font-size: 30px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.45));
 }
 
 /* Zero overlap for calm NEAE modes even outside Fullscreen */
@@ -6547,6 +6649,228 @@ const NEAEVisuals = (() => {
     renderShapeCard,
     renderMiniRow
   };
+})();
+
+
+/* =========================================================================
+   AUTOMATIC PICTORIAL / SVG VISUAL ILLUSTRATIONS FOR ALL GRADES (1º–6º)
+   Gives young learners (and upper grades) clear context-matched drawings!
+   ========================================================================= */
+const QuestionVisuals = (() => {
+  function strip(s) {
+    return String(s || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+
+  function renderFractionSVG(num, den) {
+    const safeD = Math.max(2, Math.min(12, den));
+    const safeN = Math.max(0, Math.min(safeD, num));
+    const w = 168, h = 34, cellW = w / safeD;
+    let rects = '';
+    for (let i = 0; i < safeD; i++) {
+      rects += `<rect x="${(i * cellW + 1).toFixed(1)}" y="3" width="${(cellW - 2).toFixed(1)}" height="${h - 6}" rx="4" fill="${i < safeN ? '#38bdf8' : '#1e293b'}" stroke="#7dd3fc" stroke-width="1.4"/>`;
+    }
+    return `<div class="q-auto-illus"><svg viewBox="0 0 ${w} ${h}" width="168" height="34">${rects}</svg><b style="color:#fde68a;font-size:13px;">${safeN}/${safeD}</b></div>`;
+  }
+
+  function renderPercentSVG(pct) {
+    const p = Math.max(0, Math.min(100, pct));
+    return `<div class="q-auto-illus">
+      <svg viewBox="0 0 180 26" width="180" height="26">
+        <rect x="2" y="4" width="176" height="18" rx="9" fill="#1e293b" stroke="#64748b" stroke-width="1.6"/>
+        <rect x="4" y="6" width="${Math.max(4, (172 * p) / 100)}" height="14" rx="7" fill="#10b981"/>
+        <text x="90" y="17" text-anchor="middle" font-size="11" font-weight="900" fill="#ffffff">${p}%</text>
+      </svg>
+    </div>`;
+  }
+
+  function renderMulArraySVG(a, b) {
+    const rows = Math.min(a, 6);
+    const cols = Math.min(b, 8);
+    const r = 5.5, gap = 15;
+    const w = cols * gap + 10, h = rows * gap + 10;
+    let dots = '';
+    for (let i = 0; i < rows; i++) {
+      for (let j = 0; j < cols; j++) {
+        dots += `<circle cx="${j * gap + 12}" cy="${i * gap + 12}" r="${r}" fill="${i % 2 === 0 ? '#fbbf24' : '#38bdf8'}" stroke="#fff" stroke-width="0.8"/>`;
+      }
+    }
+    return `<div class="q-auto-illus"><svg viewBox="0 0 ${w} ${h}" width="${Math.min(150, w)}" height="${Math.min(92, h)}">${dots}</svg><span style="font-size:11.5px;color:#cbd5e1;font-weight:800;">${a} filas × ${b}</span></div>`;
+  }
+
+  function renderDotSumSub(a, b, isSub) {
+    // For numbers > 16, show crisp ABN Base-10 rods (decenas) + unit dots!
+    if (a > 16 || b > 16) {
+      const renderBase10 = (n, col) => {
+        const tens = Math.min(Math.floor(n / 10), 5);
+        const units = n % 10;
+        const rods = Array(tens).fill(`<span style="display:inline-block;width:9px;height:28px;border-radius:4px;background:${col};border:1px solid rgba(255,255,255,0.65);box-shadow:0 2px 4px rgba(0,0,0,0.35);"></span>`).join('');
+        const dots = Array(units).fill(`<span class="q-illus-dot" style="width:10px;height:10px;background:${col};"></span>`).join('');
+        return `<span style="display:inline-flex;align-items:flex-end;gap:3px;">${rods}${units ? `<span style="display:inline-flex;flex-wrap:wrap;gap:2px;max-width:44px;margin-left:3px;">${dots}</span>` : ''}</span>`;
+      };
+      if (a <= 59 && b <= 59) {
+        return `<div class="q-auto-illus">${renderBase10(a, isSub ? '#38bdf8' : '#34d399')}<b style="color:#fde68a;font-size:18px;">${isSub ? '−' : '+'}</b>${renderBase10(b, isSub ? '#fb7185' : '#fbbf24')}</div>`;
+      }
+      return '';
+    }
+    if (!isSub) {
+      const g1 = Array(a).fill('<span class="q-illus-dot" style="background:#34d399;"></span>').join('');
+      const g2 = Array(b).fill('<span class="q-illus-dot" style="background:#fbbf24;"></span>').join('');
+      return `<div class="q-auto-illus"><div class="q-illus-group">${g1}</div><b style="color:#fde68a;font-size:16px;">+</b><div class="q-illus-group">${g2}</div></div>`;
+    }
+    const kept = Math.max(0, a - b);
+    const rem = Math.min(a, b);
+    const g1 = Array(kept).fill('<span class="q-illus-dot" style="background:#38bdf8;"></span>').join('');
+    const g2 = Array(rem).fill('<span class="q-illus-dot is-crossed" style="background:#fb7185;"></span>').join('');
+    return `<div class="q-auto-illus"><div class="q-illus-group">${g1}${g2}</div><span style="font-size:11.5px;color:#fca5a5;font-weight:800;">(tachamos ${rem})</span></div>`;
+  }
+
+  function renderDivBasketsSVG(div) {
+    const count = Math.min(Math.max(2, div), 6);
+    const items = Array(count).fill('<svg viewBox="0 0 32 24" width="28" height="22"><path d="M4 9 H28 L24 21 H8 Z" fill="#d97706" stroke="#fde68a" stroke-width="1.6"/><path d="M8 9 C8 3, 24 3, 24 9" fill="none" stroke="#fde68a" stroke-width="2"/></svg>').join('');
+    return `<div class="q-auto-illus">${items}<span style="font-size:11.5px;color:#fde68a;font-weight:800;">Repartir en ${div} grupos</span></div>`;
+  }
+
+  function renderGeometrySVG(txt) {
+    const low = txt.toLowerCase();
+    if (low.includes('triángulo') || low.includes('triangulo')) {
+      return `<div class="q-auto-illus"><svg viewBox="0 0 64 52" width="56" height="44"><polygon points="32,4 58,48 6,48" fill="rgba(56,189,248,0.28)" stroke="#38bdf8" stroke-width="3"/></svg><span class="q-illus-scene">Triángulo</span></div>`;
+    }
+    if (low.includes('cuadrado')) {
+      return `<div class="q-auto-illus"><svg viewBox="0 0 56 56" width="46" height="46"><rect x="6" y="6" width="44" height="44" rx="4" fill="rgba(52,211,153,0.26)" stroke="#34d399" stroke-width="3"/></svg><span class="q-illus-scene">Cuadrado</span></div>`;
+    }
+    if (low.includes('rectángulo') || low.includes('rectangulo') || low.includes('patio') || low.includes('sendero') || low.includes('jardín')) {
+      return `<div class="q-auto-illus"><svg viewBox="0 0 92 52" width="76" height="42"><rect x="4" y="6" width="84" height="40" rx="4" fill="rgba(251,191,36,0.22)" stroke="#fbbf24" stroke-width="3"/></svg><span class="q-illus-scene">Rectángulo</span></div>`;
+    }
+    if (low.includes('pentágono') || low.includes('pentagono')) {
+      return `<div class="q-auto-illus"><svg viewBox="0 0 64 58" width="50" height="45"><polygon points="32,4 58,22 48,54 16,54 6,22" fill="rgba(167,139,250,0.25)" stroke="#a78bfa" stroke-width="3"/></svg><span class="q-illus-scene">5 lados</span></div>`;
+    }
+    if (low.includes('hexágono') || low.includes('hexagono')) {
+      return `<div class="q-auto-illus"><svg viewBox="0 0 64 58" width="50" height="45"><polygon points="18,4 46,4 60,29 46,54 18,54 4,29" fill="rgba(244,114,182,0.24)" stroke="#f472b6" stroke-width="3"/></svg><span class="q-illus-scene">6 lados</span></div>`;
+    }
+    if (low.includes('ángulo recto')) {
+      return `<div class="q-auto-illus"><svg viewBox="0 0 58 50" width="52" height="44"><path d="M10 6 V44 H52" fill="none" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/><rect x="10" y="32" width="12" height="12" fill="rgba(251,191,36,0.3)" stroke="#fbbf24" stroke-width="2"/></svg><span class="q-illus-scene">Ángulo recto</span></div>`;
+    }
+    return '';
+  }
+
+  function renderThematicScene(txt) {
+    const low = txt.toLowerCase();
+    const map = [
+      ['lince', '🐆', 'Lince Ibérico de Doñana'],
+      ['flamenco', '🦩', 'Flamencos del Odiel'],
+      ['fresa', '🍓', 'Fresas de Huelva'],
+      ['arándano', '🫐', 'Arándanos de Moguer'],
+      ['naranja', '🍊', 'Naranjas de Huelva'],
+      ['castaña', '🌰', 'Castañas de Aracena'],
+      ['camaleón', '🦎', 'Camaleón del pinar'],
+      ['jabalí', '🐗', 'Jabalí de la Sierra'],
+      ['ciervo', '🦌', 'Ciervos de Doñana'],
+      ['águila', '🦅', 'Águila Imperial'],
+      ['concha', '🐚', 'Conchas de Mazagón'],
+      ['cangrejo', '🦀', 'Cangrejos de la costa'],
+      ['galápago', '🐢', 'Galápagos de la laguna'],
+      ['tortuga', '🐢', 'Tortugas de El Portil'],
+      ['pez', '🐟', 'Peces de la Ría'],
+      ['sardina', '🐟', 'Pesca de Isla Cristina'],
+      ['barco', '⛵', 'Barcos de la Ría'],
+      ['velero', '⛵', 'Velero en la Ría'],
+      ['tren', '🚂', 'Tren minero / viaje'],
+      ['autobús', '🚌', 'Excursión escolar'],
+      ['libro', '📚', 'Biblioteca escolar'],
+      ['cuento', '📚', 'Cuentos del aula'],
+      ['miel', '🍯', 'Miel de la Sierra'],
+      ['abeja', '🐝', 'Abejas polinizadoras'],
+      ['pino', '🌲', 'Pinares de Huelva'],
+      ['encina', '🌳', 'Dehesa de encinas'],
+      ['huerto', '🌱', 'Huerto escolar'],
+      ['euro', '💶', 'Euros en la vida diaria'],
+      ['billete', '💶', 'Dinero y cambio'],
+      ['€', '💶', 'Euros'],
+      ['reloj', '🕒', 'El reloj'],
+      ['hora', '🕒', 'Tiempo y horas']
+    ];
+    for (const [kw, emo, label] of map) {
+      if (low.includes(kw)) {
+        return `<div class="q-auto-illus"><span class="q-illus-scene"><span class="q-illus-emoji-lg">${emo}</span><span>${label}</span></span></div>`;
+      }
+    }
+    return '';
+  }
+
+  function decorate(q) {
+    if (!q) return '';
+    const rawVis = String(q.visual || '');
+    // Skip if already contains rich inline SVG or NEAE clean card or emoji row
+    if (rawVis.includes('<svg') || rawVis.includes('neae-clean-card') || rawVis.includes('abn-visual-container')) {
+      return '';
+    }
+    const vis = strip(rawVis);
+    const txt = strip(q.text);
+    const combined = `${vis} ${txt}`;
+
+    // 1. Percentages
+    const mPct = combined.match(/(\d+)\s*%/);
+    if (mPct) return renderPercentSVG(parseInt(mPct[1], 10));
+
+    // 2. Fractions
+    const mFrac = combined.match(/\b(\d+)\s*\/\s*(\d+)\b/);
+    if (mFrac) return renderFractionSVG(parseInt(mFrac[1], 10), parseInt(mFrac[2], 10));
+
+    // 3. Geometry figures
+    const geo = renderGeometrySVG(combined);
+    if (geo) return geo;
+
+    // 4. Analog clock for exact hours
+    const mClk = combined.match(/\b(1[0-2]|[1-9]):00\b/);
+    if (mClk && typeof NEAEVisuals !== 'undefined' && NEAEVisuals.renderClockSVG) {
+      return `<div class="q-auto-illus">${NEAEVisuals.renderClockSVG(parseInt(mClk[1], 10), false)}</div>`;
+    }
+
+    // 5. Pure visual sum/sub for smaller numbers (super helpful for 1º & 2º Primaria!)
+    const mAdd = vis.match(/^(\d+)\s*(?:➕|\+)\s*(\d+)$/);
+    if (mAdd) return renderDotSumSub(parseInt(mAdd[1], 10), parseInt(mAdd[2], 10), false);
+    const mSub = vis.match(/^(\d+)\s*(?:➖|-)\s*(\d+)$/);
+    if (mSub) return renderDotSumSub(parseInt(mSub[1], 10), parseInt(mSub[2], 10), true);
+
+    // 6. Multiplication dot array (rows × cols)
+    const mMul = vis.match(/^(\d+)\s*(?:✖\uFE0F?|×|x)\s*(\d+)$/i);
+    if (mMul) return renderMulArraySVG(parseInt(mMul[1], 10), parseInt(mMul[2], 10));
+
+    // 7. Division sharing baskets
+    const mDiv = vis.match(/^(\d+)\s*÷\s*(\d+)$/);
+    if (mDiv) return renderDivBasketsSVG(parseInt(mDiv[2], 10));
+
+    // 7b. Equal boxes/groups ("3 cajas × 5")
+    const mBox = vis.match(/(\d+)\s*cajas?\s*(?:✖\uFE0F?|×|x)\s*(\d+)/i);
+    if (mBox) {
+      const nBox = Math.min(Math.max(2, parseInt(mBox[1], 10)), 5);
+      const per = Math.min(parseInt(mBox[2], 10), 6);
+      const boxesHtml = Array(nBox).fill(
+        `<span style="display:inline-flex;flex-wrap:wrap;gap:2px;width:28px;padding:3px;border-radius:6px;border:1.8px solid #fbbf24;background:rgba(245,158,11,0.16);justify-content:center;">${Array(per).fill('<span class="q-illus-dot" style="width:6px;height:6px;background:#fde047;"></span>').join('')}</span>`
+      ).join('');
+      return `<div class="q-auto-illus">${boxesHtml}</div>`;
+    }
+
+    // 7c. Number series stepping stones ("4 ➔ 6 ➔ 8 ➔ ?")
+    if (vis.includes('➔') || vis.includes('→')) {
+      return `<div class="q-auto-illus"><svg viewBox="0 0 170 28" width="160" height="26"><path d="M12 22 Q45 4 78 22 Q111 4 144 22" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 3"/><circle cx="12" cy="22" r="4.5" fill="#34d399"/><circle cx="78" cy="22" r="4.5" fill="#fbbf24"/><circle cx="144" cy="22" r="4.5" fill="#fb7185"/></svg><span style="font-size:11px;color:#7dd3fc;font-weight:800;">Saltos iguales</span></div>`;
+    }
+
+    // 8. Thematic illustration for word problems & daily life
+    const themed = renderThematicScene(combined);
+    if (themed) return themed;
+
+    // 9. Clean fallback math badge so every question has a visual anchor
+    if (vis.includes('+') || vis.includes('➕')) {
+      return `<div class="q-auto-illus"><span class="q-illus-scene"><span class="q-illus-emoji-lg">➕</span><span>Suma</span></span></div>`;
+    }
+    if (vis.includes('−') || vis.includes('➖')) {
+      return `<div class="q-auto-illus"><span class="q-illus-scene"><span class="q-illus-emoji-lg">➖</span><span>Resta</span></span></div>`;
+    }
+    return '';
+  }
+
+  return { decorate };
 })();
 
 
@@ -13885,6 +14209,7 @@ function loadQuestion(pId) {
           </div>
         </div>
         <div class="q-box">
+          ${typeof QuestionVisuals !== 'undefined' ? QuestionVisuals.decorate(q) : ''}
           <div class="q-visual">${q.visual}</div>
           <div class="q-text">${escapeHtml(q.text)}</div>
         </div>
@@ -13915,6 +14240,7 @@ function loadQuestion(pId) {
           </div>
         </div>
         <div class="q-box">
+          ${typeof QuestionVisuals !== 'undefined' ? QuestionVisuals.decorate(q) : ''}
           <div class="q-visual">${q.visual}</div>
           <div class="q-text">${escapeHtml(q.text)}</div>
         </div>
@@ -13964,6 +14290,7 @@ function loadQuestion(pId) {
       </div>
     </div>
     <div class="q-box">
+      ${typeof QuestionVisuals !== 'undefined' ? QuestionVisuals.decorate(q) : ''}
       <div class="q-visual">${q.visual}</div>
       <div class="q-text">${escapeHtml(q.text)}</div>
     </div>

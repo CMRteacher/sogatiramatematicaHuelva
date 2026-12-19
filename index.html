@@ -2802,6 +2802,96 @@ body.is-pwa-standalone #fab-profe-icon {
   justify-content: center;
   flex-shrink: 0;
 }
+
+
+/* =========================================================================
+   CLASS ROSTER SCROLL, DUEL 2P SLOT SELECTION & FULL-CLASS EVALUATION
+   ========================================================================= */
+.menu-class-select {
+  background: #071521;
+  color: #a7f3d0;
+  border: 1.5px solid rgba(52, 211, 153, 0.55);
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  max-width: 130px;
+}
+
+.saved-team-meta {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+
+.saved-team-chips-scroll {
+  max-height: 114px;
+  overflow-y: auto;
+  padding: 4px 6px 4px 2px;
+  border-radius: 12px;
+  background: rgba(5, 16, 26, 0.55);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.team-chip.chip-p1 {
+  background: rgba(16, 185, 129, 0.34);
+  border-color: #4ade80;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(74, 222, 128, 0.45);
+}
+
+.team-chip.chip-p2 {
+  background: rgba(244, 63, 94, 0.34);
+  border-color: #fb7185;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(251, 113, 133, 0.45);
+}
+
+.chip-tag-1 {
+  background: #16a34a;
+  color: #fff;
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 6px;
+}
+
+.chip-tag-2 {
+  background: #e11d48;
+  color: #fff;
+  font-size: 9px;
+  padding: 1px 4px;
+  border-radius: 6px;
+}
+
+.duel-slot-active-1 .input-box {
+  border-color: #4ade80 !important;
+  box-shadow: 0 0 14px rgba(74, 222, 128, 0.45) !important;
+}
+
+.duel-slot-active-2 .input-box {
+  border-color: #fb7185 !important;
+  box-shadow: 0 0 14px rgba(251, 113, 133, 0.45) !important;
+}
+
+.slot-pill {
+  font-size: 9.5px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  color: #cbd5e1;
+}
+
+.slot-pill.active-1 {
+  background: #16a34a;
+  color: #fff;
+}
+
+.slot-pill.active-2 {
+  background: #e11d48;
+  color: #fff;
+}
   </style>
 </head>
 <body>
@@ -3055,9 +3145,10 @@ body.is-pwa-standalone #fab-profe-icon {
       <div class="records-scroll" id="eval-content-box" style="max-height:48vh;padding:10px;text-align:left;"></div>
 
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <button class="choice-btn" style="flex:1;min-width:100px;" onclick="closeEvalModal()">Cerrar</button>
-        <button class="choice-btn selected" id="btn-eval-csv" style="flex:1.4;min-width:170px;" onclick="EvaluationEngine.exportCSV()">📊 Exportar Excel / Séneca (CSV)</button>
-        <button class="choice-btn selected-gold" style="flex:1.4;min-width:170px;" onclick="printEvalReport()">🖨️ Imprimir Informe Oficial (A4)</button>
+        <button class="choice-btn" style="flex:0.8;min-width:92px;" onclick="closeEvalModal()">Cerrar</button>
+        <button class="choice-btn selected" id="btn-eval-csv" style="flex:1.2;min-width:155px;" onclick="EvaluationEngine.exportCSV()">📊 Exportar Excel / Séneca (CSV)</button>
+        <button class="choice-btn selected-gold" style="flex:1.3;min-width:165px;" onclick="printEvalClassReport()">🖨️ Informe Clase Completa (A4)</button>
+        <button class="choice-btn" id="btn-eval-print-indiv" style="flex:1.1;min-width:140px;background:linear-gradient(180deg,#0284c7,#0369a1);border-color:#7dd3fc;color:#fff;" onclick="printEvalIndividualReport()">👤 Informe Individual</button>
         <button class="choice-btn" style="background:#7f1d1d;border-color:#ef4444;color:#fecaca;" onclick="confirmClearEval()">🗑️ Limpiar</button>
       </div>
     </div>
@@ -8335,7 +8426,10 @@ const PrintEngine = (() => {
 const EvaluationEngine = (() => {
   const STORAGE_KEY = 'sogatira_evaluacion_lomloe_andalucia_v1';
   const ROSTER_KEY  = 'sogatira_alumnado_iniciales_v1';
+  const CLASSES_KEY = 'sogatira_clases_v1';
+  const ACTIVE_CLASS_KEY = 'sogatira_clase_activa_v1';
   const REGION_KEY  = 'sogatira_ccaa_config_v1';
+  const DEFAULT_CLASS = 'General';
 
   // All 17 Spanish Autonomous Communities + Ceuta & Melilla (Official LOMLOE Decrees)
   const CCAA_CATALOG = {
@@ -8722,15 +8816,140 @@ const EvaluationEngine = (() => {
     return { code: 'IN', label: 'Insuficiente', color: '#ef4444', bg: 'rgba(239,68,68,0.2)', note: 'Requiere refuerzo' };
   }
 
+  function loadClassesMap() {
+    let map = null;
+    try {
+      const raw = localStorage.getItem(CLASSES_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) map = parsed;
+      }
+    } catch (e) {}
+    if (!map || Object.keys(map).length === 0) {
+      map = {};
+      let legacyRoster = [];
+      try {
+        const rawOld = localStorage.getItem(ROSTER_KEY);
+        if (rawOld) {
+          const arr = JSON.parse(rawOld);
+          if (Array.isArray(arr)) legacyRoster = arr.map(x => String(x || '').trim()).filter(Boolean);
+        }
+      } catch (e) {}
+      map[DEFAULT_CLASS] = { name: DEFAULT_CLASS, roster: legacyRoster, createdAt: Date.now() };
+      saveClassesMap(map);
+    }
+    // Ensure every class entry has a valid name and roster array
+    Object.keys(map).forEach(k => {
+      if (!map[k] || typeof map[k] !== 'object') {
+        map[k] = { name: k, roster: [], createdAt: Date.now() };
+      } else {
+        if (!map[k].name) map[k].name = k;
+        if (!Array.isArray(map[k].roster)) map[k].roster = [];
+      }
+    });
+    return map;
+  }
+
+  function saveClassesMap(map) {
+    try { localStorage.setItem(CLASSES_KEY, JSON.stringify(map)); } catch (e) {}
+  }
+
+  function getClasses() {
+    return Object.keys(loadClassesMap()).sort((a, b) => {
+      if (a === DEFAULT_CLASS) return -1;
+      if (b === DEFAULT_CLASS) return 1;
+      return a.localeCompare(b, 'es', { numeric: true });
+    });
+  }
+
+  function getActiveClass() {
+    const map = loadClassesMap();
+    try {
+      const saved = localStorage.getItem(ACTIVE_CLASS_KEY);
+      if (saved && map[saved]) return saved;
+    } catch (e) {}
+    const list = getClasses();
+    return list[0] || DEFAULT_CLASS;
+  }
+
+  function setActiveClass(className) {
+    const clean = String(className || '').trim();
+    if (!clean) return getActiveClass();
+    const map = loadClassesMap();
+    if (!map[clean]) {
+      map[clean] = { name: clean, roster: [], createdAt: Date.now() };
+      saveClassesMap(map);
+    }
+    try { localStorage.setItem(ACTIVE_CLASS_KEY, clean); } catch (e) {}
+    return clean;
+  }
+
+  function createClass(className) {
+    const clean = String(className || '').trim();
+    if (!clean) return null;
+    const map = loadClassesMap();
+    if (!map[clean]) {
+      map[clean] = { name: clean, roster: [], createdAt: Date.now() };
+      saveClassesMap(map);
+    }
+    setActiveClass(clean);
+    return clean;
+  }
+
+  function deleteClass(className) {
+    const map = loadClassesMap();
+    const keys = Object.keys(map);
+    if (keys.length <= 1) return false;
+    if (!map[className]) return false;
+    delete map[className];
+    saveClassesMap(map);
+    // Also remove students belonging exclusively to deleted class? Keep safe: only remove if exact class match
+    const store = loadStore();
+    let changed = false;
+    Object.keys(store.students).forEach(sk => {
+      if ((store.students[sk].className || DEFAULT_CLASS) === className) {
+        delete store.students[sk];
+        changed = true;
+      }
+    });
+    if (changed) saveStore(store);
+    if (getActiveClass() === className) {
+      setActiveClass(getClasses()[0] || DEFAULT_CLASS);
+    }
+    return true;
+  }
+
+  function studentStorageKey(name, className) {
+    return `${normKey(className || DEFAULT_CLASS)}::${normKey(name)}`;
+  }
+
   function loadStore() {
+    let data = { students: {} };
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && typeof parsed === 'object') return parsed;
+        if (parsed && typeof parsed === 'object' && parsed.students && typeof parsed.students === 'object') {
+          data = parsed;
+        }
       }
     } catch (e) {}
-    return { students: {} };
+    // Migrate legacy flat keys (without ::) cleanly into DEFAULT_CLASS
+    let migrated = false;
+    const nextStudents = {};
+    Object.entries(data.students).forEach(([k, st]) => {
+      if (!st || typeof st !== 'object') return;
+      const cls = st.className || DEFAULT_CLASS;
+      const targetKey = k.includes('::') ? k : studentStorageKey(st.name || k, cls);
+      st.className = cls;
+      if (targetKey !== k) migrated = true;
+      nextStudents[targetKey] = st;
+    });
+    if (migrated) {
+      data.students = nextStudents;
+      saveStore(data);
+    }
+    return data;
   }
 
   function saveStore(data) {
@@ -8739,36 +8958,66 @@ const EvaluationEngine = (() => {
     } catch (e) {}
   }
 
-  function loadRoster() {
-    try {
-      const raw = localStorage.getItem(ROSTER_KEY);
-      if (raw) {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr)) return arr;
-      }
-    } catch (e) {}
-    return [];
+  function loadRoster(className = null) {
+    const cls = className || getActiveClass();
+    const map = loadClassesMap();
+    if (cls === '*') {
+      const all = [];
+      Object.values(map).forEach(c => {
+        (c.roster || []).forEach(nm => {
+          if (!all.some(x => x.toLowerCase() === nm.toLowerCase())) all.push(nm);
+        });
+      });
+      return all;
+    }
+    return (map[cls] && Array.isArray(map[cls].roster)) ? [...map[cls].roster] : [];
   }
 
-  function saveRoster(list) {
-    try {
-      localStorage.setItem(ROSTER_KEY, JSON.stringify(list));
-    } catch (e) {}
+  function saveRoster(list, className = null) {
+    const cls = className || getActiveClass();
+    const map = loadClassesMap();
+    if (!map[cls]) map[cls] = { name: cls, roster: [], createdAt: Date.now() };
+    map[cls].roster = [...list];
+    saveClassesMap(map);
+    // Keep legacy key synced for compatibility
+    try { localStorage.setItem(ROSTER_KEY, JSON.stringify(list)); } catch (e) {}
   }
 
-  function addRosterStudent(nameOrInitials) {
+  function addRosterStudent(nameOrInitials, className = null) {
     const clean = String(nameOrInitials || '').trim();
-    if (!clean) return;
-    const list = loadRoster();
+    if (!clean) return false;
+    const cls = className || getActiveClass();
+    const list = loadRoster(cls);
     if (!list.some(x => x.toLowerCase() === clean.toLowerCase())) {
       list.push(clean);
-      saveRoster(list);
+      saveRoster(list, cls);
+      return true;
     }
+    return false;
   }
 
-  function removeRosterStudent(nameOrInitials) {
-    const list = loadRoster().filter(x => x !== nameOrInitials);
-    saveRoster(list);
+  function addRosterBulk(rawText, className = null) {
+    const cls = className || getActiveClass();
+    const tokens = String(rawText || '')
+      .split(/[,;\n|\t]+/)
+      .map(s => s.trim())
+      .filter(Boolean);
+    let added = 0;
+    const list = loadRoster(cls);
+    tokens.forEach(tok => {
+      if (!list.some(x => x.toLowerCase() === tok.toLowerCase())) {
+        list.push(tok);
+        added++;
+      }
+    });
+    if (added > 0) saveRoster(list, cls);
+    return { added, total: list.length, className: cls };
+  }
+
+  function removeRosterStudent(nameOrInitials, className = null) {
+    const cls = className || getActiveClass();
+    const list = loadRoster(cls).filter(x => x !== nameOrInitials);
+    saveRoster(list, cls);
   }
 
   function normKey(name) {
@@ -8780,26 +9029,29 @@ const EvaluationEngine = (() => {
   }
 
   // Log every single answered challenge automatically!
-  function logAttempt(studentName, gradeCode, neaeProf, q, isCorrect, elapsedSec) {
+  function logAttempt(studentName, gradeCode, neaeProf, q, isCorrect, elapsedSec, className = null) {
     const cleanName = String(studentName || 'Alumno').trim() || 'Alumno';
+    const cls = className || getActiveClass();
     const tag = tagQuestion(q, gradeCode, neaeProf);
     const sec = Math.max(0.4, Math.min(60, Number(elapsedSec) || 4));
 
     // Add to active match log
     currentMatchLog.push({
       student: cleanName,
+      className: cls,
       grade: gradeCode,
       isCorrect: !!isCorrect,
       sec,
       ...tag
     });
 
-    // Persist in localStorage per student/initials!
+    // Persist in localStorage per class + student/initials!
     const store = loadStore();
-    const k = normKey(cleanName);
+    const k = studentStorageKey(cleanName, cls);
     if (!store.students[k]) {
       store.students[k] = {
         name: cleanName,
+        className: cls,
         lastGrade: gradeCode,
         lastNeae: tag.neaeProf,
         lastDate: new Date().toISOString(),
@@ -8813,6 +9065,7 @@ const EvaluationEngine = (() => {
 
     const st = store.students[k];
     st.name = cleanName;
+    st.className = cls;
     st.lastGrade = gradeCode;
     st.lastNeae = tag.neaeProf;
     st.lastDate = new Date().toISOString();
@@ -8839,7 +9092,7 @@ const EvaluationEngine = (() => {
     if (isCorrect) st.blocks[tag.block].hits++;
 
     saveStore(store);
-    addRosterStudent(cleanName);
+    addRosterStudent(cleanName, cls);
   }
 
   function getMatchSummary() {
@@ -8860,15 +9113,67 @@ const EvaluationEngine = (() => {
     return {
       normativa: currentMatchLog[0].normativa,
       ciclo: currentMatchLog[0].cicloLabel,
+      className: currentMatchLog[0].className || getActiveClass(),
       criterios: Object.values(byCrit),
       blocks: byBlock,
       total: currentMatchLog.length
     };
   }
 
-  function getAllStudents() {
+  function getAllStudents(classFilter = null) {
+    const cls = classFilter === null ? getActiveClass() : classFilter;
     const store = loadStore();
-    return Object.values(store.students).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    return Object.values(store.students)
+      .filter(st => cls === '*' || (st.className || DEFAULT_CLASS) === cls)
+      .sort((a, b) => a.name.localeCompare(b.name, 'es', { numeric: true }));
+  }
+
+  function getClassCriteriaSummary(classFilter = null) {
+    const cls = classFilter === null ? getActiveClass() : classFilter;
+    const evaluated = getAllStudents(cls);
+    const roster = loadRoster(cls);
+    const byCrit = {};
+    const byBlock = {};
+    let totalAttempts = 0;
+    let totalHits = 0;
+    let totalTimeSec = 0;
+
+    evaluated.forEach(st => {
+      totalAttempts += st.total || 0;
+      totalHits += st.hits || 0;
+      totalTimeSec += st.totalTimeSec || 0;
+      Object.values(st.criterios || {}).forEach(c => {
+        if (!byCrit[c.code]) {
+          byCrit[c.code] = { code: c.code, desc: c.desc, saber: c.saber, hits: 0, total: 0, studentsCount: 0 };
+        }
+        byCrit[c.code].hits += c.hits || 0;
+        byCrit[c.code].total += c.total || 0;
+        byCrit[c.code].studentsCount++;
+      });
+      Object.entries(st.blocks || {}).forEach(([bName, v]) => {
+        if (!byBlock[bName]) byBlock[bName] = { hits: 0, total: 0 };
+        byBlock[bName].hits += v.hits || 0;
+        byBlock[bName].total += v.total || 0;
+      });
+    });
+
+    const avgPct = totalAttempts > 0 ? Math.round((totalHits / totalAttempts) * 100) : 0;
+    const avgNota = totalAttempts > 0 ? ((totalHits / totalAttempts) * 10).toFixed(1) : '0.0';
+    const avgSec = totalAttempts > 0 ? (totalTimeSec / totalAttempts).toFixed(1) : '0.0';
+    const criterios = Object.values(byCrit).sort((a, b) => a.code.localeCompare(b.code, 'es'));
+
+    return {
+      className: cls === '*' ? 'Todas las clases' : cls,
+      rosterCount: roster.length,
+      evaluatedCount: evaluated.length,
+      totalAttempts,
+      totalHits,
+      avgPct,
+      avgNota,
+      avgSec,
+      criterios,
+      blocks: byBlock
+    };
   }
 
   function computePedagogicalNote(st) {
@@ -8888,17 +9193,29 @@ const EvaluationEngine = (() => {
     return parts.join(' ');
   }
 
-  function clearAll() {
-    saveStore({ students: {} });
+  function clearAll(className = null) {
+    if (!className || className === '*') {
+      saveStore({ students: {} });
+      currentMatchLog = [];
+      return;
+    }
+    const store = loadStore();
+    Object.keys(store.students).forEach(k => {
+      if ((store.students[k].className || DEFAULT_CLASS) === className) {
+        delete store.students[k];
+      }
+    });
+    saveStore(store);
     currentMatchLog = [];
   }
 
   // Export CSV ready for Excel / Regional Platform (Séneca, Raíces, ITACA, Rayuela, Esfer@, etc.)
-  function exportCSV() {
-    const students = getAllStudents();
+  function exportCSV(classFilter = null) {
+    const cls = classFilter === null ? getActiveClass() : classFilter;
+    const students = getAllStudents(cls);
     const reg = getActiveCCAA();
     const rows = [[
-      'Centro', 'Comunidad Autónoma', 'Normativa LOMLOE', 'Alumnado / Iniciales', 'Curso', 'Total Retos', 'Aciertos',
+      'Centro', 'Comunidad Autónoma', 'Clase / Grupo', 'Normativa LOMLOE', 'Alumnado / Iniciales', 'Curso', 'Total Retos', 'Aciertos',
       '% Cálculo', `Nota ${reg.platform} (0-10)`, 'Calificación LOMLOE', 'Velocidad Media (s)',
       'Criterios Evaluados', 'Observaciones Automáticas'
     ]];
@@ -8914,6 +9231,7 @@ const EvaluationEngine = (() => {
       rows.push([
         reg.centerName,
         reg.name,
+        st.className || DEFAULT_CLASS,
         norm,
         st.name,
         GRADE_LABELS[st.lastGrade] || st.lastGrade,
@@ -8927,46 +9245,81 @@ const EvaluationEngine = (() => {
         computePedagogicalNote(st)
       ]);
     });
+    const safeCls = String(cls === '*' ? 'Todas' : cls).replace(/[^a-zA-Z0-9_-]+/g, '_');
     const csv = '\uFEFF' + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `Evaluacion_LOMLOE_${reg.id}_${new Date().toISOString().slice(0, 10)}.csv`;
+    a.download = `Evaluacion_LOMLOE_${reg.id}_${safeCls}_${new Date().toISOString().slice(0, 10)}.csv`;
     document.body.appendChild(a);
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 1500);
   }
 
-  // Printable Official A4 Report (Adapts to ANY Spanish Autonomous Community!)
-  function buildOfficialReportHTML(selectedStudentKey = '') {
-    const all = getAllStudents();
+  // Printable Official A4 Report (Whole Class with Criteria Summary OR Individual Student!)
+  function buildOfficialReportHTML(selectedStudentKey = '', classFilter = null) {
+    const cls = classFilter === null ? getActiveClass() : classFilter;
+    const all = getAllStudents(cls);
     const list = selectedStudentKey
       ? all.filter(s => normKey(s.name) === selectedStudentKey)
       : all;
+    const classSum = getClassCriteriaSummary(cls);
     const reg = getActiveCCAA();
     const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
     const scaleLegend = reg.useCatalanScale
       ? 'Escala Esfer@ (Cataluña): <b>AE</b> (90-100%) • <b>AN</b> (70-89%) • <b>AS</b> (50-69%) • <b>NA</b> (&lt;50%)'
       : `Escala ${escapeHtml(reg.platform)} (${escapeHtml(reg.name)}): <b>SO</b> (90-100%) • <b>NT</b> (75-89%) • <b>BI</b> (60-74%) • <b>SU</b> (50-59%) • <b>IN</b> (&lt;50%)`;
+    const isIndividual = Boolean(selectedStudentKey);
+    const classRub = rubricForPct(classSum.avgPct);
+
+    const classCriteriaBlock = (!isIndividual && classSum.criterios.length > 0) ? `
+      <div style="background:#f0fdf4;border:1.5px solid #16a34a;border-radius:10px;padding:8px 10px;margin-bottom:10px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
+          <b style="color:#065f46;font-size:12.5px;">📌 RESUMEN DE CRITERIOS DE EVALUACIÓN — CLASE ${escapeHtml(classSum.className)}</b>
+          <span style="font-size:11px;color:#0f172a;">
+            Alumnado evaluado: <b>${classSum.evaluatedCount}${classSum.rosterCount ? ' / ' + classSum.rosterCount : ''}</b> •
+            Media clase: <b style="color:${classRub.color};">${classSum.avgNota}/10 (${classSum.avgPct}% • ${classRub.code})</b> •
+            Agilidad media: <b>${classSum.avgSec}s</b>
+          </span>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+          ${classSum.criterios.map(c => {
+            const cp = c.total > 0 ? Math.round((c.hits / c.total) * 100) : 0;
+            const cr = rubricForPct(cp);
+            return `
+              <div style="background:#ffffff;border:1px solid #bbf7d0;border-radius:7px;padding:4px 7px;font-size:10.5px;">
+                <div style="display:flex;justify-content:space-between;gap:4px;">
+                  <b style="color:#0f172a;">${escapeHtml(c.code)}</b>
+                  <b style="color:${cr.color};">${cp}% (${c.hits}/${c.total}) • ${cr.code}</b>
+                </div>
+                <div style="color:#475569;font-size:9.5px;">${escapeHtml(c.saber)} (${c.studentsCount} alum.)</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : '';
 
     return `
       <div class="print-page" style="font-family:'Segoe UI',sans-serif;padding:7mm;background:#ffffff;color:#0f172a;">
         <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:3px solid #047857;padding-bottom:6px;margin-bottom:10px;">
           <div>
             <div style="font-size:11px;font-weight:800;color:#047857;text-transform:uppercase;letter-spacing:0.8px;">${escapeHtml(reg.org)}</div>
-            <h1 style="font-size:19px;color:#0f172a;margin:2px 0;">📊 INFORME DE EVALUACIÓN COMPETENCIAL — CÁLCULO Y SABERES</h1>
-            <div style="font-size:11.5px;color:#475569;"><b>${escapeHtml(reg.centerName)}</b> • ${escapeHtml(reg.name)} • ${escapeHtml(reg.primDecree)}</div>
+            <h1 style="font-size:18px;color:#0f172a;margin:2px 0;">📊 INFORME DE EVALUACIÓN LOMLOE — ${isIndividual ? 'INDIVIDUAL' : 'CLASE ' + escapeHtml(classSum.className.toUpperCase())}</h1>
+            <div style="font-size:11.5px;color:#475569;"><b>${escapeHtml(reg.centerName)}</b> • <b>Clase / Grupo:</b> ${escapeHtml(classSum.className)} • ${escapeHtml(reg.name)} • ${escapeHtml(reg.primDecree)}</div>
           </div>
           <div style="text-align:right;font-size:11px;color:#475569;">
             <div><b>Fecha:</b> ${today}</div>
-            <div><b>Recurso:</b> Sogatira Matemática 3D</div>
+            <div><b>Recurso:</b> Sogatira Matemática</div>
             <div><b>Docente:</b> ${escapeHtml(reg.teacherName)}</div>
           </div>
         </div>
 
-        ${list.length === 0 ? `<p style="font-size:14px;color:#475569;">No hay registros de evaluación todavía.</p>` : `
+        ${classCriteriaBlock}
+
+        ${list.length === 0 ? `<p style="font-size:14px;color:#475569;">No hay registros de evaluación todavía en la clase <b>${escapeHtml(classSum.className)}</b>.</p>` : `
           <table style="width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:12px;">
             <thead>
               <tr style="background:#064e3b;color:#ffffff;">
@@ -9019,18 +9372,26 @@ const EvaluationEngine = (() => {
   return {
     CCAA_CATALOG,
     CURRICULUM_MAP,
+    DEFAULT_CLASS,
     getRegionConfig,
     setRegionConfig,
     getActiveCCAA,
     normForCycle,
+    getClasses,
+    getActiveClass,
+    setActiveClass,
+    createClass,
+    deleteClass,
     tagQuestion,
     rubricForPct,
     startNewMatchTracking,
     logAttempt,
     getMatchSummary,
     getAllStudents,
+    getClassCriteriaSummary,
     loadRoster,
     addRosterStudent,
+    addRosterBulk,
     removeRosterStudent,
     computePedagogicalNote,
     clearAll,
@@ -11099,6 +11460,7 @@ function renderAnswerVisualAid(q, opt) {
 let opFilter = 'all';
 let p1Name = 'Equipo Lince';
 let p2Name = 'Equipo Flamenco';
+let activeDuelSlot = 1; // 1 = Jugador 1 (verde), 2 = Jugador 2 (rojo)
 let userDisabledMusic = false;
 
 let timer = null;
@@ -11202,8 +11564,12 @@ function showMenu() {
   const devMeta = DeviceScreenManager.getMeta();
 
   const ic = (name, sz = 18) => (typeof Icons3D !== 'undefined' ? Icons3D.get(name, sz) : '');
-  const roster = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.loadRoster() : [];
-  const merged = [...new Set([...roster, ...savedTeams.map(t => t.name)])].slice(0, 8);
+  const activeClass = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.getActiveClass() : 'General';
+  const allClasses = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.getClasses() : ['General'];
+  const roster = typeof EvaluationEngine !== 'undefined' ? EvaluationEngine.loadRoster(activeClass) : [];
+  // Show ALL students of the active class first (no 8-item cap!), then saved team names if not duplicated
+  const merged = [...new Set([...roster, ...savedTeams.map(t => t.name)])];
+  if (mode !== '2p') activeDuelSlot = 1;
 
   c.innerHTML = `
     <div class="menu-card menu-card-clean">
@@ -11223,7 +11589,15 @@ function showMenu() {
       <div class="menu-grid-clean">
         <!-- BLOQUE 1: MODO Y PARTICIPANTES -->
         <div class="menu-panel-clean">
-          <div class="clean-panel-head"><span>${ic('solo', 18)} ¿Cómo jugamos?</span></div>
+          <div class="clean-panel-head">
+            <span>${ic('solo', 18)} ¿Cómo jugamos?</span>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <select id="menu-class-select" class="menu-class-select" onchange="onChangeMenuClass(this.value)" title="Elige la clase o grupo para guardar y evaluar sus iniciales">
+                ${allClasses.map(cl => `<option value="${escapeHtml(cl)}" ${cl === activeClass ? 'selected' : ''}>🏫 ${escapeHtml(cl)}</option>`).join('')}
+              </select>
+              <button class="chip-subtle-btn" onclick="openEvalModal('student')" title="Añadir o editar clases e iniciales del alumnado">＋ Lista</button>
+            </div>
+          </div>
           <div class="mode-pills-4">
             <button class="choice-btn ${mode==='1p'?'selected':''}" onclick="setOpt('mode','1p')">${ic('solo', 20)} <span>1 Jugador</span></button>
             <button class="choice-btn ${mode==='2p'?'selected':''}" onclick="setOpt('mode','2p')">${ic('duel', 20)} <span>Duelo 2J</span></button>
@@ -11232,23 +11606,36 @@ function showMenu() {
           </div>
 
           <div class="name-inputs ${mode==='2p'?'':'single-input'}">
-            <div class="team-input-wrap">
-              <span class="team-input-label" style="color:#4ade80;">${mode==='coop' ? 'Grupo / Clase' : (mode==='2p' ? 'Equipo o Iniciales 1' : 'Nombre, Iniciales o Equipo')}</span>
-              <input type="text" id="name1" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: A.G., Lucía o Equipo Lince">
+            <div class="team-input-wrap ${mode==='2p' && activeDuelSlot===1 ? 'duel-slot-active-1' : ''}" onclick="if(mode==='2p'){setDuelSlot(1);}">
+              <span class="team-input-label" style="color:#4ade80;display:flex;justify-content:space-between;align-items:center;">
+                <span>${mode==='coop' ? 'Grupo / Clase' : (mode==='2p' ? '🟢 Jugador 1 (Izq.)' : 'Nombre, Iniciales o Equipo')}</span>
+                ${mode==='2p' ? `<small class="slot-pill ${activeDuelSlot===1?'active-1':''}">${activeDuelSlot===1?'Eligiendo':'Clic'}</small>` : ''}
+              </span>
+              <input type="text" id="name1" class="input-box" value="${escapeHtml(p1Name)}" placeholder="Ej: A.G., Lucía o Equipo Lince" onfocus="activeDuelSlot=1;syncDuelSlotUI();" oninput="p1Name=this.value;">
             </div>
             ${mode === '2p' ? `
-              <div class="team-input-wrap">
-                <span class="team-input-label" style="color:#fb7185;">Equipo o Iniciales 2</span>
-                <input type="text" id="name2" class="input-box" value="${escapeHtml(p2Name)}" placeholder="Ej: M.R., Hugo o Equipo 2">
+              <div class="team-input-wrap ${activeDuelSlot===2 ? 'duel-slot-active-2' : ''}" onclick="setDuelSlot(2);">
+                <span class="team-input-label" style="color:#fb7185;display:flex;justify-content:space-between;align-items:center;">
+                  <span>🔴 Jugador 2 (Der.)</span>
+                  <small class="slot-pill ${activeDuelSlot===2?'active-2':''}">${activeDuelSlot===2?'Eligiendo':'Clic'}</small>
+                </span>
+                <input type="text" id="name2" class="input-box" value="${escapeHtml(p2Name)}" placeholder="Ej: M.R., Hugo o Equipo 2" onfocus="activeDuelSlot=2;syncDuelSlotUI();" oninput="p2Name=this.value;">
               </div>
             ` : `<input type="hidden" id="name2" value="${escapeHtml(p2Name)}">`}
           </div>
 
           ${merged.length > 0 ? `
-            <div class="saved-team-chips">
-              ${merged.map(nm => `
-                <button class="team-chip" title="Clic para elegir" onclick="pickSavedTeam(event, '${escapeHtml(nm)}')">${escapeHtml(nm)}</button>
-              `).join('')}
+            <div class="saved-team-meta">
+              <span>${mode==='2p' ? `Toca dos iniciales para llenar <b>J1</b> y <b>J2</b> (${merged.length} alumnos):` : `Clase <b>${escapeHtml(activeClass)}</b> (${merged.length}):`}</span>
+            </div>
+            <div class="saved-team-chips saved-team-chips-scroll" id="menu-student-chips">
+              ${merged.map(nm => {
+                const isP1 = nm.toLowerCase() === (p1Name || '').trim().toLowerCase();
+                const isP2 = mode === '2p' && nm.toLowerCase() === (p2Name || '').trim().toLowerCase();
+                const cls = isP1 ? 'chip-p1' : (isP2 ? 'chip-p2' : '');
+                const badge = isP1 ? '<b class="chip-tag-1">J1</b> ' : (isP2 ? '<b class="chip-tag-2">J2</b> ' : '');
+                return `<button class="team-chip ${cls}" data-student="${escapeHtml(nm)}" title="Clic para elegir" onclick="pickSavedTeam(event, '${escapeHtml(nm)}')">${badge}${escapeHtml(nm)}</button>`;
+              }).join('')}
             </div>
           ` : ''}
         </div>
@@ -11335,23 +11722,77 @@ if (typeof document !== 'undefined' && document.addEventListener) {
   });
 }
 
+function onChangeMenuClass(className) {
+  AdventureAudio.playTone(520, 0.06, 'triangle');
+  if (typeof EvaluationEngine !== 'undefined') {
+    EvaluationEngine.setActiveClass(className);
+  }
+  showMenu();
+}
+
+function setDuelSlot(slot) {
+  activeDuelSlot = slot === 2 ? 2 : 1;
+  syncDuelSlotUI();
+}
+
+function syncDuelSlotUI() {
+  const w1 = document.getElementById('name1')?.closest('.team-input-wrap');
+  const w2 = document.getElementById('name2')?.closest('.team-input-wrap');
+  if (w1) {
+    w1.classList.toggle('duel-slot-active-1', mode === '2p' && activeDuelSlot === 1);
+    const pill1 = w1.querySelector('.slot-pill');
+    if (pill1) {
+      pill1.classList.toggle('active-1', activeDuelSlot === 1);
+      pill1.textContent = activeDuelSlot === 1 ? 'Eligiendo' : 'Clic';
+    }
+  }
+  if (w2) {
+    w2.classList.toggle('duel-slot-active-2', mode === '2p' && activeDuelSlot === 2);
+    const pill2 = w2.querySelector('.slot-pill');
+    if (pill2) {
+      pill2.classList.toggle('active-2', activeDuelSlot === 2);
+      pill2.textContent = activeDuelSlot === 2 ? 'Eligiendo' : 'Clic';
+    }
+  }
+  const chipsWrap = document.getElementById('menu-student-chips');
+  if (chipsWrap) {
+    const v1 = (document.getElementById('name1')?.value || p1Name || '').trim().toLowerCase();
+    const v2 = (document.getElementById('name2')?.value || p2Name || '').trim().toLowerCase();
+    chipsWrap.querySelectorAll('.team-chip').forEach(btn => {
+      const nm = btn.getAttribute('data-student') || '';
+      const low = nm.toLowerCase();
+      const isP1 = low === v1;
+      const isP2 = mode === '2p' && low === v2;
+      btn.classList.toggle('chip-p1', isP1);
+      btn.classList.toggle('chip-p2', isP2);
+      const badge = isP1 ? '<b class="chip-tag-1">J1</b> ' : (isP2 ? '<b class="chip-tag-2">J2</b> ' : '');
+      btn.innerHTML = badge + escapeHtml(nm);
+    });
+  }
+}
+
 function pickSavedTeam(ev, name) {
   AdventureAudio.init();
   AdventureAudio.playTone(540, 0.06, 'triangle');
   const n1 = document.getElementById('name1');
   const n2 = document.getElementById('name2');
-  if (ev.shiftKey && mode !== '1p' && n2) {
-    p2Name = name;
-    n2.value = name;
-  } else if (n1) {
-    if (n1.value.trim() === name && mode !== '1p' && n2) {
-      p2Name = name;
-      n2.value = name;
-    } else {
+  if (mode === '2p' && n2) {
+    // On tablet/PDI/PC without needing Shift: assign to activeDuelSlot, then auto-advance!
+    const targetSlot = ev && ev.shiftKey ? 2 : activeDuelSlot;
+    if (targetSlot === 1 && n1) {
       p1Name = name;
       n1.value = name;
+      activeDuelSlot = 2;
+    } else {
+      p2Name = name;
+      n2.value = name;
+      activeDuelSlot = 1;
     }
+  } else if (n1) {
+    p1Name = name;
+    n1.value = name;
   }
+  syncDuelSlotUI();
 }
 
 function setOpt(key, val) {
@@ -11435,9 +11876,11 @@ function renderArena() {
   const rightTitle = mode === 'coop' ? '🌊 Reto de la Ría' : (mode === '1p' ? '🐗 Fauna Rival' : '🔴 ' + p2Name);
 
   const levelBadge = grade === 'neae' ? `🧩 ${NEAE_PROFILES[neaeProfile]?.short || 'NEAE'}` : GRADE_LABELS[grade];
+  const classBadge = (typeof EvaluationEngine !== 'undefined') ? `🏫 ${EvaluationEngine.getActiveClass()}` : '';
   c.innerHTML = `
     <div class="timer-wrap">
       <div class="timer-bar" id="timer-box">⏱️ <span id="timer-val">${formatTime(timeLeft)}</span></div>
+      ${classBadge ? `<span class="hud-pill" style="border-color:#34d399;color:#a7f3d0;">${escapeHtml(classBadge)}</span>` : ''}
       <span class="hud-pill">📚 ${levelBadge} • ${DIFF_LABELS[diff]}</span>
       <button class="btn-pause-timer ${isTimerPaused ? 'paused' : ''}" id="btn-pause" onclick="togglePauseTimer()">${isTimerPaused ? '🕊️ Sin Prisa (Activar Reloj)' : '⏸️ Pausar'}</button>
       <button class="btn-add-time" onclick="addGameTime(60)" title="Añadir 1 minuto extra">➕ 1 min</button>
@@ -12597,14 +13040,106 @@ function addRosterFromModal() {
   if (!inp) return;
   const raw = inp.value.trim();
   if (!raw) return;
-  // Support comma-separated list of initials or names (e.g. "A.G., M.L., C.R., J.P.")
-  raw.split(/[,;\n]+/).map(s => s.trim()).filter(Boolean).forEach(nm => {
-    EvaluationEngine.addRosterStudent(nm);
-  });
+  // Support comma, semicolon, newline, tab or pipe separated list of initials/names (unlimited!)
+  const res = EvaluationEngine.addRosterBulk(raw);
   inp.value = '';
   AdventureAudio.playTone(620, 0.08, 'triangle');
+  const msgEl = document.getElementById('eval-roster-saved-msg');
+  if (msgEl) {
+    msgEl.textContent = res.added > 0
+      ? `✅ Guardados ${res.added} alumno/s en «${res.className}» (Total: ${res.total}).`
+      : `ℹ️ Esas iniciales ya estaban en la clase «${res.className}».`;
+    msgEl.style.display = 'block';
+    setTimeout(() => { if (msgEl) msgEl.style.display = 'none'; }, 3500);
+  }
   renderEvalModalBody();
   if (document.getElementById('menu-3d-preview')) showMenu();
+}
+
+function onChangeEvalClass(className) {
+  AdventureAudio.playTone(540, 0.06, 'triangle');
+  EvaluationEngine.setActiveClass(className);
+  selectedEvalStudentKey = '';
+  renderEvalModalBody();
+  if (document.getElementById('menu-3d-preview')) showMenu();
+}
+
+function createClassFromModal() {
+  const inp = document.getElementById('eval-new-class-input');
+  if (!inp) return;
+  const name = inp.value.trim();
+  if (!name) return;
+  EvaluationEngine.createClass(name);
+  inp.value = '';
+  selectedEvalStudentKey = '';
+  AdventureAudio.playTone(640, 0.08, 'triangle');
+  renderEvalModalBody();
+  if (document.getElementById('menu-3d-preview')) showMenu();
+}
+
+function deleteCurrentClassFromModal() {
+  const cls = EvaluationEngine.getActiveClass();
+  const classes = EvaluationEngine.getClasses();
+  if (classes.length <= 1) {
+    alert('Debe quedar al menos una clase creada.');
+    return;
+  }
+  if (confirm(`¿Seguro que quieres borrar la clase «${cls}» y sus datos guardados?`)) {
+    EvaluationEngine.deleteClass(cls);
+    selectedEvalStudentKey = '';
+    renderEvalModalBody();
+    if (document.getElementById('menu-3d-preview')) showMenu();
+  }
+}
+
+function removeStudentChipFromClass(nm) {
+  const cls = EvaluationEngine.getActiveClass();
+  EvaluationEngine.removeRosterStudent(nm, cls);
+  renderEvalModalBody();
+  if (document.getElementById('menu-3d-preview')) showMenu();
+}
+
+function renderEvalClassManagerBar() {
+  const activeClass = EvaluationEngine.getActiveClass();
+  const classes = EvaluationEngine.getClasses();
+  const roster = EvaluationEngine.loadRoster(activeClass);
+  return `
+    <div style="background:#0b2033;border:1.5px solid #38bdf8;border-radius:12px;padding:10px 12px;margin-bottom:10px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span style="font-size:12px;font-weight:900;color:#fcd34d;">🏫 Clase activa:</span>
+          <select id="eval-class-select" onchange="onChangeEvalClass(this.value)" style="background:#071521;color:#fff;border:1.5px solid #38bdf8;border-radius:9px;padding:5px 10px;font-size:12.5px;font-weight:800;">
+            ${classes.map(cl => `<option value="${escapeHtml(cl)}" ${cl === activeClass ? 'selected' : ''}>${escapeHtml(cl)}</option>`).join('')}
+          </select>
+          ${classes.length > 1 ? `<button class="team-chip" style="border-color:#f87171;color:#fecaca;background:rgba(239,68,68,0.18);" onclick="deleteCurrentClassFromModal()" title="Eliminar clase actual">🗑️</button>` : ''}
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <input type="text" id="eval-new-class-input" class="input-box" style="width:155px;padding:5px 9px;font-size:12px;text-align:left;" placeholder="Nueva clase (ej: 1º A)" onkeydown="if(event.key==='Enter'){event.preventDefault();createClassFromModal();}">
+          <button class="choice-btn selected" style="padding:5px 11px;font-size:12px;" onclick="createClassFromModal()">＋ Crear Clase</button>
+        </div>
+      </div>
+
+      <div style="font-size:11.5px;font-weight:800;color:#7dd3fc;margin-bottom:5px;">
+        👥 Pega o escribe todas las iniciales o nombres de <b>${escapeHtml(activeClass)}</b> (separados por comas o saltos de línea):
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:stretch;">
+        <textarea id="eval-new-student-input" rows="2" class="input-box" style="flex:1;min-width:220px;padding:7px 10px;font-size:13px;text-align:left;resize:vertical;" placeholder="Ej: A.G., M.L., C.R., D.S., E.P., F.M., G.H., H.J., I.T., J.V., L.C., N.B..."></textarea>
+        <button class="choice-btn selected-gold" style="padding:8px 14px;font-size:12.5px;white-space:nowrap;" onclick="addRosterFromModal()">💾 Guardar Lista<br>en ${escapeHtml(activeClass)}</button>
+      </div>
+      <div id="eval-roster-saved-msg" style="display:none;font-size:11.5px;font-weight:800;color:#4ade80;margin-top:5px;"></div>
+      ${roster.length > 0 ? `
+        <div style="font-size:11px;color:#94a3b8;margin-top:7px;margin-bottom:4px;"><b>${roster.length}</b> alumnos guardados en «${escapeHtml(activeClass)}» (clic para seleccionar en el juego, × para quitar):</div>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;max-height:92px;overflow-y:auto;padding-right:4px;">
+          ${roster.map(nm => `
+            <span class="team-chip" style="display:inline-flex;align-items:center;gap:5px;">
+              <span style="cursor:pointer;" onclick="p1Name='${escapeHtml(nm)}';closeEvalModal();showMenu();" title="Usar como Jugador 1">${escapeHtml(nm)}</span>
+              <b style="cursor:pointer;color:#fca5a5;font-size:12px;" onclick="removeStudentChipFromClass('${escapeHtml(nm)}')" title="Quitar de la clase">×</b>
+            </span>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
 }
 
 function renderEvalModalBody() {
@@ -12614,38 +13149,28 @@ function renderEvalModalBody() {
   const box = document.getElementById('eval-content-box');
   if (!box) return;
 
-  const students = EvaluationEngine.getAllStudents();
-  const roster = EvaluationEngine.loadRoster();
+  const activeClass = EvaluationEngine.getActiveClass();
+  const students = EvaluationEngine.getAllStudents(activeClass);
+  const classSum = EvaluationEngine.getClassCriteriaSummary(activeClass);
   const reg = EvaluationEngine.getActiveCCAA();
   syncEvalRegionBanner();
+
+  const btnIndiv = document.getElementById('btn-eval-print-indiv');
+  if (btnIndiv) {
+    btnIndiv.style.display = (activeEvalTab === 'student' && students.length > 0) ? 'inline-flex' : 'none';
+  }
 
   if (activeEvalTab === 'student') {
     if (students.length > 0 && !students.some(s => EvaluationEngine.normKey(s.name) === selectedEvalStudentKey)) {
       selectedEvalStudentKey = EvaluationEngine.normKey(students[0].name);
     }
     const activeSt = students.find(s => EvaluationEngine.normKey(s.name) === selectedEvalStudentKey) || null;
-
-    let rosterBar = `
-      <div style="background:#0b2033;border:1.5px dashed #38bdf8;border-radius:12px;padding:9px 12px;margin-bottom:10px;">
-        <div style="font-size:11.5px;font-weight:900;color:#7dd3fc;margin-bottom:6px;">👥 Añadir alumnado por nombres o iniciales (separados por comas, ej: A.G., M.L., P.R.):</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input type="text" id="eval-new-student-input" class="input-box" style="flex:1;min-width:200px;padding:7px 10px;font-size:13px;text-align:left;" placeholder="Ej: A.G., M.L., C.R., D.S.">
-          <button class="choice-btn selected" style="padding:7px 14px;font-size:12.5px;" onclick="addRosterFromModal()">➕ Guardar Lista</button>
-        </div>
-        ${roster.length > 0 ? `
-          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px;">
-            ${roster.map(nm => `
-              <span class="team-chip" style="cursor:pointer;" onclick="p1Name='${escapeHtml(nm)}';closeEvalModal();showMenu();" title="Clic para seleccionar como Jugador 1">${escapeHtml(nm)}</span>
-            `).join('')}
-          </div>
-        ` : ''}
-      </div>
-    `;
+    const rosterBar = renderEvalClassManagerBar();
 
     if (!activeSt) {
       box.innerHTML = rosterBar + `
-        <div style="padding:26px;text-align:center;color:#94a3b8;font-size:14px;">
-          📊 Todavía no hay respuestas evaluadas. ¡Escribe el nombre o las <b>iniciales</b> del alumno en el menú y juega una partida para generar automáticamente su evaluación LOMLOE (${escapeHtml(reg.name)})!
+        <div style="padding:22px;text-align:center;color:#94a3b8;font-size:14px;">
+          📊 Todavía no hay respuestas evaluadas en la clase <b>${escapeHtml(activeClass)}</b>. ¡Elige iniciales en el menú y juega una partida para generar automáticamente la evaluación LOMLOE (${escapeHtml(reg.name)})!
         </div>
       `;
       return;
@@ -12729,11 +13254,55 @@ function renderEvalModalBody() {
       </div>
     `;
   } else if (activeEvalTab === 'class') {
+    const classBar = renderEvalClassManagerBar();
     if (students.length === 0) {
-      box.innerHTML = `<div style="padding:28px;text-align:center;color:#94a3b8;font-size:14px;">📋 Aún no hay alumnado evaluado en el cuaderno.</div>`;
+      box.innerHTML = classBar + `<div style="padding:24px;text-align:center;color:#94a3b8;font-size:14px;">📋 Aún no hay alumnado evaluado en la clase <b>${escapeHtml(activeClass)}</b>.</div>`;
       return;
     }
-    box.innerHTML = `
+    const classRub = EvaluationEngine.rubricForPct(classSum.avgPct);
+    const classCritsHTML = classSum.criterios.map(c => {
+      const cp = c.total > 0 ? Math.round((c.hits / c.total) * 100) : 0;
+      const crub = EvaluationEngine.rubricForPct(cp);
+      return `
+        <div class="eval-crit-row">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <b style="color:#fcd34d;font-size:12.5px;">${escapeHtml(c.code)}</b>
+              <span style="font-size:11px;color:#7dd3fc;"> — ${escapeHtml(c.saber)} (${c.studentsCount} alum.)</span>
+            </div>
+            <span class="eval-badge-seneca" style="color:${crub.color};background:${crub.bg};">${cp}% (${c.hits}/${c.total}) • ${crub.code}</span>
+          </div>
+          <div class="eval-bar-bg"><div class="eval-bar-fill" style="width:${cp}%;background:${crub.color};"></div></div>
+        </div>
+      `;
+    }).join('');
+
+    box.innerHTML = classBar + `
+      <div class="eval-kpi-grid">
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val" style="color:${classRub.color};">${classSum.avgNota} / 10</div>
+          <div class="eval-kpi-lbl">Media Clase ${escapeHtml(activeClass)} (${classRub.code})</div>
+        </div>
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val">${classSum.avgPct}%</div>
+          <div class="eval-kpi-lbl">% Acierto Global (${classSum.totalHits}/${classSum.totalAttempts})</div>
+        </div>
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val" style="color:#38bdf8;">${classSum.evaluatedCount}${classSum.rosterCount ? ' / ' + classSum.rosterCount : ''}</div>
+          <div class="eval-kpi-lbl">Alumnado Evaluado</div>
+        </div>
+        <div class="eval-kpi-card">
+          <div class="eval-kpi-val" style="color:#6ee7b7;">${classSum.avgSec} s</div>
+          <div class="eval-kpi-lbl">Velocidad Media Clase</div>
+        </div>
+      </div>
+
+      ${classSum.criterios.length > 0 ? `
+        <div style="font-size:12px;font-weight:900;color:#34d399;text-transform:uppercase;margin:8px 0 6px;">📌 Criterios de Evaluación de toda la Clase ${escapeHtml(activeClass)}</div>
+        ${classCritsHTML}
+      ` : ''}
+
+      <div style="font-size:12px;font-weight:900;color:#fcd34d;text-transform:uppercase;margin:10px 0 6px;">👥 Tabla Individual del Alumnado (clic en un alumno para ver su ficha)</div>
       <table class="stats-table" style="margin:0;font-size:13px;">
         <thead>
           <tr>
@@ -12785,14 +13354,27 @@ function renderEvalModalBody() {
   }
 }
 
+function printEvalClassReport() {
+  PrintEngine.printHtml(EvaluationEngine.buildOfficialReportHTML('', EvaluationEngine.getActiveClass()), 'landscape');
+}
+
+function printEvalIndividualReport() {
+  if (!selectedEvalStudentKey) {
+    printEvalClassReport();
+    return;
+  }
+  PrintEngine.printHtml(EvaluationEngine.buildOfficialReportHTML(selectedEvalStudentKey, EvaluationEngine.getActiveClass()), 'landscape');
+}
+
 function printEvalReport() {
   const key = activeEvalTab === 'student' ? selectedEvalStudentKey : '';
-  PrintEngine.printHtml(EvaluationEngine.buildOfficialReportHTML(key), 'landscape');
+  PrintEngine.printHtml(EvaluationEngine.buildOfficialReportHTML(key, EvaluationEngine.getActiveClass()), 'landscape');
 }
 
 function confirmClearEval() {
-  if (confirm('¿Seguro que quieres borrar los datos del Cuaderno de Evaluación LOMLOE de este navegador?')) {
-    EvaluationEngine.clearAll();
+  const cls = EvaluationEngine.getActiveClass();
+  if (confirm(`¿Seguro que quieres borrar las respuestas evaluadas de la clase «${cls}» en este navegador?`)) {
+    EvaluationEngine.clearAll(cls);
     selectedEvalStudentKey = '';
     renderEvalModalBody();
   }

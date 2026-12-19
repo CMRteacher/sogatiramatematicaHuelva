@@ -2326,8 +2326,8 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
    ========================================================================= */
 .ceip-medallion-3d {
   position: relative;
-  width: 52px;
-  height: 52px;
+  width: 50px;
+  height: 50px;
   flex-shrink: 0;
   perspective: 260px;
   display: flex;
@@ -2339,20 +2339,20 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #f8fafc 75%, #e2e8f0 100%);
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #ffffff 78%, #e2e8f0 100%);
   border: 2.5px solid #f59e0b;
   box-shadow:
-    0 4px 0 #92400e,
-    0 8px 18px rgba(0, 0, 0, 0.55),
-    0 0 16px rgba(252, 211, 77, 0.42),
-    inset 0 2px 5px rgba(255, 255, 255, 0.9);
+    0 3px 0 #92400e,
+    0 8px 18px rgba(0, 0, 0, 0.52),
+    0 0 14px rgba(252, 211, 77, 0.35),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2px;
+  padding: 5px;
   transform-style: preserve-3d;
-  animation: medallionFloat3D 4.2s ease-in-out infinite;
+  animation: medallionFloat3D 4.8s ease-in-out infinite;
 }
 
 .ceip-coin-face img {
@@ -2364,19 +2364,7 @@ body.is-fullscreen-fit.in-game #fab-profe-icon {
 }
 
 .math-orbit {
-  position: absolute;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  font-size: 11px;
-  font-weight: 900;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  display: none !important;
 }
 
 .mo-1 {
@@ -3154,10 +3142,6 @@ body[data-fontsize="xlarge"] .ans-btn {
             <div class="ceip-coin-face">
               <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAASABIAAD/4QBARXhpZgAATU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAAqACAAQAAAABAAAAtKADAAQAAAABAAAAtAAAAAD/7QA4UGhvdG9zaG9wIDMuMAA4QklNBAQAAAAAAAA4QklNBCUAAAAAABDUHYzZjwCyBOmACZjs+EJ+/+IB2ElDQ19QUk9GSUxFAAEBAAAByAAAAAAEMAAAbW50clJHQiBYWVogB+AAAQABAAAAAAAAYWNzcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPbWAAEAAAAA0y0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAJZGVzYwAAAPAAAAAkclhZWgAAARQAAAAUZ1hZWgAAASgAAAAUYlhZWgAAATwAAAAUd3RwdAAAAVAAAAAUclRSQwAAAWQAAAAoZ1RSQwAAAWQAAAAoYlRSQwAAAWQAAAAoY3BydAAAAYwAAAA8bWx1YwAAAAAAAAABAAAADGVuVVMAAAAIAAAAHABzAFIARwBCWFlaIAAAAAAAAG+iAAA49QAAA5BYWVogAAAAAAAAYpkAALeFAAAY2lhZWiAAAAAAAAAkoAAAD4QAALbPWFlaIAAAAAAAAPbWAAEAAAAA0y1wYXJhAAAAAAAEAAAAAmZmAADypwAADVkAABPQAAAKWwAAAAAAAAAAbWx1YwAAAAAAAAABAAAADGVuVVMAAAAgAAAAHABHAG8AbwBnAGwAZQAgAEkAbgBjAC4AIAAyADAAMQA2/8AAEQgAtAC0AwEiAAIRAQMRAf/EAB8AAAEFAQEBAQEBAAAAAAAAAAABAgMEBQYHCAkKC//EALUQAAIBAwMCBAMFBQQEAAABfQECAwAEEQUSITFBBhNRYQcicRQygZGhCCNCscEVUtHwJDNicoIJChYXGBkaJSYnKCkqNDU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6g4SFhoeIiYqSk5SVlpeYmZqio6Slpqeoqaqys7S1tre4ubrCw8TFxsfIycrS09TV1tfY2drh4uPk5ebn6Onq8fLz9PX29/j5+v/EAB8BAAMBAQEBAQEBAQEAAAAAAAABAgMEBQYHCAkKC//EALURAAIBAgQEAwQHBQQEAAECdwABAgMRBAUhMQYSQVEHYXETIjKBCBRCkaGxwQkjM1LwFWJy0QoWJDThJfEXGBkaJicoKSo1Njc4OTpDREVGR0hJSlNUVVZXWFlaY2RlZmdoaWpzdHV2d3h5eoKDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uLj5OXm5+jp6vLz9PX29/j5+v/bAEMAAQEBAQEBAgEBAgMCAgIDBAMDAwMEBQQEBAQEBQYFBQUFBQUGBgYGBgYGBgcHBwcHBwgICAgICQkJCQkJCQkJCf/bAEMBAQEBAgICBAICBAkGBQYJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCQkJCf/dAAQADP/aAAwDAQACEQMRAD8A/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/0P7+KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9H+/iiiigAooooAKKKKACkyBSM20EkHgZ4r+aT/AIKUf8F9bb4R/FIfsV/8E5fD3/C3vjXqEz2DLaI91YaXdcqYysXN3cRkZkiV0ih6yyDlaDGvXjTjzSP36+N/7QfwT/Zt8B3XxN+PHirS/CWhWgO+91S5jt4ieyqXOXcngKgZieACa/m5+PH/AAdZ/sn6L4mm+Hv7IHgHxN8YtcVmjje2hawtJGHQx745rt19zbKD2ryr9nz/AIN2vjX+1z44t/2p/wDgtJ8StT8aeJb0Cf8A4RTT7nZBabjuEEt3EdkaKMqYbFIkXosp6n+nn4A/sofs2/steFIPBf7PPgjRvB+nwIECaZaRwuwAxmSUDzJGPdnYse5JoOa9ee3ur8T+YGz/AOCj/wDwcq/tFodV/Z+/Zc0/wZpl2uYH8QI6kKejBtRvLFmz1yLbaeoyOasN4y/4O9sfa18I+Ahznyd2lf8AyZ/7NX9anivxX4T+H/h278XeNNQttI0rT4zNc3l5KkEEMa9WklkKoqj1YgVzcHxm+Et18M/+Fz23ibS5PCP2f7X/AGyt3CbDyAcGX7Tv8rYDwW3Yzxmgawkr3c3c/lDvP+CiX/BzL+zqE1T47fsw6b42021BM7aBEXZlHJOdNvr1lx6/ZyOORivT/gd/wdcfsz3niiL4eftnfDbxP8H9aLiOSSWNtRtEYkAtIoigvFQeq28mMV/Sfof7RXwE8WfD2/8Aiv4b8ZaLqHhfS94vNWt7+3lsbcxgbxLcJIYkKhhncwxkZrxX9qbwp+wf8WvhnZ2/7YFr4Q1bwxr+yCyn8RvZ+TOZoy8YtridgdzJ8yGJw2PmU96BuhUWsZ/eev8AwA/aY+Af7UvgSH4lfs++LtK8XaLNgfadLuUnVGIyUlUHfG47pIqsDwQDXulfx7/tDf8ABuj8Qf2c/GL/ALWn/BFj4mah4H8SWkZuoPDlzeGS2u1J3iK3v3Yq0TpgLDepNE+AGkCnI+g/+CcP/Bf7UPF/xZH7EP8AwU+8O/8ACqPjBYzJp8d3cxNaafqV0xCIkqPkWc8xOYjva3m/5ZyDKqQIYpqXJVVvyZ/ULRTUcOMrTqDtCvkj9oj9vb9i39kvUrbRf2l/in4X8DX14nmQWus6nb2txIn95YXcSFf9rbj3r0X9pj45eF/2Z/2fvGf7QHjSVYdK8G6LfaxcsxAGyzgeXb9WKhQO5IHev48/+CSXxF+GXxv/AOCbvhf4n/tD/sy6t+0r408Z+JfEkWoarDpWmao9tHFfM8VtdX2q3EToESbEEeSoQHG3ABAP7Lfg98bvg/8AtB+BrX4mfA3xPpfi7w9e58jUdIuory2cjqBJEzLkZGR1HpXqNfzRf8Er/hJ8MP2Nf+CqPxm/Zc+BnhzUfh94U8bfD/w38Rx4Nvp45U0jUbi8urG7jhWCSaGMALGpWOWRRgKG2qqr/S7QAUUUUAf/0v7+KKKKACiikYkDik3bUDyXXfjp8JvDXxZ0L4Fa3r9jbeL/ABPaXd/pWkPKBd3VtY7PtMsceMlIt67icdeM4OPWdwAyeK/mJ/YN1J/2xP8Agvl+0l+09qMhudH+CumWnw68PgndHFLI7G+dOwZ5refkclWxX2V/wXS/4KWL/wAE5v2P7m98BzbviV46aTRvCkAUu0c7KPPvig5YWkbhkH8UzRr0JIUWc8cSuRzeyufnT/wWD/4Ka/Hf4+/HiD/gj9/wS8M158SNelay8Va9ZybI9MtihNxapcrnyWjjIa8uBzCv7qMmZiF/VL/glJ/wSH+AP/BMP4VR2nhmFNd+IWr2yL4i8TTpma5k4Z4LbcN0FmrjKRjBb78hZzx4F/wQe/4JWW37BH7Ph+LHxjt/tvxm+IyLqHiK/uT5tzaRTHzk04StliVJ8y5bP7y4LE5Cpj97wMcVRlh6F37apv8AkVrq5hsrd7mdlRUUszMQAABkkk8AAck9q/H/APZ+/wCC437Cf7TX7YUv7Gfwn1LUrzXHN7Fp+rvZlNF1O405S13DZXe/MrRqCQxjVHAO1jlc+Kf8FjPjH8Ufjd4s8Df8Elv2VtTl03x18ZHa48Tapb7g2ieDLZiNQumdcFHuSvkRf3xvXgNmvhP9tf4MfC79lr/gqt/wTq/Zs/Z60yLQtI8KNrsMFvAoVjbNFbRO8rKq+ZJL5btK55diWPWsqjKq13F3WyP0k/4OCrS21b/gngNA1KMT2Oq+OPBlneW78xz28+u2iyRSL0ZHBwyng18+/trfsieA/wBjH/ghn+038H/hzq6aroN6nibXLS2ihjhg0tNUvhcf2fDHGzqsNoTtX7pxklQeK/U//gov+x5qn7c37Kep/APw74gXwtrLXumavpWqPB9pit7/AEm8ivbZpYNymSMvEAyhgcHPsfzfuv8AgkZ+1Ndfsb+Mf2SLj4taTNZ/E6y8VXvjCdtGKi68R+I75LuO7tQJTJb2lqoaPyAxL5DE1qhuMnNs8e+MPh/4ZaZ/wbi/FHUvhl8JJvg1a6r4Nuri68P3djBYzyXKiKJ72SKAsjfagglRydzIVJweK8S/4Kyw+BD+w/8AsND4leEbnx7oH/CU+Fxf+G7G1+23WqwN4dlVrOC2yPNkl4VVyOfpX3145/4J5f8ABSL4yfsial+yP8aPjj4b1XSNY8N6noF3JbeG/spcypEmmSKUk3ItoI28wA5lyMkYrsPE/wDwTT/aQ8fan8GLTx38R9KvNA+CfjTw14j0Szi0toZVsNF0b+z7m0aVZMySXNyWnSV8+WhCYOM0xVacnBxR7x/wRx+Dfxm+AX/BN/4ZfCf4/Wc+meJNLsrgyafduJJ7G2mu55rS0lcFhvgt3jQqGOzGz+Gud/4Kmf8ABJr9n7/gp18JJvD/AI4to9I8b6XbSL4d8SwRj7RZykErFNgZntHfHmwnt80ZVwGr7m0vwx8eYf2gNT8Waj4nspfh3Po9rb2OgLZBbuDU0mdri6e8zl45IiqLFgbSC2Tmvd6Ru6alHlkrn8hX/BIr/gpF+0N+x1+0S/8AwR1/4KmzPb+KdNkisfBfiO6kMkV5C+fs9rJduczxTrj7DOw3ZBt5cOqgf15h1I3A8V+F/wDwXV/4JXWH/BRL9mpvE/wzto7b4ueAlk1HwxfIfKmuAmJJdOeUfMFm2hoWz+7nVGGAXz+Wv7LH/BytpUH/AATt0nw/4r0e98cftRQXq+DdI8H2sTtea/qhBSzv5FGWjgIC/bD1Eyuqj5gQHLh26cvYv5H2r/wWQ8ba1+3L+0f8Mv8Agib8G7hnHjO8tvFfxQu7ds/2Z4R0ydJ1glYHCyX8yKsakc4TPyvXN/8ABFT9nv4DfH79l344fAX4u+F7HWtD8FfHbxdbWFjPH+7tvLFrJC8BQqyMiylVZSCOa+4P+CRn/BOnxt+x34H8S/HP9qbV4/F/x++L12ms+Ntd3eYI5Bn7Pplq55FrZoQqgfKXzgbFQD5a/wCCBeoNbfEf9s3wb0XTvjtr0oA6f6RFF/8AGhQdxuxaJp3ww/4ONPB/hXw4pt9O1T9n2ewjRmZzs0rXgY1LuzOxVXHLEk9zX9CdfgT+0uYvDP8AwcKfs0a0g2vr/wAN/GumMR1b7PNa3AH4Fs1++1ABRRRQB//T/v4ooooAK4T4m+MrX4dfDvXviBfFRBoWn3OoSbzhdttC0pzjtha7uvyh/wCC4/xTuPg9/wAEnvjl4wsZDFcyeG5tOhYcESak6WS49/31RPYipK0Wz4K/4NePAN9B/wAE/vEP7SHiJTNrfxb8a61r1xcPy80cc32WPcTyf3qTN6ZY+tfCHhezH/BZP/g4e1nxVqmzU/hJ+y/EsFpbSHzILjULaVljbaMq3n6ijzE9DDaxg9SB+w37D+q6X+wZ/wAEGvCHjzVP9FHgr4ZSeIrgdCLiW0k1F+w5Ms31zX5O/wDBvh4k+HH7Bv8AwSG+Jn/BRv47yPAnifWr7Vby5C7p7yLTW+x29vCOWeWe/e4jjXvI340Q2PNcE/Z0ntu/kf2NooUcda5zxn4s0HwH4S1Pxr4puFtNM0i1mvbudzhYoIEMkrk+iopY/Svxn/4Jb/8ABSX9pv8Aaz+N3xI/Z6/a9+Hdh8OvFnhKw0fxDY2FhcyXLppWtw+fBFetIcC7jRo/M2YGWKlVK84X/Ben4keMNZ/Z38JfsJfCi6a38XftI+J7LwVC8TYeDSnYT6tccc7EtkKuem1yKlyZ6Htlyc6OQ/4Ir+CNa/aP8V/FD/gr18UreRNY+NmqSWvhKK5U+bp/gzTH8mwhUH7n2lo/OcKSCAh6k5+ZP2lL9vjL/wAHSfwQ8Caed8fwz8AXupz4+ZY5bqO/fn0JDwc8dR7V/S/8Kfhl4Q+Dfwt0D4S+AbYWmieG9NttMsYVAAS3tYlijHHfaoJPc5Nfy/f8Ezpf+F9/8HE/7XPx2uyLqLwTYQ+F7WXqEIlgtQB/2zsGHHvSadrM5qsbckO7/wCCf1ijqadgdaiWZHcxjOR7Gpa1T0O4a5KqWHOBX88Pjj/gsz+17qX7Z/xS/ZV/Zb/ZU1v4nW3wp1Cz0zVNUt9d0+w2y3kAnjkaO4+VY5EO6PDltoO8KSBX9DshUId/TBzX8/f/AAR/+CP7RH7Pfiv9qf8Aav8A219BHgiX4n+OLnxVZx3NzDPLDoFrC6wSXAgeQxeXF1RiGAB4p3A9G1v/AIK5+M/An7Ivx5+PP7QHwtm+G3in4KLBBJoN7qUGoC6u9RtIp9PX7RaAIFkeeNWCsSBnkHFfcf8AwTj+OXxh/aU/Yb+Gn7QHx+0600jxZ4w0WLVr61sUkjt0W5Znt2jSV5HQPbmN9rO2Cx5r+bH/AILv/Fv4LftE/scfDnwr+ylria/Y/tW/FHT9moQRyRpe22komnsYxIqM8SXS24DkYPBXjBP7XeMP2GPjff8A7Vfgz4xeJ/jDf+GPgj8JNL09tK+H+hxmC21C60yBt91q1xkGSGP5fLtwrjEakleQYe5zxqN1WuiRxPhD/gpD8WPjL/wV98df8E+/hHo1hL4N+GvhFr3XNamEjXKa9cC3a1hjYP5SxKs4VlaMszBzkbMH+Yjwr8DfGv8AwQf/AOC0Pwn/AGi/2xvFOkeLYPjjBfp4i8Qm1itbTT9Q1OfF+1sCiiCO1mkgk85VjLwPKpVQcV+k3/Bvr4f+N37RPh79rD9tz4e6xY6B4w+Knjk22l6zqli2pW8Edq8lzLm2We2aUKl0qIvnIAVXOQCDpf8ABXr/AIIMal8Qv2LNDm/Zz03Uvij8eLHX7e61TxFrF7uvNWW/aX7fNJHdTfZbeITPE4iiCpHDGqDKoKIPTUxcpSp8/wDVj9nv2WP23/HP7bX7RFv4g+CPhjxFo3wW0vw/czzaz4h0g6fDruoXV3EmnzaRNIxee1W3huJWdVVWEseeoFfAP/BBmdR+1f8At5aeD/qvjVeP/wB9xyj/ANlr99PgFL4u/wCFJ+EYPiJYx6X4ii0axj1OzhdJI4LxIEWeJHi/dsqyAgFPlx04r+fH/ggLOt1+1n+3pdIcq/xlucH1wtxVnde+p7l+3wws/wDgt/8AsQ6ipCma28e2THuVfTLeXH5pX791/Pn/AMFJAbb/AILJ/sIXytgvrHjKDHqH0Td/7LX9BlABRRRQB//U/v4ory342fGn4afs6/CfX/jh8YtSGj+F/C9nJf6netHJKILeP77lIVeRgPRVJr8/pf8Agtv/AMEt9PuVsvFHxbsfDs7BcR67ZajpLZYZAxf2sGTjsKAP1Tr+bX/g6l8cSeH/APglddeB7R8XHjPxdoWjoueWCyvfMMem21r9Bj/wWv8A+CTfkif/AIX/AODdpGf+QgnT6YzX4gf8HCHxw+EX7YHwJ/Zg1b4E+IrPxV4P8ZfFG2jttQsXLwTtauLSTY2BnY8kinjqDUTRzYyVqUmfo/8A8FsNPm+EX/BDTx74U8PRMrWfhzRNDjiQEllmvLCzMYH+0hK/jXw58Fv2UdS8Q+Kv2Uf+CSWtul94Y+Bnhi1+J3xMtukVxq0srtotjMADuBv2uLh1PDJFluor9ivj58af2Wv2rfipff8ABO/xGNautX0zUdM1fV1/sTURpKxaNc2useVLqjwLZfvBFGhCzFjuKgbgcfmN/wAE3/2p9A03xvq/7YnjLRdS1rxP+2R8Vr3RPC8VoIi9v4Y8MQy2ttdymRkxaWsME0kmwF2DKyqQSam7WhHsv3n9dDv/ANgjVLrxf/wXo/bL8UxjzINK0/wxoxcdFMNnCQv1yjflXW/CxY/22v8Aguv44+Lrt9s8GfsveG08IaXn7g8U64TNqUqjI+eG2T7Ox7duuT8wf8E/vjv4N/Z9+Of/AAUo/bH+Ikgg0/wp42ZpyxyTHpNpcCONR3aViiKB1YgVX/Yh8F/tL/CP/gm54U8ceA/i14N+EHxb+O2t3vxN8Waj4ttV1K4Nvre5oI7SwaaEu0cf2ddznYuGA5ahK5NO8rLzb/E/fP4//E3xt4U+OXwg8DeENRWzste1LVbjW4jEj+fpunaZNMy7mBMe24a3O5SCfu5wSD/MR/wQj+M+j/B/9l39tH/gp544G+2v/F+q6sSeDPHpsM99HEv/AF0kvljHA5I9K+6dF+HPxS+FPgT4p/tsftAftMal8ctX8A/DvxMLCxTw7baDpOntcWqzTTW6woTLI5tkjUGVuGPFfmV+zl+z5448Of8ABot40tPDNjNe674tsr7xDLFbK0kktsurwF2CgFm22drk4ByAac2GJb9omuibPsL/AII0/Hzxp8DP+CfXxd/4LCf8FAPGep3n/CytVm1lbe4uJJYIbPT3e0tYLC1J2RyXVy7xRJGBlFhB4Umvo39hX/gq5+3d+1z+xT8Tfjl4Z+Cdr4j+JnhPxs/hvTvB9vf/ANjqsEkdtMDeXV60mySzScichQXK/Kq5wPgP/gmN8PvHX/BUrw/8BfDF54dvNB/Zd/Z20rT5nttRTYPGHjS2gBdxHuIk0+wuWd0PKM45yzbY/onwJ8bvjV/wSH/bH/aC+HviX4M+N/iL4L+Lvir/AITnwbqHhDThqKSXd/bpHe2Fwysq2zLLGCGk4ABJBBUmEiaNZpRk9uvqdZ+2x/wUk/4KI/sDf8E/9d+N37Xtr4R8N/Frx5rcHh7wPoGgO93p+jiSJnlu7+8uWYXEscaSytyIVIjG3Bavl7/gif8Asv8AxJ+KX7Y9j+21ZeL/ABf4v8KaXoGo2fiXxn4jubiO08beINS2pJDpWnT7Suj6YA3kzvEnnS4KgKNq437VX7D3/BXX9syTQv8AgpR8Z9AsJtb+H3iKx1bwt8CTNFNAuiwy5u1u7h/3EuqXKgMQQRsyvB2xD9OB/wAFIf29Pj/okHwy/Yv/AGV/FHhHxFcILeXW/iQLbR9A0NiMFykM0txfeTyVjgRA4Ax/dpuV2D96fNL5Hxn/AMFMvB2g+Nf+C5v7EX7MfhPT7Wz0Lwsl14jj06ziWC3t0gmknPlxRhURf9AXgAdK/Xn9tD4I/Bv9nr4A/Hr9snQbe/fxhJ4H8QvLd3WqahdxRrJZu5S3tLi5e1t1LohxDEnTA4JB/Cb9nP8AZM+InwO/4OPPBNl8Z/Ht/wDEvxtJ8LtS8Ua7r9+ojR7+6eax8uxtlyltZwRyBIIR0GScsxr2z/guj4m1v9jn9iHxt8GfA/iTxB8QviR8ZNMv5NXvtdvVuPsHhXRYmuNTnhtYkhtLSFUkS2QRQq0kk+SzuopFQbUZzfmfSn/Bu/J8Mv2bv+CO3wz134la9pnhs+KrnVdYkk1K7itFeS41CWCMhpmQMzJDHwPUdzXxZ/wXT/4KYX95+1Nof/BNXwV4/wBT+HPhpdPTU/H+r6DbSz69eJcqr2eh6NHCpla7uo2B+QKP3iF3CK4b9ef2Df2Zf2Zj/wAE0/2fNd+PHhHw9ro8EeA9L1C1v9bsLa8/s4vZx3dxcQvcI/kncPMZ1wcqDngV+JvwM8eftb/Dn9sHxD/wWR1j4I6p8Svhl+0Ppzx6XD4XtobrxJ4a0/T3Fpot2baYozfb7GNJ5DEwOHAbBXazCafsowXz9D9ef+CF/wCyb8XP2UP2YPED/FzT9U8Mnxt4iute0jwnq2oSanc6Bpbxxw2trPcSM+67lWPz7kKcCR8YDAgXf+CRP7Jfh/8AZz8fftJeP/D/AMQtF8fn4ifEu+1S7XRcsukXKKWfT7mQsQ1xEs6FwMbc4xXzp4Vi/wCCln7cnh1fgl8JfDviT9mj4SXU00ut+LfGV8moePdWjunZp4dNt1kmTT/MyV86V/3SY8lBgIfpv/giJ8df2ZfjF+zl4w8J/sbeCn8GfDj4beMb/wAIaf57b7rVLiygt57zUrgks5kuJrgndI7yMAGcgnYtwudFG1korRHhX/BTGRD/AMFif2DIc/N/b/i9sew0Nh/Wv6Eq/nk/4KSxfaP+C1H7B0I6pqPjSXH+7oyjP61/Q3VmwUUUUAf/1f7Yf2xf2frj9qr9mPxx+zrb67c+Gx4z0e60iS/tY4JZI47pDG42XEcsZDqSjZTIUkqQwBH8I3w68UfF79qT/gm1qsPxX/aY+Iz/ABh+CWp3Vta+BYdCtb21i1vwnKRZCO7ttHlmV3iQKpnuCd5PmEoTn/RPYbhtPeuc0Lwd4W8MSXsvhzT7fT21K4e7uzbRJD59xIAHml8sDzJGCgF2yxAGTxQB/CF/wRDfQPj1+yrcaN46+LPxkiufA/iO+8P22keF9LjuLWHTkK3FkWlTSppIneOUlkebK44CrgV9wf8ABXzwjovh3xJ+wN4C0W61+/sJvic7ibxSGGrPm7syftSukbAguQoKDCba/q6+H/wg+Fnwon1i5+Gfh7TtAk8Q3n9o6m2n20Vv9ruzGkRnm8tV3yeXGi7jzhQO1fzof8HB/l2H7Q37Ffii44g074qwLIx6DzZLIj89hqZ7HJjlek/66n1J/wAFMPGXhz9kj9lf9ov9q7wVa+KLHxtd6S3h7TZdV1O9l0yfUNYMVlaPpljJcyWsarNIhZo4Y2+VuxOfw9/bAl0P9mz9rX9hH9m/wPodzev+zPqXguw1n7OU8vf4xSS2EbGSVFE++waRS3Db+WHAP7Sf8Fh7Vv2g/wBo39lX9ge3PmWvjfx43ivXYk6/2P4Ttzdy7ueFeWREBwRv2nqK/Av9qv8AZmtPHP8AwcReP/2ef2u/FniDwnpPx0i0TUfCWuaDdrZAXWkmGbR0YSq6O0UlrNZrtKss7I68uMFtTSVWMZu/ofVfxR/4Jt/to/E79vv42fsbaZ4auLH4BfHTx9o/xE8SeMI5FFu+kWMTTXGlRDcWa5ub4ohXGVEYfHl8n+jd/jR8ffDGpP4S8Dfs167daVopOn2F4dX8OW0Mlpbny4Whjk1AzpEUUFVkRWAxuUHivkzw1/wRf0Lwz4y0u2tvjf8AFK++HkF1qd7feEb3xPqBhnkvSGtljvrea3vIY7RzIwTzGEhb5+gr2u4/4Iz/ALAF9K1xqnh/xDeTN1ln8YeJnc/VjqdOw6VBQvbqfKX/AAWZ+NnxUX/gj98eNd+J/gebwFO2lWmnWcUuoWd+1wL68gilybRnWMBSVIJOc8dKf+wx8T/jL8JP2cvgp+xj8DfDmharqmn/AAY0LxVctrWqT6b5H25mgDIsFhfedmUMWU+Xg45O7j5D/wCC8v7K/wACf2M/+CP/AI3+Hn7PGlXOj23jrxVoEF4lzqN/qTzzNcKFIe/uLiRcJEPlUgcdM81+j/xO/wCCLH7If7S/j3wj8X/j3DrV9qfhrwPpvgy3tLLVLrTbaOCwczLMPsbxS+budkILlNuPl3AGptqTBfvn6H8//wDwRH/4Kv8A/BTL9ub9uzXvh18S9d8PyJF4ClurDRntpLPSLe4tNVS2uJ0hs0ErXDMrA73IVdwUjOK/ql1K1/4KQJDv0m7+G7v/AHZbXWlH/fS3DH/x2vwD8K/8GmP7OHgP9rWz+I3g7xx4ksfhp/Yl/Beafb6vdWmutqlzeSTQtFf2wjUWkULqhjYFmZNz7ixavsq9/wCDcj9ny0B/4QH45fG/w2e32Pxxd4B9QGjP86s6D7zbWv8Agrbpge4Phz4S6uo6RLrGvaezD/efT7lc/hXCeIPFH/BazVDLc+DfBfwa0VIUJSLUNe1/UXlYfwhoNNtVj3dNxBx1INfGX/Dg74u+HrYQ/Dn9tn476Zs+6l3rsd+gPbiWNSR9TXLX/wDwSE/4LBeG18z4U/8ABQLxShj+5Hrnh+zv1IHQMxm59zihgWfiZrmo/CH/AIL0/BP41fHWOz8NHxx8FdX0rUZDcA2NtqWmyf2hdwrcPgMkSKSH4yuDjnnx/wAZ/DrxL/wUX/ZV/a+/4KDXFrLPY+OvAms+C/hYrLtd/CmkxSzNeohAK/2rqCyTDOGMSRjGMZ+q9E/4JlftX/GT4UD4Q/8ABVafwV+07baLqL6toGr/AOl+F9VtpnQRyW0v2SGWJ7eRQVfaVLKxV1kCrjy3x544/wCDjv4QeLJtH+DXwJ+D2t/DCwMdrpnhnTtYljnt9LhVYxbLcXJsYy3ljaCLcIOgjKjBz5TnlSbbPLJfj3B+2X/wTp/Ze/4Jv/s9apu1/wCNfhHR08VzWzfvdF8G6XBHDr08pH+qknkiOnxA8s8jhfu5rzL/AILSf8FkfiB+y7+yZe/BH9jn4deO/AGpWuqW3hvTfFt/p0WkafbQ6e4cx6abpmkuTPbwGONlgKiNizMrFQcX4e/tCfGX/gmt4r1nxb+zT/wTK8YaPJ4rf7R4lvNM1iHUWXYxkSCye2huwtsjtI4iURR7m4QHp+LH/BSv/gs18Fv+CjX7cXwT8O/tP+D/ABT8Ivhp8KNTNx4v07V7Rrm/iuZLiJ7kPb24LgeXBHApaMOvmOSvGDUIPcicZqm11P7Wf+CUHx6+MvxE/YhGnftNWN7p/wATvhs8vh/xW2oXSXktzf29pBfpfCaNUUpd213DMoCgJuKc7cn4C/4NRNPB/wCCXWo+MgvHif4heJtUDf3t00UG7/yDj8K+otO/4Klf8Eu/jJ8C/ip8R/2WPil4Y1LxJrHh6/1G8sVvFs9QuJrLTJI4SbO5MUpdIYkT5I87UUduPxR/4JHftd/tl/sGf8EaPgdqnwK/Z/T4p+ENYXVb/UNWbxTp+jTpd3esXoFpBZ3MbSSybEVlfOGztAyCao6krKx+q3/BQuRZf+C5v7ClgOSIvHs+PZdLhXP61/QrX8l3ib9pfUv2w/8AgtJ+xH8R77wP4l+Hl/p+hePv7R0DxTZNZ3tnOtrAjkdY54WDKY54mKOD/CwZR/WjQMKKKKAP/9b+/iiiigAr+dX/AIOY/A9637B3h79obR4GluvhH488PeJ3ZRkrarcG1nz6KPPRz/uCv6Kq88+K/wAKfh98cfhvrfwi+K2lw634b8R2kthqNhcAmKe3mUq6NggjIPBBBBwQQQDUyVzOrDmi4n4Zfsc+J9G/bn/4LE/Fb9sLw5Oup+Cvg34a0/4feGryFhLaz6jqoXU9YlhkBKOY/wB1ASh4xz1Gfob/AIKsfsifsR/F24+HP7TX7XFprl5f/DXWoI/D1n4caQX2q6hqM0S2emhYB5shlu0iMKrJFiT70iqSa+8v2TP2Qf2fP2IPg9a/Aj9mjw+nhzw1azy3QtxLLPJLcTkGWaaaZnlkkbAG5mOFAUYAAr1X4p/CvwH8afAWpfDP4l6cmq6Jq8XlXNu7Mu4AhlZXQq8ckbqrxyIVdHVWUhgCFbTUmFL3bS1Pk39mb9p34veOPitrPwQ/aQ8H23gnxSdOj8S6PZ2V+NSR9FllFs0d1cIqxi/tbgbLlIt0OJEMTuAxH3oCCK+VPgN+yP8AC79nvXtV8b6Hd614i8SaxBFaXeueJNTuNW1FrO3Znhs0nuGPl28buziOMKGdi77nO6neGv2zP2dPFHx11T9nbSfEsDeKNKcwNA6vHDPdIu+4tLW5cCG5urVCrXNvC7Swh1LqM8ZwqLY1bsfkD/wcg2beL/2c/gn8IlBY+MPjL4U07aOSQ7zggfnX9EUIKpg9cn+Zr8L/APgsDo0fjb9oz9irwHOhaG6+M9rqTHB2g6Vpl5eICcYzvQEAnnHtX7qKBgVpDbUyhH35MdRRRVmwUUUUAFNYgDmkZ1APtXzlP+1J8H3/AGibX9lvR9UXVfGj6fJqt7p9jidtNso8BJ9QKt/oyzOypCH+aRj8q4yRE52A4X4+ftH/ABG8D/EXS/gp8BfBMXjfxhqGnT6zNBeamuj6fZ6fDIsCy3F4be6fzJ528uCKO3fcVdnaNFyfkH/gnV+xh+xZDfeOv20PhP4Mv9K1z4xXc8XijSfEUy6i1hqOm3tzb6jaJ5nmgD7csxlIkkSRlVkITaB9sfH79kvwZ8efEuj+Pv7f8Q+DfFGhwT2VvrXhi/FjeNZXRVp7ObfHNDLA7ojgPGWjdQ8TI2SfZfhD8JvA/wADfh3pXwr+G1mbHRdHiMVvE0jyudzF5JJZZC0ksssjNJLI7M7uzMxJJNZQkS463Z+Q/wC2B/wbt/8ABKf9sG2ur7W/htaeCNenYuus+Dgmj3KuerNFEhtZSx5YyQkn+9X5peJ/+CP3/BXP4WeDNM/Yn/Z88XfCPxz+zj4buBLoGmfEnw//AGlfWSK7yq1xEtq8U9xG0smJUZd2TwgJA/rworoKPk34Gfsy2Xg7w14A8Q/GeHQvEnxF8D6LJo9v4g07SItLjt4LkILi30+2VpPslqyxRIIlc/LGua+sqKKACiiigD//1/7+KKKKACiiigAooooAw/EemTaxoV5pFrdzWEl3bywrc220TQs6lRJGXVl3oTuXcpGQMgjivzb/AGHv2BdO/Zms73SvF8VrqL2N8s1rPFJJNb6ndxqdviG4tLtZDZ65MJHivZredkuceYcFtqfqBTSgJzWcodgPnn4p/Frwd4R+Kfw++FGoaS2ta34uv7prFI1iY2ENhbPNcajIZCCkURaOHcmXLzoo4Jr6CDHOa+TPFn7Llxqf7VWhftX+EvE1zpeqWGlN4f1HTp4IbyyvNKaZroxwh9ktncNcFHeeKQiRY1SSNtqFfrEe9Yyk4lxsSeZ/n/IpPNB6fz/+tUZGQRX5l/stwfGe6/bD+MPhnxf8TvEPiTw74FvtMtNP0rUIdKWD/ia6XDqEnmS21hBcMYXlxF+94TAfeeahVZdyXufpx5o6/wBa8z+Mfxi+HHwE+G2q/F74u6tDoPhvQ4hPf6hcFhDbxllTfIVViFBYZOMAcnivn39sq88b+GtG8AeP/BMmot/YfjfRW1K107e32rTr6VtPuEnjT78MYuhOwIKqYwxxtzX0Z8Vvhr4U+MXwz1/4TeN4Dd6N4l0+40y9iB2s0F1G0Um1hyrBWJVhyrAEciq55XV2Nqz0PIfhL+1X8MvjP8UNb+GPhC4juW0/StO13T76GeK4tNV0vUvMjW6tJImZWSK4hkgkGcq4HZhnmvjD+xz4H8eeJdF+J/w3mj8EeOdA1kazba7p9uhlnaby47+2vkBT7Vb31vEsMySNkbY5EIeJCPJP2X/+CbXwl/Z98YeGvjfOob4k6VoMmh6vqukNLp1hrXnGIy3d3piObU3MrQRyPKEDmQbiSAoX9IVXByaqz5ibt7jEUsOanooreEbIAoooqgCiiigAooooA//Q/v4ooooAKKKKACiiigAooooAKTC0tFKwDSgPSqcOnWVvPLc28SJJMQZHVQGcgBQWI5JAAAznjir1FS6cQIxGucnrT8LS0VSigCiiimAUUUUAFFFFABRRRQAUUUUAf//R/v4ooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigD/0v7+KKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooA/9k=" alt="Logo oficial C.E.I.P. Muelle del Tinto">
             </div>
-            <span class="math-orbit mo-1">+</span>
-            <span class="math-orbit mo-2">×</span>
-            <span class="math-orbit mo-3">π</span>
-            <span class="math-orbit mo-4">÷</span>
           </div>
           <div>
             CEIP Muelle del Tinto
@@ -3188,6 +3172,8 @@ body[data-fontsize="xlarge"] .ans-btn {
             <button onclick="closeAulaDropdown();CustomQuestionsManager.openModal()"><i data-ico3d="book" data-ico-size="18"></i> <span>Mis Retos Propios (JSON)</span></button>
             <button onclick="closeAulaDropdown();SdAHub.openModal()"><i data-ico3d="diploma" data-ico-size="18"></i> <span>SdA LOMLOE y Licencia REA</span></button>
             <button onclick="closeAulaDropdown();AccessibilityManager.openModal()"><i data-ico3d="shield" data-ico-size="18"></i> <span>Accesibilidad Universal</span></button>
+            <button onclick="closeAulaDropdown();PresentationHub.openModal()"><i data-ico3d="spark" data-ico-size="18"></i> <span>QR y Modo Presentación</span></button>
+            <button id="btn-scenery-cycle" data-sc-idx="0" onclick="PresentationHub.cycleScenery()"><i data-ico3d="compass" data-ico-size="18"></i> <span id="scenery-cycle-label">Escenario: Doñana al Atardecer</span></button>
             <button onclick="closeAulaDropdown();IntroCinema.open(true)"><i data-ico3d="play" data-ico-size="18"></i> <span>Ver Intro Animada</span></button>
             <button id="btn-pwa-install" onclick="closeAulaDropdown();PWAInstaller.promptInstall()"><i data-ico3d="download" data-ico-size="18"></i> <span>Instalar App (iPad / Móvil)</span></button>
             <div class="aula-drop-sep"></div>
@@ -3576,6 +3562,31 @@ body[data-fontsize="xlarge"] .ans-btn {
       <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
         <button class="choice-btn" style="flex:1;" onclick="SdAHub.closeModal()">Cerrar</button>
         <button class="choice-btn selected-gold" style="flex:2;" onclick="SdAHub.printSdA()">🖨️ Imprimir SdA Oficial (A4)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 11: MODO PRESENTACIÓN, CIFRAS CLAVE Y CÓDIGO QR -->
+  <div class="modal-overlay" id="present-qr-modal">
+    <div class="modal-box" style="max-width:620px;">
+      <div style="font-size:11px;font-weight:900;color:#fde68a;text-transform:uppercase;letter-spacing:1px;">Presentación • Innovación Educativa</div>
+      <h3 style="color:#38bdf8;font-size:21px;margin:4px 0 10px;">🎤 Modo Demo y Acceso QR en Directo</h3>
+      <div style="display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0b2033;border:1.5px solid #38bdf8;border-radius:16px;padding:14px;margin-bottom:12px;">
+        <div style="background:#ffffff;padding:8px;border-radius:12px;border:3px solid #f59e0b;box-shadow:0 6px 18px rgba(0,0,0,0.45);">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=https%3A%2F%2Fcmrteacher.github.io%2FsogatiramatematicaHuelva%2F" alt="Código QR Sogatira Matemática" width="144" height="144" style="display:block;border-radius:6px;">
+        </div>
+        <div style="text-align:left;flex:1;min-width:210px;font-size:13px;line-height:1.55;color:#e2e8f0;">
+          <div style="font-weight:900;color:#fde68a;margin-bottom:4px;">Escanea y juega desde el móvil o iPad:</div>
+          <div>✅ <b>2.300+ retos únicos</b> sin repetición</div>
+          <div>✅ <b>4 perfiles NEAE / DUA</b> visuales y reales</div>
+          <div>✅ <b>18 territorios</b> LOMLOE (Andalucía + resto de España)</div>
+          <div>✅ <b>PWA offline</b> + Sala Online sin PIN</div>
+          <div>✅ <b>100% RGPD</b> sin anuncios ni rastreo</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
+        <button class="choice-btn selected-gold" style="flex:1.5;min-width:200px;" onclick="PresentationHub.loadDemoClass()">📊 Cargar Clase Demo 3ºA (Jurado)</button>
+        <button class="choice-btn" style="flex:1;min-width:120px;" onclick="PresentationHub.closeModal()">Cerrar</button>
       </div>
     </div>
   </div>
@@ -3990,9 +4001,39 @@ const AdventureAudio = (() => {
   let nextStepTime = 0;
   let currentStep = 0;
   let duckFactor = 1.0;
+  let tensionLevel = 0.0; // 0.0 (calm) .. 1.0 (exciting finale!)
+  let reverbNode = null;
+  let reverbGain = null;
 
   function setDucking(isSpeaking) {
     duckFactor = isSpeaking ? 0.30 : 1.0;
+  }
+
+  function setTension(ratio) {
+    tensionLevel = Math.max(0, Math.min(1, Number(ratio) || 0));
+  }
+
+  function createReverbImpulse() {
+    if (!ctx) return;
+    try {
+      const rate = ctx.sampleRate;
+      const len = Math.floor(rate * 1.45);
+      const impulse = ctx.createBuffer(2, len, rate);
+      for (let ch = 0; ch < 2; ch++) {
+        const d = impulse.getChannelData(ch);
+        for (let i = 0; i < len; i++) {
+          d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6);
+        }
+      }
+      reverbNode = ctx.createConvolver();
+      reverbNode.buffer = impulse;
+      reverbGain = ctx.createGain();
+      reverbGain.gain.setValueAtTime(0.22, ctx.currentTime);
+      reverbNode.connect(reverbGain);
+      reverbGain.connect(ctx.destination);
+    } catch (e) {
+      reverbNode = null;
+    }
   }
 
   // Non-repeating musical state
@@ -4016,6 +4057,7 @@ const AdventureAudio = (() => {
       if (!AC) return;
       ctx = new AC();
       createNoiseBuffer();
+      createReverbImpulse();
     }
     if (ctx.state === 'suspended') {
       ctx.resume().catch(() => {});
@@ -4081,6 +4123,7 @@ const AdventureAudio = (() => {
     osc2.connect(filter);
     filter.connect(gain);
     gain.connect(ctx.destination);
+    if (reverbNode) gain.connect(reverbNode);
 
     osc1.start(time);
     osc2.start(time);
@@ -4111,6 +4154,7 @@ const AdventureAudio = (() => {
     oscOct.connect(filter);
     filter.connect(gain);
     gain.connect(ctx.destination);
+    if (reverbNode) gain.connect(reverbNode);
 
     osc.start(time);
     oscOct.start(time);
@@ -4141,6 +4185,7 @@ const AdventureAudio = (() => {
     harm.connect(hGain);
     hGain.connect(gain);
     gain.connect(ctx.destination);
+    if (reverbNode) gain.connect(reverbNode);
 
     osc.start(time);
     harm.start(time);
@@ -4309,7 +4354,8 @@ const AdventureAudio = (() => {
 
   function scheduleStep(stepIdx, time) {
     if (!currentPhrase) pickNextPhrase();
-    const stepDur = 0.118; // ~127 BPM crisp adventure march
+    // Dynamic tempo: gently accelerates as rope nears victory for exciting finale tension!
+    const stepDur = 0.118 - tensionLevel * 0.016; // ~127 BPM up to ~147 BPM
 
     // Lead melody
     for (const [s, midi, d] of currentPhrase.lead) {
@@ -4643,6 +4689,7 @@ const AdventureAudio = (() => {
     playRopePull,
     playVictoryFanfare,
     setDucking,
+    setTension,
     isMusicOn: () => musicOn
   };
 })();
@@ -4666,9 +4713,49 @@ const Arena3DEngine = (() => {
 
   let shake = 0;
   let calmMode = false;
+  let sceneryId = 'donana'; // 'donana' | 'tinto' | 'aracena' | 'odiel'
   let leftState = { mode: 'idle', timer: 0, bubble: '', bubbleTimer: 0 };
   let rightState = { mode: 'idle', timer: 0, bubble: '', bubbleTimer: 0 };
   let dustParticles = [];
+
+  const SCENERIES = {
+    donana: {
+      name: 'Doñana al Atardecer',
+      sky: ['#091b2e', '#163b54', '#b45309', '#f59e0b', '#10261c'],
+      sun: 'rgba(254, 240, 138, 0.88)',
+      sunGlow: 'rgba(245, 158, 11, 0.34)',
+      hills: 'rgba(9, 28, 36, 0.72)',
+      ground: ['#14532d', '#1e4620', '#854d0e', '#451a03']
+    },
+    tinto: {
+      name: 'Muelle del Tinto',
+      sky: ['#071324', '#1d3557', '#9a3412', '#ea580c', '#2a120a'],
+      sun: 'rgba(255, 237, 213, 0.90)',
+      sunGlow: 'rgba(234, 88, 12, 0.38)',
+      hills: 'rgba(42, 18, 14, 0.78)',
+      ground: ['#431407', '#7c2d12', '#92400e', '#290d05']
+    },
+    aracena: {
+      name: 'Sierra de Aracena',
+      sky: ['#06202a', '#0f4c5c', '#15803d', '#86efac', '#0a2614'],
+      sun: 'rgba(254, 249, 195, 0.86)',
+      sunGlow: 'rgba(74, 222, 128, 0.25)',
+      hills: 'rgba(6, 44, 27, 0.76)',
+      ground: ['#14532d', '#166534', '#3f6212', '#1a2e05']
+    },
+    odiel: {
+      name: 'Marismas del Odiel',
+      sky: ['#0c1230', '#312e81', '#be185d', '#f9a8d4', '#12182b'],
+      sun: 'rgba(252, 231, 243, 0.90)',
+      sunGlow: 'rgba(244, 114, 182, 0.36)',
+      hills: 'rgba(30, 27, 75, 0.74)',
+      ground: ['#0c4a6e', '#0369a1', '#0e7490', '#082f49']
+    }
+  };
+
+  function setScenery(id) {
+    if (SCENERIES[id]) sceneryId = id;
+  }
 
   function setCalmMode(val) {
     calmMode = !!val;
@@ -5163,34 +5250,50 @@ const Arena3DEngine = (() => {
     shake *= 0.86;
     if (shake < 0.005) shake = 0;
 
-    // 3D camera with subtle breathing + shake + subtle follow
+    // 3D camera with subtle breathing + shake + subtle follow + tension zoom
+    const camTension = Math.min(1, Math.abs(visualRope) / 10);
     const camX = -visualRope * 0.08 + (Math.random() - 0.5) * shake * 0.45;
     const camY = 2.35 + Math.sin(t * 0.8) * 0.06 + (Math.random() - 0.5) * shake * 0.35;
-    const camZ = 10.6;
+    const camZ = 10.6 - camTension * (calmMode ? 0 : 0.45) - shake * 0.25;
     const pr = (x, y, z) => project(x, y, z, w, h, camX, camY, camZ);
 
-    // 1. EXPEDITION DOÑANA SKY BACKDROP
+    // 1. DYNAMIC HUELVA SCENERY BACKDROP
+    const sc = SCENERIES[sceneryId] || SCENERIES.donana;
     const skyGrad = ctx.createLinearGradient(0, 0, 0, h);
-    skyGrad.addColorStop(0, '#091b2e');
-    skyGrad.addColorStop(0.42, '#163b54');
-    skyGrad.addColorStop(0.64, '#b45309');
-    skyGrad.addColorStop(0.70, '#f59e0b');
-    skyGrad.addColorStop(1, '#10261c');
+    skyGrad.addColorStop(0, sc.sky[0]);
+    skyGrad.addColorStop(0.42, sc.sky[1]);
+    skyGrad.addColorStop(0.64, sc.sky[2]);
+    skyGrad.addColorStop(0.70, sc.sky[3]);
+    skyGrad.addColorStop(1, sc.sky[4]);
     ctx.fillStyle = skyGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Golden Doñana Sun glow
+    // Golden Sun / Atmospheric glow
     const sunX = w * 0.5 - camX * 14;
     const sunY = h * 0.44;
-    const sunGrad = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, Math.min(w, h) * 0.42);
-    sunGrad.addColorStop(0, 'rgba(254, 240, 138, 0.85)');
-    sunGrad.addColorStop(0.35, 'rgba(245, 158, 11, 0.32)');
+    const sunGrad = ctx.createRadialGradient(sunX, sunY, 6, sunX, sunY, Math.min(w, h) * 0.44);
+    sunGrad.addColorStop(0, sc.sun);
+    sunGrad.addColorStop(0.35, sc.sunGlow);
     sunGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
     ctx.fillStyle = sunGrad;
     ctx.fillRect(0, 0, w, h);
 
-    // Distant Doñana stone pines & dunes silhouettes
-    ctx.fillStyle = 'rgba(9, 28, 36, 0.72)';
+    // Drifting soft parallax clouds
+    if (!calmMode) {
+      ctx.save();
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.09)';
+      for (let c = 0; c < 4; c++) {
+        const cx = ((t * (7 + c * 2.5) + c * 240) % (w + 220)) - 110;
+        const cy = h * (0.14 + (c % 2) * 0.09);
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, 58 + c * 10, 12 + c * 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+
+    // Distant stone pines & dunes silhouettes
+    ctx.fillStyle = sc.hills;
     ctx.beginPath();
     ctx.moveTo(0, h * 0.56);
     for (let x = 0; x <= w; x += 28) {
@@ -5209,10 +5312,10 @@ const Arena3DEngine = (() => {
     const gNearL = pr(-14, 0, 4.0);
     if (gFarL && gFarR && gNearR && gNearL) {
       const groundGrad = ctx.createLinearGradient(0, gFarL.sy, 0, h);
-      groundGrad.addColorStop(0, '#14532d');
-      groundGrad.addColorStop(0.35, '#1e4620');
-      groundGrad.addColorStop(0.65, '#854d0e');
-      groundGrad.addColorStop(1, '#451a03');
+      groundGrad.addColorStop(0, sc.ground[0]);
+      groundGrad.addColorStop(0.35, sc.ground[1]);
+      groundGrad.addColorStop(0.65, sc.ground[2]);
+      groundGrad.addColorStop(1, sc.ground[3]);
       ctx.beginPath();
       ctx.moveTo(gFarL.sx, gFarL.sy);
       ctx.lineTo(gFarR.sx, gFarR.sy);
@@ -5503,7 +5606,7 @@ const Arena3DEngine = (() => {
     }
   }
 
-  return { mount, stop, setRope, triggerPull, setCalmMode };
+  return { mount, stop, setRope, triggerPull, setCalmMode, setScenery, SCENERIES };
 })();
 
 /* =========================================================================
@@ -11531,6 +11634,70 @@ const SdAHub = (() => {
 })();
 
 
+/* ---------- 7. MODO DEMO PRESENTACIÓN Y CÓDIGO QR PARA EL JURADO ---------- */
+const PresentationHub = (() => {
+  const APP_URL = 'https://cmrteacher.github.io/sogatiramatematicaHuelva/';
+
+  function loadDemoClass() {
+    if (typeof EvaluationEngine === 'undefined' || typeof QuestionBank === 'undefined') return;
+    const demoCls = 'Demo 3ºA';
+    EvaluationEngine.createClass(demoCls);
+    EvaluationEngine.clearAll(demoCls);
+    const demoRoster = ['A.G.', 'B.L.', 'C.R.', 'D.S.', 'E.M.', 'F.P.'];
+    EvaluationEngine.addRosterBulk(demoRoster.join(', '), demoCls);
+
+    const sampleSets = [
+      { name: 'A.G.', grade: '3prim', ok: [true, true, true, true, true] },
+      { name: 'B.L.', grade: '3prim', ok: [true, true, true, false, true] },
+      { name: 'C.R.', grade: '3prim', ok: [true, false, true, true, false] },
+      { name: 'D.S.', grade: '3prim', ok: [true, true, true, true, false] },
+      { name: 'E.M.', grade: '3prim', ok: [false, true, true, true, true] },
+      { name: 'F.P.', grade: '3prim', ok: [true, true, false, true, true] }
+    ];
+    const filters = ['mul', 'div', 'prob', 'sum', 'ser'];
+    sampleSets.forEach(s => {
+      s.ok.forEach((isOk, idx) => {
+        const q = QuestionBank.generateUnique(s.grade, 'inter', filters[idx]);
+        EvaluationEngine.logAttempt(s.name, s.grade, 'general', q, isOk, 2.8 + (idx * 0.9), demoCls);
+      });
+    });
+
+    closeModal();
+    if (typeof openEvalModal === 'function') openEvalModal('class');
+    if (document.getElementById('menu-3d-preview') && typeof showMenu === 'function') showMenu();
+  }
+
+  function openModal() {
+    const m = document.getElementById('present-qr-modal');
+    if (!m) return;
+    m.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const m = document.getElementById('present-qr-modal');
+    if (m) m.style.display = 'none';
+  }
+
+  function cycleScenery() {
+    if (typeof Arena3DEngine === 'undefined' || !Arena3DEngine.SCENERIES) return;
+    const keys = Object.keys(Arena3DEngine.SCENERIES);
+    const btn = document.getElementById('btn-scenery-cycle');
+    const curIdx = parseInt(btn?.getAttribute('data-sc-idx') || '0', 10);
+    const nextIdx = (curIdx + 1) % keys.length;
+    const nextKey = keys[nextIdx];
+    Arena3DEngine.setScenery(nextKey);
+    if (btn) {
+      btn.setAttribute('data-sc-idx', String(nextIdx));
+      const lbl = document.getElementById('scenery-cycle-label');
+      if (lbl) lbl.textContent = `Escenario: ${Arena3DEngine.SCENERIES[nextKey].name}`;
+    }
+    if (typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(580, 0.07, 'triangle');
+  }
+
+  return { APP_URL, loadDemoClass, openModal, closeModal, cycleScenery };
+})();
+
+
 /* =========================================================================
    ONLINE CLASSROOM MULTIPLAYER — FIREBASE REALTIME DATABASE + 3D SYNC
    Project: sogatira-muelle-tinto (europe-west1)
@@ -12984,6 +13151,9 @@ function updateRope() {
     }
   }
   const scoreEl = document.getElementById('rope-score-status');
+  if (typeof AdventureAudio !== 'undefined' && AdventureAudio.setTension) {
+    AdventureAudio.setTension(Math.abs(ropePosition) / WIN_PULLS);
+  }
   if (scoreEl) {
     if (ropePosition > 0) {
       scoreEl.innerHTML = `🟢 Ventaja ${escapeHtml(p1Name)}: <b>+${ropePosition}</b> de ${WIN_PULLS} tirones`;

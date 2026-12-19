@@ -2892,9 +2892,257 @@ body.is-pwa-standalone #fab-profe-icon {
   background: #e11d48;
   color: #fff;
 }
+
+
+/* =========================================================================
+   CINEMATIC ANIMATED INTRO, ACCESSIBILITY, ERROR EXPLAINER & FEEDBACK
+   ========================================================================= */
+#intro-cinema-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #04101d;
+  transition: opacity 0.32s ease, transform 0.32s ease;
+}
+
+#intro-cinema-overlay.intro-exit {
+  opacity: 0;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+#intro-cinema-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.intro-cinema-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 28px 24px;
+  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.intro-badge {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #fde68a;
+  background: rgba(6, 20, 32, 0.72);
+  border: 1.5px solid rgba(252, 211, 77, 0.55);
+  border-radius: 999px;
+  padding: 5px 16px;
+}
+
+.intro-title {
+  font-size: clamp(32px, 6.2vw, 60px);
+  font-weight: 900;
+  line-height: 1.06;
+  background: linear-gradient(180deg, #fef9c3 0%, #fbbf24 55%, #ea580c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.72));
+}
+
+.intro-sub {
+  font-size: clamp(14px, 2vw, 17px);
+  font-weight: 700;
+  color: #e0f2fe;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.intro-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.btn-intro-enter {
+  background: linear-gradient(180deg, #10b981 0%, #059669 60%, #047857 100%);
+  color: #fff;
+  border: 2.5px solid #a7f3d0;
+  border-bottom: 6px solid #064e3b;
+  border-radius: 18px;
+  padding: 15px 32px;
+  font-size: clamp(17px, 2.2vw, 22px);
+  font-weight: 900;
+  cursor: pointer;
+  letter-spacing: 0.8px;
+  box-shadow: 0 12px 32px rgba(16, 185, 129, 0.5);
+  transition: transform 0.14s, filter 0.14s;
+}
+
+.btn-intro-enter:hover {
+  transform: translateY(-2px) scale(1.03);
+  filter: brightness(1.08);
+}
+
+.btn-intro-skip {
+  background: rgba(15, 23, 42, 0.72);
+  color: #cbd5e1;
+  border: 1.5px solid rgba(148, 163, 184, 0.5);
+  border-radius: 16px;
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.btn-intro-skip:hover {
+  color: #fff;
+  border-color: #fde68a;
+}
+
+.intro-pref {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #cbd5e1;
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+/* Step-by-step error explanation banner */
+.error-explain-banner {
+  margin-top: 10px;
+  background: rgba(14, 116, 144, 0.25);
+  border: 1.8px solid #38bdf8;
+  border-radius: 14px;
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #e0f2fe;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  animation: fadeInUp 0.22s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Student self-assessment feedback pill */
+.feedback-pill-box {
+  margin: 12px 0;
+  background: rgba(15, 36, 56, 0.78);
+  border: 1.5px solid rgba(56, 189, 248, 0.35);
+  border-radius: 14px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fb-btn {
+  background: rgba(30, 58, 82, 0.85);
+  color: #f8fafc;
+  border: 1.5px solid rgba(252, 211, 77, 0.45);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.12s, background 0.12s;
+}
+
+.fb-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(245, 158, 11, 0.32);
+}
+
+/* Accessibility Universal Modes */
+.a11y-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+.a11y-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0b2033;
+  border: 1px solid #2b4e6d;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: #e2e8f0;
+  cursor: pointer;
+}
+
+.a11y-row input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+body.a11y-dyslexia * {
+  font-family: 'Verdana', 'Trebuchet MS', Arial, sans-serif !important;
+  letter-spacing: 0.04em !important;
+  word-spacing: 0.12em !important;
+}
+
+body.a11y-contrast {
+  filter: contrast(1.18) saturate(1.12);
+}
+
+body.a11y-reduced-motion .ico3d,
+body.a11y-reduced-motion .ceip-coin-face,
+body.a11y-reduced-motion .profe-medallion-3d,
+body.a11y-reduced-motion .math-orbit,
+body.a11y-reduced-motion #fab-profe-icon {
+  animation: none !important;
+}
+
+body[data-fontsize="large"] .q-text,
+body[data-fontsize="large"] .ans-btn {
+  font-size: 1.12em !important;
+}
+
+body[data-fontsize="xlarge"] .q-text,
+body[data-fontsize="xlarge"] .ans-btn {
+  font-size: 1.24em !important;
+}
   </style>
 </head>
 <body>
+  <!-- INTRO CINEMATOGRÁFICA ANIMADA (100% OFFLINE PWA, SE PUEDE SALTAR EN 1 CLIC) -->
+  <div id="intro-cinema-overlay" style="display:none;">
+    <canvas id="intro-cinema-canvas"></canvas>
+    <div class="intro-cinema-content">
+      <div class="intro-badge">CEIP MUELLE DEL TINTO • HUELVA</div>
+      <h1 class="intro-title">¡Sogatira Matemática<br>de Doñana!</h1>
+      <p class="intro-sub">Aventura gamificada • Cálculo mental • DUA-NEAE • Evaluación LOMLOE</p>
+      <div class="intro-actions">
+        <button class="btn-intro-enter" onclick="IntroCinema.enterWithMusic()">▶ ¡ENTRAR A LA AVENTURA!</button>
+        <button class="btn-intro-skip" onclick="IntroCinema.close()">Saltar intro</button>
+      </div>
+      <label class="intro-pref">
+        <input type="checkbox" id="chk-skip-intro" onchange="IntroCinema.setDontShowAgain(this.checked)">
+        <span>No volver a mostrar al abrir</span>
+      </label>
+    </div>
+  </div>
+
   <!-- FULL-SCREEN 3D FX OVERLAY (BOMBS, APPLAUSE, TROPHIES, SHIELD, FIREWORKS) -->
   <canvas id="fx-3d-canvas"></canvas>
 
@@ -2937,6 +3185,10 @@ body.is-pwa-standalone #fab-profe-icon {
             <button onclick="closeAulaDropdown();openPrintCardsModal()"><i data-ico3d="cards" data-ico-size="18"></i> <span>Tarjetas Giro-Voto y Colores</span></button>
             <button onclick="closeAulaDropdown();openDiplomaModal()"><i data-ico3d="diploma" data-ico-size="18"></i> <span>Diplomas Oficiales</span></button>
             <button id="btn-teacher" onclick="closeAulaDropdown();openTeacherModal()"><i data-ico3d="gear" data-ico-size="18"></i> <span>Panel Docente y Filtros</span></button>
+            <button onclick="closeAulaDropdown();CustomQuestionsManager.openModal()"><i data-ico3d="book" data-ico-size="18"></i> <span>Mis Retos Propios (JSON)</span></button>
+            <button onclick="closeAulaDropdown();SdAHub.openModal()"><i data-ico3d="diploma" data-ico-size="18"></i> <span>SdA LOMLOE y Licencia REA</span></button>
+            <button onclick="closeAulaDropdown();AccessibilityManager.openModal()"><i data-ico3d="shield" data-ico-size="18"></i> <span>Accesibilidad Universal</span></button>
+            <button onclick="closeAulaDropdown();IntroCinema.open(true)"><i data-ico3d="play" data-ico-size="18"></i> <span>Ver Intro Animada</span></button>
             <button id="btn-pwa-install" onclick="closeAulaDropdown();PWAInstaller.promptInstall()"><i data-ico3d="download" data-ico-size="18"></i> <span>Instalar App (iPad / Móvil)</span></button>
             <div class="aula-drop-sep"></div>
             <div class="aula-drop-label">Pantalla y Dispositivo</div>
@@ -3223,6 +3475,107 @@ body.is-pwa-standalone #fab-profe-icon {
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;">
         <button class="choice-btn selected-gold" id="pwa-native-install-btn" style="display:none;flex:1;" onclick="PWAInstaller.triggerNativePrompt()"><i data-ico3d="download" data-ico-size="18"></i> Instalar Ahora</button>
         <button class="choice-btn" style="min-width:120px;" onclick="PWAInstaller.closeModal()">Entendido</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 8: ACCESIBILIDAD UNIVERSAL + DIFICULTAD ADAPTATIVA -->
+  <div class="modal-overlay" id="a11y-modal">
+    <div class="modal-box" style="max-width:540px;">
+      <h3 style="color:#38bdf8;font-size:20px;margin-bottom:6px;">♿ Accesibilidad Universal y Aprendizaje Adaptativo</h3>
+      <p style="font-size:12.5px;color:#94a3b8;margin-bottom:12px;">Personaliza la lectura, el contraste y el ritmo para todo el alumnado (DUA).</p>
+      <div class="a11y-options-list">
+        <label class="a11y-row">
+          <input type="checkbox" id="a11y-chk-dyslexia" onchange="AccessibilityManager.setOption('dyslexia', this.checked)">
+          <span><b>Lectura fácil (Dislexia-friendly)</b><br><small>Fuente limpia con mayor espaciado entre letras y líneas.</small></span>
+        </label>
+        <label class="a11y-row">
+          <input type="checkbox" id="a11y-chk-contrast" onchange="AccessibilityManager.setOption('contrast', this.checked)">
+          <span><b>Alto contraste</b><br><small>Colores reforzados para facilitar la visibilidad en PDI o baja visión.</small></span>
+        </label>
+        <label class="a11y-row">
+          <input type="checkbox" id="a11y-chk-motion" onchange="AccessibilityManager.setOption('reducedMotion', this.checked)">
+          <span><b>Reducir animaciones</b><br><small>Desactiva los movimientos de los iconos para baja estimulación sensorial.</small></span>
+        </label>
+        <label class="a11y-row">
+          <input type="checkbox" id="a11y-chk-adaptive" onchange="AccessibilityManager.setOption('adaptiveDiff', this.checked)">
+          <span><b>Dificultad adaptativa automática</b><br><small>Sube de nivel tras 3 aciertos seguidos y baja si hay 2 fallos seguidos.</small></span>
+        </label>
+        <div class="a11y-row" style="justify-content:space-between;">
+          <span><b>Tamaño de texto</b></span>
+          <select id="a11y-fontsize-select" onchange="AccessibilityManager.setOption('fontSize', this.value)" style="background:#071521;color:#fff;border:1.5px solid #38bdf8;border-radius:9px;padding:5px 10px;font-weight:800;">
+            <option value="normal">Normal</option>
+            <option value="large">Grande (+12%)</option>
+            <option value="xlarge">Muy Grande (+24%)</option>
+          </select>
+        </div>
+      </div>
+      <div style="font-size:11.5px;color:#7dd3fc;margin:10px 0;">
+        ⌨️ <b>Atajos de teclado:</b> teclas <b>1–4</b> o <b>A–D</b> para responder en modo 1 Jugador / Clase.
+      </div>
+      <button class="btn-start" style="padding:11px;font-size:16px;" onclick="AccessibilityManager.closeModal()">✅ Guardar y Cerrar</button>
+    </div>
+  </div>
+
+  <!-- MODAL 9: MIS RETOS PROPIOS (DOCENTE / ALUMNADO — IMPORT/EXPORT JSON) -->
+  <div class="modal-overlay" id="custom-q-modal">
+    <div class="modal-box" style="max-width:760px;">
+      <h3 style="color:#fcd34d;font-size:20px;margin-bottom:6px;">✏️ Mis Retos Propios (Docente y Alumnado)</h3>
+      <p style="font-size:12.5px;color:#94a3b8;margin-bottom:10px;">Crea preguntas de tu barrio, centro o proyecto y compártelas entre colegios con un archivo JSON.</p>
+      <div style="display:flex;flex-direction:column;gap:7px;background:#0b2033;border:1.5px solid #38bdf8;border-radius:12px;padding:10px;margin-bottom:10px;text-align:left;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+          <select id="cq-grade" style="background:#071521;color:#fff;border:1.5px solid #38bdf8;border-radius:9px;padding:6px 10px;font-size:12.5px;font-weight:800;">
+            <option value="all">Todos los cursos</option>
+            <option value="1prim">1º Primaria</option>
+            <option value="2prim">2º Primaria</option>
+            <option value="3prim">3º Primaria</option>
+            <option value="4prim">4º Primaria</option>
+            <option value="5prim">5º Primaria</option>
+            <option value="6prim">6º Primaria</option>
+            <option value="neae">NEAE</option>
+            <option value="inf">5 Años</option>
+          </select>
+          <label style="font-size:12px;color:#a7f3d0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="cq-enable-chk" checked onchange="CustomQuestionsManager.setEnabled(this.checked)">
+            <span>Incluir mis retos en las partidas</span>
+          </label>
+        </div>
+        <input type="text" id="cq-text" class="input-box" style="text-align:left;padding:8px 10px;font-size:13px;" placeholder="Escribe la pregunta (ej: En el huerto del cole hay 3 filas de 5 fresas. ¿Cuántas hay?)">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:7px;">
+          <input type="text" id="cq-correct" class="input-box" style="border-color:#4ade80;padding:7px;font-size:13px;" placeholder="✅ Correcta">
+          <input type="text" id="cq-w1" class="input-box" style="padding:7px;font-size:13px;" placeholder="Opción incorrecta 1">
+          <input type="text" id="cq-w2" class="input-box" style="padding:7px;font-size:13px;" placeholder="Opción incorrecta 2">
+          <input type="text" id="cq-w3" class="input-box" style="padding:7px;font-size:13px;" placeholder="Opción incorrecta 3">
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;">
+          <button class="choice-btn selected-gold" style="padding:7px 14px;font-size:12.5px;" onclick="CustomQuestionsManager.addFromForm()">➕ Añadir Reto</button>
+          <button class="team-chip" onclick="CustomQuestionsManager.exportJSON()">⬇️ Exportar JSON</button>
+          <label class="team-chip" style="cursor:pointer;">⬆️ Importar JSON<input type="file" accept="application/json" style="display:none;" onchange="CustomQuestionsManager.importJSON(this)"></label>
+        </div>
+      </div>
+      <div id="cq-list-box" class="records-scroll" style="max-height:200px;display:flex;flex-direction:column;gap:6px;padding:6px;"></div>
+      <div style="display:flex;justify-content:flex-end;margin-top:10px;">
+        <button class="choice-btn" onclick="CustomQuestionsManager.closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 10: SdA OFICIAL LOMLOE + LICENCIA REA + EVIDENCIAS -->
+  <div class="modal-overlay" id="sda-modal">
+    <div class="modal-box" style="max-width:740px;">
+      <div style="font-size:11px;font-weight:900;color:#34d399;text-transform:uppercase;letter-spacing:0.8px;">Proyecto de Innovación Educativa • Recurso Educativo Abierto (REA)</div>
+      <h3 style="color:#fcd34d;font-size:21px;margin:3px 0 10px;">📘 Situación de Aprendizaje (SdA) LOMLOE y Licencia</h3>
+      <div style="text-align:left;background:#0b2033;border:1.5px solid #2b4e6d;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.5;color:#e2e8f0;display:flex;flex-direction:column;gap:7px;">
+        <div><b>🎯 Finalidad y DUA:</b> Gamificación inclusiva del cálculo mental, resolución de problemas y saberes básicos de Doñana y Huelva, con 4 perfiles NEAE, accesibilidad universal y evaluación competencial automática.</div>
+        <div><b>🧭 Descriptores Operativos:</b> STEM1, STEM2, STEM4, CD1, CD2, CPSAA1, CPSAA3, CC1, CC4.</div>
+        <div><b>📅 Secuencia Didáctica (4 sesiones):</b> S1 Activación y curiosidades matemáticas → S2 Entrenamiento adaptativo con explicación del error → S3 Duelo 2J / Aula Cooperativa (Giro-Voto) → S4 Autoevaluación, Informe de Clase y Diplomas.</div>
+        <div><b>🔒 Privacidad (RGPD / LOPDGDD):</b> Sin publicidad, sin cuentas de menores, sin rastreo. Las iniciales y evaluaciones se guardan únicamente en este dispositivo (<code>localStorage</code>).</div>
+        <div><b>📄 Licencia Abierta:</b> Creative Commons <b>CC BY-NC-SA 4.0</b> — libre uso y adaptación educativa para cualquier centro de España.</div>
+        <div id="sda-impact-stats" style="background:rgba(16,185,129,0.14);border:1px solid #34d399;border-radius:10px;padding:7px 10px;color:#a7f3d0;font-size:12.5px;"></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <button class="choice-btn" style="flex:1;" onclick="SdAHub.closeModal()">Cerrar</button>
+        <button class="choice-btn selected-gold" style="flex:2;" onclick="SdAHub.printSdA()">🖨️ Imprimir SdA Oficial (A4)</button>
       </div>
     </div>
   </div>
@@ -7764,6 +8117,15 @@ const QuestionBank = (() => {
   }
 
   function generateUnique(grade, diff, opFilter, neaeProfile = 'general') {
+    // Mix teacher/student custom classroom challenges (~30% chance when available)
+    if (typeof CustomQuestionsManager !== 'undefined' && Math.random() < 0.30) {
+      const cq = CustomQuestionsManager.pickRandom(grade);
+      if (cq && !usedKeys.has(cq.key)) {
+        usedKeys.add(cq.key);
+        saveSession();
+        return cq;
+      }
+    }
     for (let attempt = 0; attempt < 90; attempt++) {
       const q = buildCoreQuestion(grade, diff, opFilter, neaeProfile);
       if (q && q.key && !usedKeys.has(q.key) && Array.isArray(q.opts) && q.opts.length === 4) {
@@ -10515,6 +10877,661 @@ const PWAInstaller = (() => {
 
 
 /* =========================================================================
+   MÓDULO DE INNOVACIÓN EDUCATIVA — JUNTA DE ANDALUCÍA (LOMLOE / REA / DUA)
+   Incluye:
+   1. Intro Cinematográfica Animada (sin vídeos pesados, 100% offline PWA)
+   2. SdA Oficial LOMLOE Imprimible en A4 + Licencia REA CC BY-NC-SA 4.0 + RGPD
+   3. Creador de Retos Propios (Docente / Alumnado) con Importar/Exportar JSON
+   4. Accesibilidad Universal (Dislexia, Alto Contraste, Tamaño, Sin Animación)
+   5. Explicación Visual Paso a Paso del Error (Recta ABN / Grupos / Barras)
+   6. Encuesta de Autoevaluación y Motivación del Alumnado (Evidencias)
+   ========================================================================= */
+
+/* ---------- 1. INTRO CINEMATOGRÁFICA ANIMADA ---------- */
+const IntroCinema = (() => {
+  const SKIP_PREF_KEY = 'sogatira_skip_intro_v1';
+  let rafId = null;
+  let startTime = 0;
+  let canvas = null;
+  let ctx = null;
+  let active = false;
+
+  function shouldShowOnBoot() {
+    try {
+      const params = new URLSearchParams(window.location.search || '');
+      if (params.get('sala')) return false;
+      if (params.get('nointro') === '1') return false;
+      return localStorage.getItem(SKIP_PREF_KEY) !== '1';
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function setDontShowAgain(flag) {
+    try {
+      if (flag) localStorage.setItem(SKIP_PREF_KEY, '1');
+      else localStorage.removeItem(SKIP_PREF_KEY);
+    } catch (e) {}
+  }
+
+  function open(force = false) {
+    const ov = document.getElementById('intro-cinema-overlay');
+    if (!ov) return;
+    if (!force && !shouldShowOnBoot()) {
+      ov.style.display = 'none';
+      return;
+    }
+    ov.style.display = 'flex';
+    ov.classList.remove('intro-exit');
+    canvas = document.getElementById('intro-cinema-canvas');
+    if (canvas) {
+      ctx = canvas.getContext('2d');
+      resize();
+    }
+    const chk = document.getElementById('chk-skip-intro');
+    if (chk) {
+      try { chk.checked = localStorage.getItem(SKIP_PREF_KEY) === '1'; } catch (e) {}
+    }
+    startTime = Date.now();
+    active = true;
+    loop();
+  }
+
+  function close() {
+    active = false;
+    if (rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    const ov = document.getElementById('intro-cinema-overlay');
+    if (ov) {
+      ov.classList.add('intro-exit');
+      setTimeout(() => { ov.style.display = 'none'; ov.classList.remove('intro-exit'); }, 320);
+    }
+  }
+
+  function enterWithMusic() {
+    if (typeof AdventureAudio !== 'undefined') {
+      AdventureAudio.init();
+      AdventureAudio.playTone(660, 0.1, 'triangle');
+      if (typeof userDisabledMusic !== 'undefined' && !userDisabledMusic) {
+        AdventureAudio.startMusic();
+      }
+    }
+    close();
+  }
+
+  function resize() {
+    if (!canvas) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(320, rect.width || window.innerWidth);
+    const h = Math.max(240, rect.height || window.innerHeight);
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    if (ctx) ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function drawBird(c, x, y, s, phase) {
+    const flap = Math.sin(phase) * 7 * s;
+    c.beginPath();
+    c.moveTo(x - 14 * s, y - flap);
+    c.quadraticCurveTo(x - 6 * s, y - 6 * s, x, y);
+    c.quadraticCurveTo(x + 6 * s, y - 6 * s, x + 14 * s, y - flap);
+    c.stroke();
+  }
+
+  function loop() {
+    if (!active || !ctx || !canvas) return;
+    const t = (Date.now() - startTime) / 1000;
+    const w = canvas.getBoundingClientRect().width || window.innerWidth;
+    const h = canvas.getBoundingClientRect().height || window.innerHeight;
+
+    // 1. Rich Doñana twilight-to-golden-sunset gradient sky
+    const sky = ctx.createLinearGradient(0, 0, 0, h);
+    sky.addColorStop(0, '#04101d');
+    sky.addColorStop(0.45, '#0c2740');
+    sky.addColorStop(0.75, '#7c3f16');
+    sky.addColorStop(1, '#1a120a');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, w, h);
+
+    // 2. Stars fading gently near horizon
+    for (let i = 0; i < 48; i++) {
+      const sx = ((i * 197.3) % w);
+      const sy = ((i * 93.7) % (h * 0.5));
+      const tw = 0.35 + Math.sin(t * 2.2 + i) * 0.35;
+      ctx.fillStyle = `rgba(254, 240, 138, ${tw})`;
+      ctx.beginPath();
+      ctx.arc(sx, sy, (i % 3 === 0) ? 2 : 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    // 3. Glowing golden sun rising smoothly behind Doñana dunes
+    const sunY = h * 0.68 - Math.min(t * 14, 38);
+    const sunGrad = ctx.createRadialGradient(w * 0.5, sunY, 12, w * 0.5, sunY, Math.min(w, h) * 0.38);
+    sunGrad.addColorStop(0, 'rgba(254, 249, 195, 0.96)');
+    sunGrad.addColorStop(0.28, 'rgba(245, 158, 11, 0.65)');
+    sunGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+    ctx.fillStyle = sunGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    // 4. Rolling Doñana dunes silhouettes
+    ctx.fillStyle = '#0f1c26';
+    ctx.beginPath();
+    ctx.moveTo(0, h);
+    ctx.lineTo(0, h * 0.72);
+    ctx.quadraticCurveTo(w * 0.25, h * 0.60, w * 0.52, h * 0.70);
+    ctx.quadraticCurveTo(w * 0.78, h * 0.62, w, h * 0.73);
+    ctx.lineTo(w, h);
+    ctx.closePath();
+    ctx.fill();
+
+    // 5. Iconic Muelle del Tinto silhouette on left horizon
+    ctx.strokeStyle = 'rgba(15, 28, 38, 0.88)';
+    ctx.lineWidth = 3;
+    const py = h * 0.70;
+    ctx.beginPath();
+    ctx.moveTo(0, py);
+    ctx.lineTo(w * 0.28, py + 4);
+    ctx.stroke();
+    for (let px = 18; px < w * 0.27; px += 26) {
+      ctx.beginPath();
+      ctx.moveTo(px, py + 2);
+      ctx.lineTo(px, py + 42);
+      ctx.stroke();
+    }
+
+    // 6. Migrating flamingo flock gliding across the sunset
+    ctx.strokeStyle = 'rgba(249, 168, 212, 0.72)';
+    ctx.lineWidth = 2.2;
+    for (let b = 0; b < 7; b++) {
+      const bx = ((t * (38 + b * 4) + b * 140) % (w + 160)) - 80;
+      const by = h * 0.24 + b * 18 + Math.sin(t * 1.5 + b) * 8;
+      drawBird(ctx, bx, by, 0.75 + (b % 3) * 0.18, t * 5 + b * 1.3);
+    }
+
+    // 7. Floating glossy math symbols rising like fireflies
+    const syms = ['+', '−', '×', '÷', '=', 'π', '∑', '%', '½', '∆'];
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    for (let i = 0; i < 16; i++) {
+      const fx = ((i * 113.5) + Math.sin(t * 0.9 + i) * 28) % w;
+      const fy = h - (((t * (22 + (i % 4) * 9) + i * 70) % (h + 60)));
+      const alpha = 0.2 + Math.sin(t * 2 + i) * 0.14;
+      const sz = 16 + (i % 3) * 8;
+      ctx.font = `900 ${sz}px "Trebuchet MS", sans-serif`;
+      ctx.fillStyle = i % 3 === 0 ? `rgba(56, 189, 248, ${alpha})` : (i % 3 === 1 ? `rgba(252, 211, 77, ${alpha})` : `rgba(52, 211, 153, ${alpha})`);
+      ctx.fillText(syms[i % syms.length], fx, fy);
+    }
+
+    // 8. Shimmering foreground golden tug-of-war rope line at bottom
+    const ropeY = h * 0.80 + Math.sin(t * 3.5) * 3;
+    const ropeGrad = ctx.createLinearGradient(w * 0.15, ropeY, w * 0.85, ropeY);
+    ropeGrad.addColorStop(0, '#4ade80');
+    ropeGrad.addColorStop(0.5, '#fde047');
+    ropeGrad.addColorStop(1, '#fb7185');
+    ctx.strokeStyle = ropeGrad;
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(w * 0.14, ropeY);
+    ctx.quadraticCurveTo(w * 0.5, ropeY + Math.sin(t * 6) * 8, w * 0.86, ropeY);
+    ctx.stroke();
+
+    // Central golden spark
+    const spR = 14 + Math.sin(t * 8) * 5;
+    const spG = ctx.createRadialGradient(w * 0.5, ropeY, 2, w * 0.5, ropeY, spR * 2.4);
+    spG.addColorStop(0, 'rgba(255,255,255,0.95)');
+    spG.addColorStop(0.4, 'rgba(252,211,77,0.75)');
+    spG.addColorStop(1, 'rgba(252,211,77,0)');
+    ctx.fillStyle = spG;
+    ctx.beginPath();
+    ctx.arc(w * 0.5, ropeY, spR * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    rafId = requestAnimationFrame(loop);
+  }
+
+  window.addEventListener('resize', () => { if (active) resize(); });
+
+  return { open, close, enterWithMusic, shouldShowOnBoot, setDontShowAgain };
+})();
+
+/* ---------- 2. ENCUESTA DE SATISFACCIÓN / AUTOEVALUACIÓN DEL ALUMNADO ---------- */
+const StudentFeedback = (() => {
+  const KEY = 'sogatira_feedback_v1';
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (obj && typeof obj === 'object') return obj;
+      }
+    } catch (e) {}
+    return { great: 0, ok: 0, hard: 0 };
+  }
+
+  function save(obj) {
+    try { localStorage.setItem(KEY, JSON.stringify(obj)); } catch (e) {}
+  }
+
+  function record(level) {
+    const data = load();
+    if (level === 'great' || level === 'ok' || level === 'hard') {
+      data[level]++;
+      save(data);
+    }
+    const box = document.getElementById('student-feedback-box');
+    if (box) {
+      box.innerHTML = `<div style="color:#4ade80;font-weight:900;font-size:13px;">✅ ¡Gracias por tu opinión! Se ha guardado para la memoria del proyecto.</div>`;
+    }
+    if (typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(680, 0.08, 'triangle');
+  }
+
+  function getStats() {
+    const d = load();
+    const total = d.great + d.ok + d.hard;
+    const positivePct = total > 0 ? Math.round(((d.great + d.ok) / total) * 100) : 0;
+    const greatPct = total > 0 ? Math.round((d.great / total) * 100) : 0;
+    return { ...d, total, positivePct, greatPct };
+  }
+
+  function renderFinishWidget() {
+    return `
+      <div id="student-feedback-box" class="feedback-pill-box">
+        <span style="font-size:12px;font-weight:800;color:#cbd5e1;">¿Qué tal te ha parecido esta partida?</span>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;">
+          <button class="fb-btn" onclick="StudentFeedback.record('great')">😊 ¡Genial!</button>
+          <button class="fb-btn" onclick="StudentFeedback.record('ok')">🙂 Bien</button>
+          <button class="fb-btn" onclick="StudentFeedback.record('hard')">🤔 Me costó</button>
+        </div>
+      </div>
+    `;
+  }
+
+  return { record, getStats, renderFinishWidget };
+})();
+
+/* ---------- 3. ACCESIBILIDAD UNIVERSAL CERTIFICABLE ---------- */
+const AccessibilityManager = (() => {
+  const KEY = 'sogatira_a11y_v1';
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return { dyslexia: false, contrast: false, reducedMotion: false, fontSize: 'normal', adaptiveDiff: false };
+  }
+
+  function save(cfg) {
+    try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {}
+  }
+
+  function apply(cfg) {
+    if (typeof document === 'undefined' || !document.body) return;
+    document.body.classList.toggle('a11y-dyslexia', !!cfg.dyslexia);
+    document.body.classList.toggle('a11y-contrast', !!cfg.contrast);
+    document.body.classList.toggle('a11y-reduced-motion', !!cfg.reducedMotion);
+    document.body.setAttribute('data-fontsize', cfg.fontSize || 'normal');
+  }
+
+  function init() {
+    const cfg = load();
+    apply(cfg);
+    // Keyboard shortcuts: 1-4 or A-D to answer in 1P/Coop; Enter/Space to skip intro
+    window.addEventListener('keydown', (e) => {
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT')) return;
+      const introOv = document.getElementById('intro-cinema-overlay');
+      if (introOv && introOv.style.display === 'flex' && (e.key === 'Enter' || e.key === ' ' || e.key === 'Escape')) {
+        e.preventDefault();
+        IntroCinema.close();
+        return;
+      }
+      if (!document.body.classList.contains('in-game')) return;
+      if (typeof mode !== 'undefined' && mode === '2p') return;
+      const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, 'a': 0, 'b': 1, 'c': 2, 'd': 3 };
+      const idx = keyMap[String(e.key || '').toLowerCase()];
+      if (idx !== undefined) {
+        const card = document.getElementById('card-p1');
+        const btn = card ? card.querySelector(`button[data-idx="${idx}"]:not(:disabled)`) : null;
+        if (btn) btn.click();
+      }
+    });
+  }
+
+  function setOption(k, v) {
+    const cfg = load();
+    cfg[k] = v;
+    save(cfg);
+    apply(cfg);
+    if (typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(540, 0.06, 'triangle');
+  }
+
+  function isAdaptiveDiff() {
+    return !!load().adaptiveDiff;
+  }
+
+  function openModal() {
+    const m = document.getElementById('a11y-modal');
+    if (!m) return;
+    const cfg = load();
+    const mapChk = {
+      'a11y-chk-dyslexia': cfg.dyslexia,
+      'a11y-chk-contrast': cfg.contrast,
+      'a11y-chk-motion': cfg.reducedMotion,
+      'a11y-chk-adaptive': cfg.adaptiveDiff
+    };
+    Object.entries(mapChk).forEach(([id, val]) => {
+      const el = document.getElementById(id);
+      if (el) el.checked = !!val;
+    });
+    const fs = document.getElementById('a11y-fontsize-select');
+    if (fs) fs.value = cfg.fontSize || 'normal';
+    m.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const m = document.getElementById('a11y-modal');
+    if (m) m.style.display = 'none';
+  }
+
+  return { init, load, setOption, isAdaptiveDiff, openModal, closeModal };
+})();
+
+/* ---------- 4. CREADOR DE RETOS PROPIOS (DOCENTE / ALUMNADO — JSON) ---------- */
+const CustomQuestionsManager = (() => {
+  const KEY = 'sogatira_custom_questions_v1';
+  const USE_KEY = 'sogatira_use_custom_v1';
+
+  function loadAll() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) return arr;
+      }
+    } catch (e) {}
+    return [];
+  }
+
+  function saveAll(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+
+  function isEnabled() {
+    try { return localStorage.getItem(USE_KEY) !== '0'; } catch (e) { return true; }
+  }
+
+  function setEnabled(v) {
+    try { localStorage.setItem(USE_KEY, v ? '1' : '0'); } catch (e) {}
+  }
+
+  function pickRandom(gradeCode) {
+    if (!isEnabled()) return null;
+    const all = loadAll();
+    const pool = all.filter(q => q.grade === 'all' || q.grade === gradeCode);
+    if (pool.length === 0) return null;
+    const item = pool[Math.floor(Math.random() * pool.length)];
+    return {
+      key: `custom-${item.id}`,
+      cat: '✏️ Reto del Aula',
+      visual: item.visual || '🏫 Reto Propio',
+      text: item.text,
+      correct: item.correct,
+      opts: [...item.opts].sort(() => Math.random() - 0.5)
+    };
+  }
+
+  function addFromForm() {
+    const text = (document.getElementById('cq-text')?.value || '').trim();
+    const correct = (document.getElementById('cq-correct')?.value || '').trim();
+    const w1 = (document.getElementById('cq-w1')?.value || '').trim();
+    const w2 = (document.getElementById('cq-w2')?.value || '').trim();
+    const w3 = (document.getElementById('cq-w3')?.value || '').trim();
+    const gradeVal = document.getElementById('cq-grade')?.value || 'all';
+    if (!text || !correct || !w1 || !w2 || !w3) {
+      alert('Rellena la pregunta, la respuesta correcta y las 3 opciones distractoras.');
+      return;
+    }
+    const list = loadAll();
+    list.push({
+      id: Date.now() + '-' + Math.floor(Math.random() * 999),
+      grade: gradeVal,
+      visual: '✏️ Reto del Aula',
+      text,
+      correct,
+      opts: [correct, w1, w2, w3]
+    });
+    saveAll(list);
+    ['cq-text', 'cq-correct', 'cq-w1', 'cq-w2', 'cq-w3'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.value = '';
+    });
+    if (typeof AdventureAudio !== 'undefined') AdventureAudio.playTone(660, 0.08, 'triangle');
+    renderList();
+  }
+
+  function remove(id) {
+    saveAll(loadAll().filter(x => x.id !== id));
+    renderList();
+  }
+
+  function exportJSON() {
+    const json = JSON.stringify(loadAll(), null, 2);
+    const blob = new Blob([json], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Mis_Retos_Sogatira_${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function importJSON(input) {
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const arr = JSON.parse(String(reader.result || '[]'));
+        if (!Array.isArray(arr)) throw new Error('Formato no válido');
+        const cur = loadAll();
+        arr.forEach(item => {
+          if (item && item.text && item.correct !== undefined && Array.isArray(item.opts) && item.opts.length >= 4) {
+            cur.push({
+              id: item.id || (Date.now() + '-' + Math.floor(Math.random() * 9999)),
+              grade: item.grade || 'all',
+              visual: item.visual || '✏️ Reto del Aula',
+              text: String(item.text),
+              correct: item.correct,
+              opts: item.opts.slice(0, 4)
+            });
+          }
+        });
+        saveAll(cur);
+        renderList();
+        alert(`✅ Importados ${arr.length} retos correctamente.`);
+      } catch (e) {
+        alert('⚠️ No se pudo leer el archivo JSON.');
+      }
+      input.value = '';
+    };
+    reader.readAsText(file, 'UTF-8');
+  }
+
+  function renderList() {
+    const box = document.getElementById('cq-list-box');
+    const chk = document.getElementById('cq-enable-chk');
+    if (chk) chk.checked = isEnabled();
+    if (!box) return;
+    const list = loadAll();
+    if (list.length === 0) {
+      box.innerHTML = `<div style="padding:18px;text-align:center;color:#94a3b8;font-size:13px;">Aún no has creado retos propios. ¡Añade uno arriba o importa un pack JSON de otro cole!</div>`;
+      return;
+    }
+    box.innerHTML = list.map(q => `
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;background:#0b2033;border:1px solid #2b4e6d;border-radius:10px;padding:7px 10px;font-size:12px;">
+        <div style="text-align:left;">
+          <b style="color:#fde68a;">[${escapeHtml(q.grade === 'all' ? 'Todos' : (GRADE_LABELS[q.grade] || q.grade))}]</b>
+          <span style="color:#f1f5f9;">${escapeHtml(q.text)}</span>
+          <div style="font-size:11px;color:#4ade80;">Correcta: <b>${escapeHtml(q.correct)}</b> • Opciones: ${q.opts.map(o => escapeHtml(o)).join(', ')}</div>
+        </div>
+        <button class="team-chip" style="border-color:#f87171;color:#fecaca;background:rgba(239,68,68,0.2);" onclick="CustomQuestionsManager.remove('${escapeHtml(q.id)}')">×</button>
+      </div>
+    `).join('');
+  }
+
+  function openModal() {
+    const m = document.getElementById('custom-q-modal');
+    if (!m) return;
+    renderList();
+    m.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const m = document.getElementById('custom-q-modal');
+    if (m) m.style.display = 'none';
+  }
+
+  return { loadAll, isEnabled, setEnabled, pickRandom, addFromForm, remove, exportJSON, importJSON, openModal, closeModal };
+})();
+
+/* ---------- 5. EXPLICACIÓN VISUAL PASO A PASO DEL ERROR (RECTA ABN / GRUPOS) ---------- */
+const ErrorExplainer = (() => {
+  function buildExplanationHTML(q) {
+    if (!q) return '';
+    const cor = String(q.correct);
+    const vis = String(q.visual || '').replace(/<[^>]+>/g, ' ');
+    let step = `La respuesta correcta es <b>${escapeHtml(cor)}</b>.`;
+
+    // Addition a + b
+    const mAdd = vis.match(/(\d+)\s*[➕+]\s*(\d+)/);
+    if (mAdd) {
+      const a = parseInt(mAdd[1], 10);
+      const b = parseInt(mAdd[2], 10);
+      if (!isNaN(a) && !isNaN(b) && a + b === Number(cor)) {
+        step = `Recta ABN: empezamos en <b>${a}</b> y damos un salto de <b>+${b}</b> → llegamos a <b>${a + b}</b>.`;
+      }
+    }
+    // Subtraction a - b
+    const mSub = vis.match(/(\d+)\s*[➖-]\s*(\d+)/);
+    if (mSub) {
+      const a = parseInt(mSub[1], 10);
+      const b = parseInt(mSub[2], 10);
+      if (!isNaN(a) && !isNaN(b) && a - b === Number(cor)) {
+        step = `Recta ABN: empezamos en <b>${a}</b> y retrocedemos <b>−${b}</b> → nos quedamos en <b>${a - b}</b>.`;
+      }
+    }
+    // Multiplication a x b
+    const mMul = vis.match(/(\d+)\s*[✖️×x]\s*(\d+)/);
+    if (mMul) {
+      const a = parseInt(mMul[1], 10);
+      const b = parseInt(mMul[2], 10);
+      if (!isNaN(a) && !isNaN(b) && a * b === Number(cor)) {
+        if (b <= 6) {
+          step = `Grupos iguales: sumamos <b>${Array(b).fill(a).join(' + ')}</b> = <b>${a * b}</b>.`;
+        } else {
+          step = `Piénsalo por partes: <b>${a} × ${b}</b> = <b>${a * b}</b>.`;
+        }
+      }
+    }
+    // Division a / b
+    const mDiv = vis.match(/(\d+)\s*÷\s*(\d+)/);
+    if (mDiv) {
+      const a = parseInt(mDiv[1], 10);
+      const b = parseInt(mDiv[2], 10);
+      if (!isNaN(a) && !isNaN(b) && b > 0 && a / b === Number(cor)) {
+        step = `Reparto inverso: <b>${cor} × ${b} = ${a}</b>, así que cada grupo recibe <b>${cor}</b>.`;
+      }
+    }
+
+    return `<div class="error-explain-banner">💡 <span>${step}</span></div>`;
+  }
+
+  return { buildExplanationHTML };
+})();
+
+/* ---------- 6. SITUACIÓN DE APRENDIZAJE (SdA) OFICIAL LOMLOE + LICENCIA REA ---------- */
+const SdAHub = (() => {
+  function openModal() {
+    const m = document.getElementById('sda-modal');
+    if (!m) return;
+    const fb = StudentFeedback.getStats();
+    const box = document.getElementById('sda-impact-stats');
+    if (box) {
+      box.innerHTML = fb.total > 0
+        ? `📊 <b>Evidencia de satisfacción del alumnado:</b> ${fb.total} respuestas registradas — <b>${fb.greatPct}%</b> «¡Genial!» • <b>${fb.positivePct}%</b> valoración positiva.`
+        : `📊 <b>Evidencia de impacto:</b> Al terminar cada partida el alumnado puede valorar su experiencia (¡Genial! / Bien / Me costó) para recoger datos reales en la memoria del proyecto.`;
+    }
+    m.style.display = 'flex';
+  }
+
+  function closeModal() {
+    const m = document.getElementById('sda-modal');
+    if (m) m.style.display = 'none';
+  }
+
+  function printSdA() {
+    const reg = (typeof EvaluationEngine !== 'undefined') ? EvaluationEngine.getActiveCCAA() : {
+      name: 'Andalucía', org: 'Junta de Andalucía • Consejería de Desarrollo Educativo y F.P.',
+      centerName: 'CEIP Muelle del Tinto', teacherName: 'Cristina Méndez (@profeperdIA)',
+      primDecree: 'Decreto 101/2023 y Orden 30/05/2023 (Andalucía)', platform: 'Séneca'
+    };
+    const fb = StudentFeedback.getStats();
+    const today = new Date().toLocaleDateString('es-ES', { year: 'numeric', month: 'long', day: 'numeric' });
+    const html = `
+      <div class="print-page" style="font-family:'Segoe UI',sans-serif;padding:8mm;background:#ffffff;color:#0f172a;font-size:11px;line-height:1.45;">
+        <div style="border-bottom:3px solid #047857;padding-bottom:6px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-end;">
+          <div>
+            <div style="font-size:10px;font-weight:800;color:#047857;text-transform:uppercase;">${escapeHtml(reg.org)}</div>
+            <h1 style="font-size:18px;margin:2px 0;color:#0f172a;">📘 SITUACIÓN DE APRENDIZAJE (SdA) — SOGATIRA MATEMÁTICA</h1>
+            <div style="font-size:11px;color:#475569;"><b>${escapeHtml(reg.centerName)}</b> • ${escapeHtml(reg.primDecree)}</div>
+          </div>
+          <div style="text-align:right;font-size:10px;color:#475569;">
+            <div><b>Autoría:</b> ${escapeHtml(reg.teacherName)}</div>
+            <div><b>Fecha:</b> ${today}</div>
+            <div><b>Licencia:</b> CC BY-NC-SA 4.0 (REA)</div>
+          </div>
+        </div>
+
+        <p style="margin:6px 0;"><b>1. Justificación y Producto Final:</b> A través de una aventura gamificada ambientada en la fauna autóctona de Doñana y Huelva, el alumnado entrena cálculo mental, resolución de problemas contextualizados y sentido de la medida desde un enfoque inclusivo <b>DUA (Diseño Universal para el Aprendizaje)</b>, culminando en un torneo cooperativo e informe competencial automático.</p>
+
+        <table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:10.5px;">
+          <tr style="background:#064e3b;color:#fff;">
+            <th style="border:1px solid #cbd5e1;padding:5px;text-align:left;width:22%;">Competencia / Elemento</th>
+            <th style="border:1px solid #cbd5e1;padding:5px;text-align:left;">Concreción Curricular LOMLOE</th>
+          </tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:5px;"><b>Descriptores Operativos</b></td><td style="border:1px solid #cbd5e1;padding:5px;">STEM1, STEM2, STEM4, CD1, CD2, CPSAA1, CPSAA3, CC1, CC4.</td></tr>
+          <tr style="background:#f8fafc;"><td style="border:1px solid #cbd5e1;padding:5px;"><b>Criterios y Saberes</b></td><td style="border:1px solid #cbd5e1;padding:5px;">Evaluados automáticamente por ciclo (DEE.2.x en Infantil/NEAE; MAT.1/2/3.1, .2, .4 y .5 en Primaria) e integrables en ${escapeHtml(reg.platform)} vía CSV.</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:5px;"><b>Medidas DUA / NEAE</b></td><td style="border:1px solid #cbd5e1;padding:5px;">Perfiles TEA/Ecolalia (caja de 10, baja estimulación), Discapacidad (euros/relojes/sin prisa), Auditiva (LSE 0–10 + subtítulos), tipografía dislexia-friendly, alto contraste y teclado.</td></tr>
+          <tr style="background:#f8fafc;"><td style="border:1px solid #cbd5e1;padding:5px;"><b>Secuencia (4 Sesiones)</b></td><td style="border:1px solid #cbd5e1;padding:5px;">S1: Activación y curiosidades matemáticas locales • S2: Entrenamiento individual adaptativo con explicación del error • S3: Duelo 2J / Aula Cooperativa (Tarjetas Giro-Voto) • S4: Autoevaluación, Informe de Clase y Diplomas.</td></tr>
+          <tr><td style="border:1px solid #cbd5e1;padding:5px;"><b>Privacidad y RGPD</b></td><td style="border:1px solid #cbd5e1;padding:5px;">100% libre de publicidad y rastreo. Las iniciales y evaluaciones se almacenan únicamente en el dispositivo local (localStorage). Compatible con PWA offline.</td></tr>
+        </table>
+
+        <div style="background:#f0fdf4;border:1.5px solid #16a34a;border-radius:8px;padding:7px 10px;margin-top:8px;">
+          <b>Evidencias de Impacto y Motivación del Alumnado:</b>
+          ${fb.total > 0 ? `${fb.total} valoraciones recogidas (${fb.greatPct}% «¡Genial!», ${fb.positivePct}% positivas).` : 'Pendiente de recoger encuestas al finalizar partidas.'}
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:16px;font-size:10px;color:#475569;">
+          <div>Recurso Educativo Abierto (REA) • Licencia Creative Commons <b>CC BY-NC-SA 4.0</b> • Transferible a todas las CC.AA.</div>
+          <div style="text-align:center;"><div style="border-top:1px solid #64748b;width:180px;margin-bottom:3px;"></div><b>Firma Docente</b></div>
+        </div>
+      </div>
+    `;
+    if (typeof PrintEngine !== 'undefined') PrintEngine.printHtml(html, 'landscape');
+  }
+
+  return { openModal, closeModal, printSdA };
+})();
+
+
+/* =========================================================================
    ONLINE CLASSROOM MULTIPLAYER — FIREBASE REALTIME DATABASE + 3D SYNC
    Project: sogatira-muelle-tinto (europe-west1)
    ========================================================================= */
@@ -12414,10 +13431,16 @@ function checkAnswerByIdx(pId, idx, btn) {
       FX3DEngine.spawnSuccess(fxSide, isSuper || stats[pId].streak >= 3);
       ProfeAgent3D.react('celebrate', `👏 ¡Genial ${pId === 'p1' ? p1Name : p2Name}! ¡Menudo tirón matemático! 🌟`);
     }
+    // Optional Adaptive Difficulty (step UP after 3 consecutive hits)
+    if (typeof AccessibilityManager !== 'undefined' && AccessibilityManager.isAdaptiveDiff() && stats[pId].streak === 3) {
+      if (diff === 'easy') { diff = 'inter'; showArmedBadge(pId, '📈 Nivel adaptativo: ¡Subimos a Medio!', '#059669'); }
+      else if (diff === 'inter') { diff = 'adv'; showArmedBadge(pId, '📈 Nivel adaptativo: ¡Subimos a Difícil!', '#d97706'); }
+    }
   } else {
     if (btn) btn.classList.add('wrong');
     stats[pId].miss++;
     stats[pId].streak = 0;
+    let nextDelay = 780;
 
     if (powerups[pId].shield_active) {
       powerups[pId].shield_active = false;
@@ -12429,6 +13452,23 @@ function checkAnswerByIdx(pId, idx, btn) {
       const leftWinsPull = (pId !== 'p1');
       ropePosition += leftWinsPull ? 1 : -1;
       Arena3DEngine.triggerPull(leftWinsPull);
+
+      // Show visual step-by-step error explanation in 1P/Coop modes!
+      if (typeof ErrorExplainer !== 'undefined' && card && mode !== '2p') {
+        const expHtml = ErrorExplainer.buildExplanationHTML(q);
+        if (expHtml) {
+          const oldExp = card.querySelector('.error-explain-banner');
+          if (oldExp) oldExp.remove();
+          card.insertAdjacentHTML('beforeend', expHtml);
+          nextDelay = isSpecializedCalmNEAE() ? 2200 : 1750;
+        }
+      }
+
+      // Optional Adaptive Difficulty (step DOWN gently on 2 misses with 0 streak)
+      if (typeof AccessibilityManager !== 'undefined' && AccessibilityManager.isAdaptiveDiff() && stats[pId].miss >= 2 && stats[pId].miss % 2 === 0) {
+        if (diff === 'adv') { diff = 'inter'; showArmedBadge(pId, '💙 Nivel adaptativo: Bajamos a Medio', '#0284c7'); }
+        else if (diff === 'inter') { diff = 'easy'; showArmedBadge(pId, '💙 Nivel adaptativo: Bajamos a Fácil', '#0284c7'); }
+      }
 
       if (isAuditivaNEAE()) {
         triggerVisualEdgeFlash(false);
@@ -12446,6 +13486,15 @@ function checkAnswerByIdx(pId, idx, btn) {
         ProfeAgent3D.react('encourage', '💣 ¡Uy, casi! De los fallos se aprende un montón, ¡ánimo! 💪');
       }
     }
+    updateStreakBadges();
+    updateRope();
+    if (Math.abs(ropePosition) >= WIN_PULLS) {
+      clearInterval(timer);
+      setTimeout(() => finishGame(ropePosition >= WIN_PULLS ? 'p1' : 'p2'), 900);
+      return;
+    }
+    setTimeout(() => loadQuestion(pId), nextDelay);
+    return;
   }
 
   updateStreakBadges();
@@ -12598,6 +13647,8 @@ function finishGame(reason) {
           <div style="color:#cbd5e1;margin-top:4px;">¡Seguid entrenando! También puedes emitir un Diploma de Participación desde el botón <b>📜 Diplomas</b>.</div>
         </div>
       `}
+
+      ${typeof StudentFeedback !== 'undefined' ? StudentFeedback.renderFinishWidget() : ''}
 
       <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
         <button class="choice-btn selected" style="flex:1;min-width:150px;font-size:15px;" onclick="startGame()">🔁 Revancha</button>
@@ -13406,6 +14457,7 @@ function bootApp() {
   if (booted) return;
   booted = true;
   if (typeof hydrate3DIcons === 'function') hydrate3DIcons(document);
+  if (typeof AccessibilityManager !== 'undefined') AccessibilityManager.init();
   if (typeof PWAInstaller !== 'undefined') PWAInstaller.init();
   DeviceScreenManager.init();
   ProfeNarrator.init();
@@ -13415,6 +14467,7 @@ function bootApp() {
     OnlineArena.openLobby(inviteSala.toUpperCase() === 'LOBBY' ? '' : inviteSala.toUpperCase());
   } else {
     showMenu();
+    if (typeof IntroCinema !== 'undefined') IntroCinema.open(false);
   }
   updateVisits();
 }

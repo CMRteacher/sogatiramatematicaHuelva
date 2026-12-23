@@ -3719,8 +3719,8 @@ body[data-fontsize="xlarge"] .ans-btn {
     <i data-ico3d="fullscreen" data-ico-size="18"></i> <span>Pantalla Completa</span>
   </button>
 
-  <div id="visit-counter">
-    🎮 Partidas: <span id="counter-num" style="color:#38bdf8;font-weight:800;">...</span>
+  <div id="visit-counter" title="Contador global permanente de visitas (Firebase)">
+    🌍 Visitas: <span id="counter-num" style="color:#38bdf8;font-weight:800;">...</span>
   </div>
 
   <script>
@@ -12836,6 +12836,7 @@ const OnlineArena = (() => {
     const list = [];
 
     Object.entries(roomsObj || {}).forEach(([code, r]) => {
+      if (code.startsWith('_')) return; // Reserved for permanent global stats (_stats)
       if (!r || typeof r !== 'object') return;
       // Clean stale rooms older than 20 minutes
       if (r.createdAt && (now - r.createdAt) > 20 * 60 * 1000) {
@@ -13432,6 +13433,45 @@ const OnlineArena = (() => {
     cleanupListeners();
   }
 
+  // ---- PERMANENT GLOBAL VISIT COUNTER (FIREBASE REALTIME DB — NEVER RESETS) ----
+  function initVisitCounter() {
+    const el = document.getElementById('visit-counter');
+    const numEl = document.getElementById('counter-num');
+    const CACHE_KEY = 'sogatira_last_visits_v1';
+    const SESS_KEY = 'sogatira_visit_counted_v1';
+
+    // Show cached value immediately while Firebase connects (also works offline!)
+    try {
+      const cached = localStorage.getItem(CACHE_KEY);
+      if (cached && numEl) numEl.textContent = Number(cached).toLocaleString('es-ES');
+    } catch (e) {}
+
+    if (!initFirebase() || !db) {
+      if (el && numEl && numEl.textContent === '...') el.style.display = 'none';
+      return;
+    }
+
+    try {
+      const ref = db.ref('sogatira_rooms/_stats/visits');
+      ref.on('value', snap => {
+        const val = snap.val();
+        if (typeof val === 'number') {
+          if (el) el.style.display = 'inline-flex';
+          if (numEl) numEl.textContent = val.toLocaleString('es-ES');
+          try { localStorage.setItem(CACHE_KEY, String(val)); } catch (e) {}
+        }
+      });
+
+      // Count once per browser session (atomic increment — never lost or overwritten)
+      let alreadyCounted = false;
+      try { alreadyCounted = sessionStorage.getItem(SESS_KEY) === '1'; } catch (e) {}
+      if (!alreadyCounted) {
+        try { sessionStorage.setItem(SESS_KEY, '1'); } catch (e) {}
+        ref.transaction(cur => (typeof cur === 'number' ? cur : 0) + 1);
+      }
+    } catch (e) {}
+  }
+
   return {
     isAvailable,
     openLobby,
@@ -13442,7 +13482,8 @@ const OnlineArena = (() => {
     joinByCodeInput,
     submitAnswer,
     leaveRoom,
-    copyText
+    copyText,
+    initVisitCounter
   };
 })();
 
@@ -15492,20 +15533,8 @@ function confirmClearEval() {
    VISIT COUNTER & BOOTSTRAP
    ========================================================================= */
 async function updateVisits() {
-  const el = document.getElementById('visit-counter');
-  if (location.protocol !== 'https:') {
-    if (el) el.style.display = 'none';
-    return;
-  }
-  try {
-    const res = await fetch('https://api.counterapi.dev/v1/sogatira-muelle-tinto/visitas/up');
-    const data = await res.json();
-    if (data && data.count) {
-      const numEl = document.getElementById('counter-num');
-      if (numEl) numEl.textContent = data.count;
-    }
-  } catch (e) {
-    if (el) el.style.display = 'none';
+  if (typeof OnlineArena !== 'undefined' && OnlineArena.initVisitCounter) {
+    OnlineArena.initVisitCounter();
   }
 }
 

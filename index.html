@@ -13941,8 +13941,8 @@ function startGame() {
   } else if (!userDisabledMusic && !AdventureAudio.isMusicOn()) {
     AdventureAudio.startMusic();
   }
-  if (isAuditivaNEAE()) {
-    // 100% visual mode for hearing impairment: silence spoken TTS automatically
+  if (isAuditivaNEAE() || mode === '2p') {
+    // Silence spoken TTS automatically in hearing impairment & 2-player duel mode
     ProfeNarrator.stop();
   }
 
@@ -14326,7 +14326,7 @@ function loadQuestion(pId) {
         ${pId === 'p1' ? '🟢 ' + escapeHtml(p1Name) : '🔴 ' + escapeHtml(p2Name)}
       </span>
       <div style="display:flex;align-items:center;gap:6px;">
-        ${!isAuditivaNEAE() ? `<button class="btn-profe-mini btn-narration-stop" onclick="ProfeNarrator.togglePlayStop(${pId === 'p1' ? 'currentQ1' : 'currentQ2'})">🔊 Leer</button><button class="btn-profe-mini btn-stop-always" onclick="ProfeNarrator.stop()" title="Parar lectura">⏹️ Parar</button>` : `<span class="q-cat-badge" style="border-color:#facc15;color:#fef08a;">🤟 Subtítulo Activo</span>`}
+        ${mode !== '2p' ? (!isAuditivaNEAE() ? `<button class="btn-profe-mini btn-narration-stop" onclick="ProfeNarrator.togglePlayStop(${pId === 'p1' ? 'currentQ1' : 'currentQ2'})">🔊 Leer</button><button class="btn-profe-mini btn-stop-always" onclick="ProfeNarrator.stop()" title="Parar lectura">⏹️ Parar</button>` : `<span class="q-cat-badge" style="border-color:#facc15;color:#fef08a;">🤟 Subtítulo Activo</span>`) : ''}
         <span class="q-cat-badge">${escapeHtml(q.cat || 'Reto')}</span>
       </div>
     </div>
@@ -14351,7 +14351,7 @@ function loadQuestion(pId) {
       ? `💬 SUBTÍTULO VISUAL: ${q.text}`
       : (q.cat && q.cat.includes('Problema') ? `📖 Escucha el problema: ${q.text}` : `🎯 ${q.text}`);
     ProfeAgent3D.setMessage(bubbleTxt);
-    if (!isAuditivaNEAE() && ProfeNarrator.isEnabled() && (mode !== '2p' || (q.cat && q.cat.includes('Problema')))) {
+    if (mode !== '2p' && !isAuditivaNEAE() && ProfeNarrator.isEnabled()) {
       ProfeNarrator.speakQuestion(q, false);
     }
   }
@@ -14518,7 +14518,7 @@ function checkAnswerByIdx(pId, idx, btn) {
       FX3DEngine.spawnCalmHit(fxSide, '⭐ ¡Muy bien!');
       const calmMsg = q.modelPhrase || '⭐ ¡Muy bien! Respuesta correcta.';
       ProfeAgent3D.react('celebrate', calmMsg);
-      if (ProfeNarrator.isEnabled() && q.modelPhrase) ProfeNarrator.speak(q.modelPhrase, false);
+      if (mode !== '2p' && ProfeNarrator.isEnabled() && q.modelPhrase) ProfeNarrator.speak(q.modelPhrase, false);
     } else {
       AdventureAudio.playApplauseHit(isSuper || stats[pId].streak >= 3);
       AdventureAudio.playRopePull(leftWinsPull);

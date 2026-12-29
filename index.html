@@ -4343,12 +4343,24 @@ const AdventureAudio = (() => {
   let reverbNode = null;
   let reverbGain = null;
 
+  // Real Orchestral Adventure MP3 Playlist (Royalty-Free CC BY 3.0 — Kevin MacLeod, incompetech.com)
+  const MP3_TRACKS = ['./audio/aventura1.mp3', './audio/aventura2.mp3'];
+  let bgAudio = null;
+  let mp3TrackIdx = 0;
+  let mp3Available = true;
+
   function setDucking(isSpeaking) {
     duckFactor = isSpeaking ? 0.30 : 1.0;
+    if (bgAudio && musicOn) {
+      try { bgAudio.volume = isSpeaking ? 0.11 : 0.38; } catch (e) {}
+    }
   }
 
   function setTension(ratio) {
     tensionLevel = Math.max(0, Math.min(1, Number(ratio) || 0));
+    if (bgAudio && musicOn) {
+      try { bgAudio.playbackRate = 1.0 + tensionLevel * 0.06; } catch (e) {}
+    }
   }
 
   function createReverbImpulse() {
@@ -4748,21 +4760,56 @@ const AdventureAudio = (() => {
     }
   }
 
-  function startMusic() {
-    init();
+  function startMP3Track(idx) {
+    if (typeof Audio === 'undefined') return false;
+    try {
+      if (bgAudio) {
+        bgAudio.pause();
+        bgAudio.onended = null;
+        bgAudio.onerror = null;
+      }
+      mp3TrackIdx = idx % MP3_TRACKS.length;
+      bgAudio = new Audio(MP3_TRACKS[mp3TrackIdx]);
+      bgAudio.volume = duckFactor < 1 ? 0.11 : 0.38;
+      bgAudio.playbackRate = 1.0 + tensionLevel * 0.06;
+      bgAudio.onended = () => {
+        if (musicOn) startMP3Track(mp3TrackIdx + 1);
+      };
+      bgAudio.onerror = () => {
+        if (mp3TrackIdx > 0) {
+          startMP3Track(0);
+        } else {
+          mp3Available = false;
+          bgAudio = null;
+          if (musicOn) startSynthLoop();
+        }
+      };
+      const p = bgAudio.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          mp3Available = false;
+          bgAudio = null;
+          if (musicOn) startSynthLoop();
+        });
+      }
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function startSynthLoop() {
     if (!ctx) return;
-    stopMusic();
-    musicOn = true;
-    updateButtons();
+    if (schedulerId) { clearInterval(schedulerId); schedulerId = null; }
     currentStep = 0;
     phrasesPlayedInKey = 0;
     currentKeyOffset = 0;
     pickNextPhrase();
     nextStepTime = ctx.currentTime + 0.06;
 
-    const stepDur = 0.118;
     schedulerId = setInterval(() => {
       if (!musicOn || !ctx) return;
+      const stepDur = 0.118 - tensionLevel * 0.016;
       while (nextStepTime < ctx.currentTime + 0.18) {
         scheduleStep(currentStep, nextStepTime);
         nextStepTime += stepDur;
@@ -4775,10 +4822,27 @@ const AdventureAudio = (() => {
     }, 45);
   }
 
+  function startMusic() {
+    init();
+    stopMusic();
+    musicOn = true;
+    updateButtons();
+    if (mp3Available && typeof location !== 'undefined' && location.protocol !== 'file:') {
+      if (startMP3Track(mp3TrackIdx)) return;
+    }
+    startSynthLoop();
+  }
+
   function stopMusic() {
     if (schedulerId) {
       clearInterval(schedulerId);
       schedulerId = null;
+    }
+    if (bgAudio) {
+      try {
+        bgAudio.pause();
+        bgAudio.currentTime = 0;
+      } catch (e) {}
     }
     musicOn = false;
     updateButtons();

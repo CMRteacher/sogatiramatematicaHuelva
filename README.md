@@ -76,3 +76,4 @@ Abre **[https://cmrteacher.github.io/sogatiramatematicaHuelva/](https://cmrteach
 
 - **Autoría:** Cristina Méndez (`@profeperdIA`) — [CEIP Muelle del Tinto](https://www.ceipmuelledeltinto.es/) (Huelva, Andalucía) · [Instagram @profeperdIA](https://www.instagram.com/profeperdia/)
 - **Licencia:** [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es)
+- **Música sin copyright (MP3):** *«Call to Adventure»* y *«Crusade»* por **Kevin MacLeod** ([incompetech.com](https://incompetech.com)) — Licencia [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
